@@ -95,6 +95,7 @@
 
 - `~/tts_work/ja/wav`(500MB, 프로젝트 폴더 밖) — PC `D:\tts_test\job\out` 에 원본이 있고 R2 에 mp4 가 올라가 있으나, run_all 의 재검사·재생성 흐름이 쓰므로 남김.
 - `data/review/*_grok_enrich*_prompt.md` 등 미추적 검토 부산물(작음).
+- 11-29 임시 파일 정리(사용자, uk 경유): `build/`·`.dart_tool/`·`android/.gradle`·`ios/Pods`·`.wrangler/`·`tools/__pycache__`·폴더 안 `scratchpad/`(옛 화면 캡처)·세션 scratchpad(콘텐츠 작성 중간물, 결과는 커밋됨) 삭제 → 약 0.25GB. 남김: `~/tts_work/ja/wav`(§3 후보), `RELAY_from_hanja/`(인계문), 미추적 검토 부산물.
 
 ## 4. 사용자 지시·결정(바꾸지 말 것)
 
