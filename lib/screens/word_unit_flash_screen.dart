@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/level_label.dart';
 import '../core/l10n.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
@@ -103,7 +104,7 @@ class WordExampleList extends StatelessWidget {
                             if (e.turn.kana.isNotEmpty && e.turn.kana != e.turn.ja) KoReadingText(e.turn.kana, style: const TextStyle(fontSize: 11, color: AppColors.sumiLight)),
                             Text(e.turn.ko, style: const TextStyle(fontSize: 12.5, color: AppColors.sumiLight, height: 1.35)),
                             const SizedBox(height: 2),
-                            Text('${e.dialogue.region} · ${e.dialogue.emoji} ${e.dialogue.title} →', style: const TextStyle(fontSize: 10.5, color: AppColors.ai, fontWeight: FontWeight.w700)),
+                            Text('${dialogueLevelLabel(e.dialogue.region)} · ${e.dialogue.emoji} ${e.dialogue.title} →', style: const TextStyle(fontSize: 10.5, color: AppColors.ai, fontWeight: FontWeight.w700)),
                           ]),
                         ),
                         IconButton(

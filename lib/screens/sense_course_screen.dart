@@ -1,3 +1,4 @@
+import '../core/level_label.dart';
 import '../services/usage_pages.dart';
 import 'dart:convert';
 
@@ -158,7 +159,7 @@ class _SenseCourseScreenState extends State<SenseCourseScreen> {
       final locked = !PaywallGate.premium && !PaywallGate.senseLevelFree(SenseCourse.lockIndex(d, lv['id']));
       children.add(Padding(
         padding: const EdgeInsets.fromLTRB(2, 18, 2, 8),
-        child: Text('${lv['id']}  ${lv['title']}',
+        child: Text('${senseLabel('${lv['id']}')}  ${lv['title']}',
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
       ));
       var n = 1;
@@ -293,7 +294,7 @@ class _SenseLessonScreenState extends State<SenseLessonScreen> {
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(
-        title: Text('${lv['id']} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${ls['title']}', overflow: TextOverflow.ellipsis),
+        title: Text('${senseLabel('${lv['id']}')} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${ls['title']}', overflow: TextOverflow.ellipsis),
         actions: const [KoReadingToggleAction()],
       ),
       body: ListView(

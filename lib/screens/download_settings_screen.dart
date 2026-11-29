@@ -95,7 +95,7 @@ class _DownloadSettingsScreenState extends State<DownloadSettingsScreen> {
   Widget build(BuildContext context) {
     final st = sync.stats;
     final (n, mb) = sync.estimateFor(_c);
-    final lvNames = {'R0': tr('왕초보'), 'R1': tr('초보'), 'R2': 'R2', 'R3': 'R3', 'R4': 'R4'};
+    final lvNames = {'R0': tr('왕초보'), 'R1': tr('초보'), 'R2': 'L2', 'R3': 'L3', 'R4': 'L4'};
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(title: Text(tr('내려받기 설정'), style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 16))),

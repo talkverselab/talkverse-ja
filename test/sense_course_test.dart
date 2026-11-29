@@ -26,9 +26,9 @@ void main() {
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
       await t.pumpWidget(const MaterialApp(home: SenseCourseScreen()));
-      await settle(t, find.text('L1  조사 익히기'));
+      await settle(t, find.text('S1  조사 익히기'));
       expect(t.takeException(), isNull);
-      expect(find.text('L1  조사 익히기'), findsOneWidget);
+      expect(find.text('S1  조사 익히기'), findsOneWidget);
       expect(find.byKey(const ValueKey('sense-L1-5')), findsOneWidget);
       expect(find.byKey(const ValueKey('sense-L1-ref')), findsOneWidget);
       expect(find.byKey(const ValueKey('sense-L1-1')), findsNothing);
@@ -174,7 +174,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     await t.pumpWidget(const MaterialApp(home: SenseCourseScreen()));
-    await settle(t, find.text('L1  조사 익히기'));
+    await settle(t, find.text('S1  조사 익히기'));
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
     expect(find.descendant(of: find.byKey(const ValueKey('sense-L1-5')), matching: find.byIcon(Icons.lock_outline)), findsNothing);
     expect(find.descendant(of: find.byKey(const ValueKey('sense-L2-talk')), matching: find.byIcon(Icons.lock_outline)), findsOneWidget);

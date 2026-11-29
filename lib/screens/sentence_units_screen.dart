@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/level_label.dart';
 import '../core/l10n.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
@@ -31,7 +32,7 @@ class SentenceCard extends FlashItem {
         key: ValueKey('sf:$id'),
         padding: const EdgeInsets.fromLTRB(20, 40, 20, 16),
         child: Column(children: [
-          Text('${d.region} · ${d.emoji} ${d.title}', style: const TextStyle(fontSize: 11, color: AppColors.sumiLight)),
+          Text('${dialogueLevelLabel(d.region)} · ${d.emoji} ${d.title}', style: const TextStyle(fontSize: 11, color: AppColors.sumiLight)),
           Expanded(
             child: Center(
               child: Text(LearnerPrefs.fill(t.ko, ko: true),
@@ -148,7 +149,7 @@ class _SentenceUnitsScreenState extends State<SentenceUnitsScreen> {
                 child: ChoiceChip(
                   key: ValueKey('sunit-region-$r'),
                   label: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Text(r, style: const TextStyle(fontWeight: FontWeight.w800)),
+                    Text(dialogueLevelLabel(r), style: const TextStyle(fontWeight: FontWeight.w800)),
                     const SizedBox(width: 6),
                     MasteryPill(Mastery.average(_units[r]!.expand((u) => u).map((c) => c.id)), fontSize: 9),
                   ]),
@@ -179,7 +180,7 @@ class _UnitTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final avg = Mastery.average(cards.map((c) => c.id));
-    final title = '$region · ${trf('{0}단원', [index])}';
+    final title = '${dialogueLevelLabel(region)} · ${trf('{0}단원', [index])}';
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(

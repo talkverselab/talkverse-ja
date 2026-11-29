@@ -1,3 +1,4 @@
+import '../core/level_label.dart';
 import '../core/embed_env.dart';
 import 'dart:convert';
 
@@ -39,11 +40,11 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
 
   static Map<String, _Region> get _regions => {
     'ALL': _Region(tr('전체'), AppColors.sumi, 0, kWordCap),
-    'R1': _Region('R1 · 1-62', AppColors.beni, 1, 62),
-    'R2': _Region('R2 · 63-96', AppColors.beniLight, 63, 96),
-    'R3': _Region('R3 · 97-251', AppColors.kin, 97, 251),
-    'R4': _Region('R4 · 252-778', AppColors.matcha, 252, 778),
-    'R5': _Region('R5 · 779-2000', AppColors.muted, 779, kWordCap),
+    'R1': _Region('L0 · 1-62', AppColors.beni, 1, 62),
+    'R2': _Region('L1 · 63-96', AppColors.beniLight, 63, 96),
+    'R3': _Region('L2 · 97-251', AppColors.kin, 97, 251),
+    'R4': _Region('L3 · 252-778', AppColors.matcha, 252, 778),
+    'R5': _Region('L4 · 779-2000', AppColors.muted, 779, kWordCap),
     'C': _Region(tr('회화'), AppColors.ai, 0, 0),
   };
 
@@ -260,7 +261,7 @@ class _UnitBlock extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(color: region.color, borderRadius: BorderRadius.circular(2)),
-                    child: Text(first.region == 'C' ? tr('회화') : first.region,
+                    child: Text(first.region == 'C' ? tr('회화') : cliffLabel(first.region),
                         style: const TextStyle(color: AppColors.washi, fontSize: 10, fontWeight: FontWeight.w800)),
                   ),
               ],

@@ -1,3 +1,4 @@
+import '../core/level_label.dart';
 import '../core/embed_env.dart';
 import 'dart:convert';
 
@@ -195,7 +196,7 @@ class _PhoneticRootsScreenState extends State<PhoneticRootsScreen> {
                         final c = _regionColors[k] ?? AppColors.sumi;
                         final label = k == 'ALL'
                             ? tr('전체')
-                            : '$k · ${_roots.where((r) => r.region == k).length}';
+                            : '${cliffLabel(k)} · ${_roots.where((r) => r.region == k).length}';
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: GestureDetector(
@@ -456,7 +457,7 @@ class _FamilySheet extends StatelessWidget {
                               border: Border.all(
                                   color: _regionColors[root.region] ?? AppColors.sumi),
                             ),
-                            child: Text(root.region,
+                            child: Text(cliffLabel(root.region),
                                 style: TextStyle(
                                     fontSize: 9,
                                     fontWeight: FontWeight.w800,
