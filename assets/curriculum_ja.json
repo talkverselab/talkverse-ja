@@ -1,6 +1,6 @@
 {
  "lang": "ja",
- "rev": 3,
+ "rev": 5,
  "stages": [
   {
    "n": 1,
@@ -566,5 +566,5 @@
   }
  ],
  "freeSteps": 2,
- "freeSenseLevels": 1
+ "freeSenseLevels": 5
 }
