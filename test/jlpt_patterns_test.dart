@@ -59,10 +59,10 @@ void main() {
     await settle(t, find.byKey(const ValueKey('pat-day-1')));
     expect(t.takeException(), isNull);
     expect(find.byKey(const ValueKey('pat-day-2')), findsOneWidget);
-    expect(find.descendant(of: find.byKey(const ValueKey('pat-day-3')), matching: find.byIcon(Icons.lock_outline)), findsNothing);
-    expect(find.descendant(of: find.byKey(const ValueKey('pat-day-4')), matching: find.byIcon(Icons.lock_outline)), findsOneWidget);
-    expect(patternUnitFree(6), true);
-    expect(patternUnitFree(7), false);
+    expect(find.descendant(of: find.byKey(const ValueKey('pat-day-4')), matching: find.byIcon(Icons.lock_outline)), findsNothing);
+    expect(find.descendant(of: find.byKey(const ValueKey('pat-day-5')), matching: find.byIcon(Icons.lock_outline)), findsOneWidget);
+    expect(patternUnitFree(8), true);
+    expect(patternUnitFree(9), false);
 
     await t.pumpWidget(const MaterialApp(home: JlptPatternsScreen(newFrom: 3, upTo: 4)));
     await settle(t, find.byKey(const ValueKey('pat-unit-3')));

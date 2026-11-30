@@ -12,7 +12,7 @@ void main() {
   final cat = {
     for (final p in (jsonDecode(File('tool/usage_catalog.json').readAsStringSync())['pages'] as List)) p['page'] as String: p['tier'] as String,
   };
-  String tier(int lv, bool free) => free ? 'free' : (PaywallGate.examLevel(lv) ? 'exam' : 'pro');
+  String tier(int lv, bool free) => free || PaywallGate.levelFree(lv) ? 'free' : (PaywallGate.examLevel(lv) ? 'exam' : 'pro');
   List<Map<String, dynamic>> read(String p) => (jsonDecode(File(p).readAsStringSync()) as List).cast<Map<String, dynamic>>();
 
   test('화면 ID 는 규격 글자만', () {
@@ -38,7 +38,7 @@ void main() {
       final units = JlptPatterns.unitCount(all.length);
       for (var u = 1; u <= units; u++) {
         final b = ((u / set.perDay).ceil() * set.perDay).clamp(1, units); // 그날 묶음의 끝 단원
-        expect(cat[UsagePages.pattern(u, confuse: confuse)], tier(PatternSet.unitLevel(all, b), set.unitFree(b)), reason: '${set.asset} $u');
+        expect(cat[UsagePages.pattern(u, confuse: confuse)], set.unitFree(b) ? 'free' : (PaywallGate.examLevel(PatternSet.unitLevel(all, b)) ? 'exam' : 'pro'), reason: '${set.asset} $u');
       }
       expect(cat.keys.where((k) => k.startsWith(confuse ? 'conf/' : 'pat/')).length, units);
     }

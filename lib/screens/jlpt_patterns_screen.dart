@@ -22,8 +22,8 @@ import '../services/tts_service.dart';
 /// 누적 읽기 묶음 — 같은 화면으로 문형과 「헷갈리는 말」을 읽는다(자료·저장 키·하루 분량만 다름).
 class PatternSet {
   final String asset, readKey, startKey, title, intro;
-  final int perDay;
-  const PatternSet({required this.asset, required this.readKey, required this.startKey, required this.title, required this.intro, this.perDay = 2});
+  final int perDay, freeDays;
+  const PatternSet({required this.asset, required this.readKey, required this.startKey, required this.title, required this.intro, this.perDay = 2, this.freeDays = kPatternFreeDays});
   static const jlpt = PatternSet(
     asset: 'assets/data/jlpt/patterns.json',
     readKey: 'jlpt_pattern_reads',
@@ -39,8 +39,9 @@ class PatternSet {
     title: '헷갈리는 말 누적 읽기',
     intro: '날마다 1단원씩 새로 읽고, 앞 단원을 처음부터 다시 읽어요. 짧은 문장으로 차이를 느껴요.',
     perDay: 1,
+    freeDays: 3,
   );
-  bool unitFree(int unit) => unit <= kPatternFreeDays * perDay;
+  bool unitFree(int unit) => unit <= freeDays * perDay;
 
   /// 단원에 든 가장 어려운 급 — N1·N2 가 든 단원은 시험 권한으로 연다(자료는 N5→N1 순, 급 안에서는 쉬운 한자 순).
   static int unitLevel(List<Map<String, dynamic>> all, int unit) {
@@ -113,8 +114,8 @@ class JlptPatterns {
 /// 첫날 = 이 화면을 처음 연 날(Prefs). 날을 누르면 그날의 누적 읽기가 열린다.
 const kPatternPerDay = 2;
 
-/// 이용권 없이 읽는 날 수(사용자 11-28 「일부풀고 이용권」) — 처음 3일(1~6단원, 문형 60개). 그 뒤는 이용권.
-const kPatternFreeDays = 3;
+/// 이용권 없이 읽는 날 수 — 처음 4일(1~8단원, 문형 80개·문장 201개). 사용자 2026-11-30 「문형 누적 읽기 - 200문장」. 그 뒤는 이용권.
+const kPatternFreeDays = 4;
 bool patternUnitFree(int unit) => unit <= kPatternFreeDays * kPatternPerDay;
 
 class JlptPatternDaysScreen extends StatefulWidget {
@@ -248,7 +249,7 @@ class _JlptPatternDaysScreenState extends State<JlptPatternDaysScreen> {
         child: InkWell(
           key: ValueKey('pat-day-$d'),
           onTap: () async {
-            if (!await PaywallGate.passLevel(context, PatternSet.unitLevel(_all, b), widget.set.unitFree(b)) ||
+            if (!await PaywallGate.passLevel(context, PatternSet.unitLevel(_all, b), widget.set.unitFree(b), byLevel: false) ||
                 !context.mounted)
               return;
             await openPane(
@@ -294,7 +295,7 @@ class _JlptPatternDaysScreenState extends State<JlptPatternDaysScreen> {
                       ),
                     ),
                   ),
-                if (!PaywallGate.openFor(PatternSet.unitLevel(_all, b)) && !widget.set.unitFree(b))
+                if (!PaywallGate.paidOpen(PatternSet.unitLevel(_all, b)) && !widget.set.unitFree(b))
                   const LockBadge()
                 else
                   Icon(

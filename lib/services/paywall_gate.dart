@@ -19,7 +19,12 @@ class PaywallGate {
   /// JLPT N1·N2 내용은 시험 권한으로 가른다(N3 이하는 프로).
   static bool get exam => Entitlement.exam;
   static bool examLevel(int jlpt) => jlpt <= 2;
-  static bool openFor(int jlpt) => examLevel(jlpt) ? exam : premium;
+  /// JLPT N5·N4 내용은 이용권 없이 연다(사용자 2026-11-30 「더 많이 공개해야지 N4까지는 무료야」).
+  static bool levelFree(int jlpt) => jlpt >= 4;
+  static bool openFor(int jlpt) => levelFree(jlpt) || paidOpen(jlpt);
+
+  /// 급 무료를 치지 않은 잠금 — 누적 읽기처럼 무료 범위를 단원 수로 따로 정한 메뉴용.
+  static bool paidOpen(int jlpt) => examLevel(jlpt) ? exam : premium;
 
   static CurriculumPlan? get _plan => CurriculumPlanStore.instance.plan;
   static Future<void> ensure() async => CurriculumPlanStore.instance.load();
@@ -38,10 +43,11 @@ class PaywallGate {
   }
 
   /// [pass] 의 급수판 — N1·N2 는 시험 권한이 있어야 열린다.
-  static Future<bool> passLevel(BuildContext context, int jlpt, bool free) async {
-    if (free || openFor(jlpt)) return true;
+  static Future<bool> passLevel(BuildContext context, int jlpt, bool free, {bool byLevel = true}) async {
+    bool ok() => byLevel ? openFor(jlpt) : paidOpen(jlpt);
+    if (free || ok()) return true;
     await PaywallScreen.show(context);
-    return openFor(jlpt);
+    return ok();
   }
 }
 

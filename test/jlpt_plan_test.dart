@@ -65,12 +65,14 @@ void main() {
     expect(again.current, d2);
   });
 
-  test('화면 목록: 첫날 무료, N1·N2 는 시험 권한', () {
+  test('화면 목록: 첫날과 N5·N4 무료, N3 프로, N1·N2 는 시험 권한', () {
     expect(cat['plan/n1_90/1'], 'free');
     expect(cat['plan/n1_90/2'], 'exam');
     expect(cat['plan/n1_90/90'], 'exam');
     expect(cat['plan/step_150/1'], 'free');
-    expect(cat['plan/step_150/2'], 'pro');
+    expect(cat['plan/step_150/2'], 'free');
+    expect(cat['plan/step_150/36'], 'free');
+    expect(cat['plan/step_150/37'], 'pro');
     expect(cat['plan/step_150/72'], 'pro');
     expect(cat['plan/step_150/73'], 'exam');
     expect(cat.keys.where((k) => k.startsWith('plan/')).length, 240);

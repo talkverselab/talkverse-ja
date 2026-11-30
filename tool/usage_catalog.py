@@ -10,8 +10,8 @@ import glob, json, math, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, 'assets')
-PATTERN_UNIT, FREE_DAYS = 10, 3          # kPatternUnit, kPatternFreeDays
-SETS = (('pat', 'patterns.json', 2, 'JLPT 문형'), ('conf', 'confusables.json', 1, '헷갈리는 말'))  # (ID 접두, 자료, perDay, 이름)
+PATTERN_UNIT = 10          # kPatternUnit
+SETS = (('pat', 'patterns.json', 2, 4, 'JLPT 문형'), ('conf', 'confusables.json', 1, 3, '헷갈리는 말'))  # (ID 접두, 자료, perDay, freeDays, 이름)
 
 
 def load(p):
@@ -20,7 +20,7 @@ def load(p):
 
 
 def lv_tier(lv, free):
-    return 'free' if free else ('exam' if lv <= 2 else 'pro')
+    return 'free' if free or lv >= 4 else ('exam' if lv <= 2 else 'pro')  # N5·N4 는 무료(PaywallGate.levelFree)
 
 
 def pages():
@@ -47,13 +47,13 @@ def pages():
         for ch in l['chapters']:
             out.append((f"course/n{l['lv']}/{ch['n']}", lv_tier(l['lv'], ch['n'] <= 1), f"급별 JLPT N{l['lv']} {ch['n']}장"))
     # 누적 읽기 — 하루 묶음의 끝 단원으로 잠금을 가른다(PatternSet.unitFree·unitLevel)
-    for pre, asset, per_day, name in SETS:
+    for pre, asset, per_day, free_days, name in SETS:
         items = load('data/jlpt/' + asset)
         units = math.ceil(len(items) / PATTERN_UNIT)
         for u in range(1, units + 1):
             b = min(math.ceil(u / per_day) * per_day, units)
             lv = min(int(x.get('lv') or 5) for x in items[(b - 1) * PATTERN_UNIT:b * PATTERN_UNIT])
-            out.append((f"{pre}/u{u}", lv_tier(lv, b <= FREE_DAYS * per_day), f"{name} {u}단원"))
+            out.append((f"{pre}/u{u}", 'free' if b <= free_days * per_day else ('exam' if lv <= 2 else 'pro'), f"{name} {u}단원"))  # 무료는 단원 수로만(급 무료 안 침)
     # JLPT 커리큘럼 두 과정 — 첫날 무료, 그 뒤는 그날의 급으로(JlptPlan.dayFree, lib/services/jlpt_plan.dart 의 spans 와 같게)
     for pid, name, spans in (('n1_90', 'JLPT N1만 90일', [(1, 90)]), ('step_150', 'JLPT 차근차근 150일', [(5, 15), (4, 21), (3, 36), (2, 33), (1, 45)])):
         day = 0
