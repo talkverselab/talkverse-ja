@@ -1,3 +1,5 @@
+import '../services/jlpt_plan.dart';
+import 'jlpt_plan_screen.dart';
 import '../services/usage_pages.dart';
 import 'dart:math';
 
@@ -221,6 +223,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
           padding: const EdgeInsets.fromLTRB(2, 14, 2, 8),
           child: Text(tr(p.title), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
         ),
+        if (p.id == 'jlpt') for (final x in JlptPlan.all) JlptPlanCard(plan: x),
         for (final l in p.levels) _levelCard(l),
       ],
     ];

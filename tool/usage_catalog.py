@@ -54,6 +54,13 @@ def pages():
             b = min(math.ceil(u / per_day) * per_day, units)
             lv = min(int(x.get('lv') or 5) for x in items[(b - 1) * PATTERN_UNIT:b * PATTERN_UNIT])
             out.append((f"{pre}/u{u}", lv_tier(lv, b <= FREE_DAYS * per_day), f"{name} {u}단원"))
+    # JLPT 커리큘럼 두 과정 — 첫날 무료, 그 뒤는 그날의 급으로(JlptPlan.dayFree, lib/services/jlpt_plan.dart 의 spans 와 같게)
+    for pid, name, spans in (('n1_90', 'JLPT N1만 90일', [(1, 90)]), ('step_150', 'JLPT 차근차근 150일', [(5, 15), (4, 21), (3, 36), (2, 33), (1, 45)])):
+        day = 0
+        for lv, n in spans:
+            for _ in range(n):
+                day += 1
+                out.append((f"plan/{pid}/{day}", lv_tier(lv, day <= 1), f"{name} {day}일차"))
     # JLPT 낱말 — N1·N2 만 시험 권한
     for lv in (5, 4, 3, 2, 1):
         out.append((f"words/n{lv}", lv_tier(lv, lv > 2), f"JLPT 낱말 N{lv}"))

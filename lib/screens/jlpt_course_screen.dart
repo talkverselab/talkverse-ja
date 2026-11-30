@@ -50,39 +50,41 @@ class JlptCourse {
   /// 복습 문제: 이 장 [fresh]개 + 앞 장 [old]개. 낱말 뜻 고르기와 문형 빈칸.
   static List<CourseQ> review(List<Map<String, dynamic>> chs, int n, Map<String, Map<String, dynamic>> pats, {int fresh = 12, int old = 8, Random? rnd}) {
     final r = rnd ?? Random();
-    final cur = chs.firstWhere((c) => c['n'] == n);
-    final before = [for (final c in chs) if ((c['n'] as int) < n) c];
-    final pool = [for (final c in chs) if ((c['n'] as int) <= n) ...words(c)];
-    final points = <String>{
-      for (final c in chs)
-        for (final id in (c['patterns'] as List))
-          for (final s in ((pats[id]?['s'] as List?) ?? const [])) ...kPointMark.allMatches('${s['ja']}').map((m) => m.group(1)!),
-    }.toList();
-    List<CourseQ> from(List<Map<String, dynamic>> src, int count) {
-      final ws = [for (final c in src) ...words(c)]..shuffle(r);
-      final ss = [
-        for (final c in src)
-          for (final id in (c['patterns'] as List))
-            for (final s in ((pats[id]?['s'] as List?) ?? const []))
-              if (kPointMark.allMatches('${s['ja']}').length == 1) (pats[id]!, s as Map<String, dynamic>),
-      ]..shuffle(r);
-      final out = <CourseQ>[];
-      final nw = min(ws.length, (count * 0.6).ceil());
-      for (final w in ws.take(nw)) {
-        final wrong = ({for (final o in pool) if (o.gloss != w.gloss) o.gloss}.toList()..shuffle(r)).take(3);
-        if (wrong.length < 3) continue;
-        out.add(CourseQ.shuffled(w.word, [w.gloss, ...wrong], sub: w.kana, why: '${w.word}${w.kana.isEmpty ? '' : '(${w.kana})'} = ${w.gloss}', speak: w.speakText, rnd: r));
-      }
-      for (final (p, s) in ss.take(count - out.length)) {
-        final ans = kPointMark.firstMatch('${s['ja']}')!.group(1)!;
-        final wrong = ([for (final o in points) if (o != ans) o]..shuffle(r)).take(3);
-        if (wrong.length < 3) continue;
-        out.add(CourseQ.shuffled('${s['ja']}'.replaceAll(kPointMark, '＿＿＿'), [ans, ...wrong], sub: plainKo('${s['ko']}'), why: '${p['head']} — ${p['mean']}', speak: plainPoint('${s['ja']}'), rnd: r));
-      }
-      return out;
-    }
+    final upto = [for (final c in chs) if ((c['n'] as int) <= n) c];
+    final before = [for (final c in upto) if (c['n'] != n) c];
+    final pool = [for (final c in upto) ...words(c)];
+    final allIds = [for (final c in chs) ...(c['patterns'] as List)];
+    List<CourseQ> from(List<Map<String, dynamic>> src, int count) =>
+        make([for (final c in src) ...words(c)], [for (final c in src) ...(c['patterns'] as List)], pats, count, pool: pool, pointIds: allIds, rnd: r);
+    return [...from([for (final c in upto) if (c['n'] == n) c], fresh), if (before.isNotEmpty) ...from(before, old)];
+  }
 
-    return [...from([cur], fresh), if (before.isNotEmpty) ...from(before, old)];
+  /// 낱말 [ws]·문형 [ids] 에서 [count]문제 — 오답 보기는 [pool] 낱말 뜻과 [pointIds] 문형의 포인트에서 고른다.
+  static List<CourseQ> make(List<StudyWord> ws, List ids, Map<String, Map<String, dynamic>> pats, int count, {required List<StudyWord> pool, required List pointIds, Random? rnd}) {
+    final r = rnd ?? Random();
+    final points = <String>{
+      for (final id in pointIds)
+        for (final s in ((pats[id]?['s'] as List?) ?? const [])) ...kPointMark.allMatches('${s['ja']}').map((m) => m.group(1)!),
+    }.toList();
+    final words = [...ws]..shuffle(r);
+    final ss = [
+      for (final id in ids)
+        for (final s in ((pats[id]?['s'] as List?) ?? const []))
+          if (kPointMark.allMatches('${s['ja']}').length == 1) (pats[id]!, s as Map<String, dynamic>),
+    ]..shuffle(r);
+    final out = <CourseQ>[];
+    for (final w in words.take(min(words.length, (count * 0.6).ceil()))) {
+      final wrong = ({for (final o in pool) if (o.gloss != w.gloss) o.gloss}.toList()..shuffle(r)).take(3);
+      if (wrong.length < 3) continue;
+      out.add(CourseQ.shuffled(w.word, [w.gloss, ...wrong], sub: w.kana, why: '${w.word}${w.kana.isEmpty ? '' : '(${w.kana})'} = ${w.gloss}', speak: w.speakText, rnd: r));
+    }
+    for (final (p, s) in ss.take(max(0, count - out.length))) {
+      final ans = kPointMark.firstMatch('${s['ja']}')!.group(1)!;
+      final wrong = ([for (final o in points) if (o != ans) o]..shuffle(r)).take(3);
+      if (wrong.length < 3) continue;
+      out.add(CourseQ.shuffled('${s['ja']}'.replaceAll(kPointMark, '＿＿＿'), [ans, ...wrong], sub: plainKo('${s['ko']}'), why: '${p['head']} — ${p['mean']}', speak: plainPoint('${s['ja']}'), rnd: r));
+    }
+    return out;
   }
 }
 
@@ -321,38 +323,7 @@ class _JlptChapterScreenState extends State<JlptChapterScreen> {
           ),
       ]),
       const SizedBox(height: 10),
-      for (final g in groups)
-        _box(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if ('${g['k']}'.isEmpty)
-              Text(tr('가나 낱말'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.beniDeep))
-            else
-              Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Text('${g['k']}', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.1)),
-                const SizedBox(width: 8),
-                Expanded(child: Text('${g['m']}', style: const TextStyle(fontSize: 13, color: AppColors.sumiLight))),
-                if ('${g['f'] ?? ''}'.isNotEmpty)
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                    decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(8)),
-                    child: Text(trf('{0} 패밀리', ['${g['f']}']), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ai)),
-                  ),
-              ]),
-            const SizedBox(height: 4),
-            for (final w in (g['w'] as List))
-              InkWell(
-                onTap: () => TtsService.instance.speak('${w[1]}'.isEmpty ? '${w[0]}'.replaceAll(RegExp('[～〜~]'), '') : '${w[1]}'),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(children: [
-                    SizedBox(width: 96, child: Text('${w[0]}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.sumi))),
-                    SizedBox(width: 92, child: Text('${w[1]}', style: const TextStyle(fontSize: 12.5, color: AppColors.muted))),
-                    Expanded(child: Text('${w[2]}', style: const TextStyle(fontSize: 13.5, color: AppColors.sumi))),
-                  ]),
-                ),
-              ),
-          ]),
-        ),
+      for (final g in groups) CourseWordGroup(group: g),
       _doneButton('w', tr('낱말을 다 봤어요')),
     ]);
   }
@@ -388,6 +359,86 @@ class _JlptChapterScreenState extends State<JlptChapterScreen> {
           ]),
         ),
       ]);
+}
+
+/// 한자(또는 가나) 한 묶음의 낱말 — 누르면 발음.
+class CourseWordGroup extends StatelessWidget {
+  final Map<String, dynamic> group;
+  const CourseWordGroup({super.key, required this.group});
+  @override
+  Widget build(BuildContext context) {
+    final g = group;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.line)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if ('${g['k']}'.isEmpty)
+          Text(tr('가나 낱말'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.beniDeep))
+        else
+          Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Text('${g['k']}', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.1)),
+            const SizedBox(width: 8),
+            Expanded(child: Text('${g['m']}', style: const TextStyle(fontSize: 13, color: AppColors.sumiLight))),
+            if ('${g['f'] ?? ''}'.isNotEmpty)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(8)),
+                child: Text(trf('{0} 패밀리', ['${g['f']}']), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ai)),
+              ),
+          ]),
+        const SizedBox(height: 4),
+        for (final w in (g['w'] as List))
+          InkWell(
+            onTap: () => TtsService.instance.speak('${w[1]}'.isEmpty ? '${w[0]}'.replaceAll(RegExp('[～〜~]'), '') : '${w[1]}'),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(children: [
+                SizedBox(width: 96, child: Text('${w[0]}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.sumi))),
+                SizedBox(width: 92, child: Text('${w[1]}', style: const TextStyle(fontSize: 12.5, color: AppColors.muted))),
+                Expanded(child: Text('${w[2]}', style: const TextStyle(fontSize: 13.5, color: AppColors.sumi))),
+              ]),
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
+/// 대화 읽기·듣기 한 편만 여는 화면(일차 과정). 문제를 모두 맞히면 [onAllRight].
+class CourseStoryScreen extends StatefulWidget {
+  final String title;
+  final Map<String, dynamic> story;
+  final bool listen, done;
+  final VoidCallback onAllRight;
+  const CourseStoryScreen({super.key, required this.title, required this.story, required this.listen, required this.onAllRight, this.done = false});
+  @override
+  State<CourseStoryScreen> createState() => _CourseStoryScreenState();
+}
+
+class _CourseStoryScreenState extends State<CourseStoryScreen> {
+  late bool _done = widget.done;
+
+  @override
+  void dispose() {
+    TtsService.instance.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: AppColors.washiDeep,
+        appBar: AppBar(title: Text(widget.title)),
+        body: _StoryView(
+          story: widget.story,
+          listen: widget.listen,
+          done: _done,
+          onAllRight: () {
+            widget.onAllRight();
+            setState(() => _done = true);
+          },
+        ),
+      );
 }
 
 /// 이야기(읽기)·대화(듣기) + 내용 확인 문제. 듣기는 대본을 가리고 먼저 듣는다.
@@ -535,7 +586,10 @@ class QuestionCard extends StatelessWidget {
 class CourseQuizScreen extends StatefulWidget {
   final String title;
   final List<CourseQ> questions;
-  const CourseQuizScreen({super.key, required this.title, required this.questions});
+
+  /// 시험이면 합격 점수(%) — 틀린 문제를 다시 내지 않고, 합격했는지를 돌려준다.
+  final int? passPct;
+  const CourseQuizScreen({super.key, required this.title, required this.questions, this.passPct});
   @override
   State<CourseQuizScreen> createState() => _CourseQuizScreenState();
 }
@@ -551,13 +605,16 @@ class _CourseQuizScreenState extends State<CourseQuizScreen> {
     if (q.speak.isNotEmpty) TtsService.instance.speak(q.speak);
     if (i != q.a) {
       _wrong++;
-      _queue.add(q);
+      if (widget.passPct == null) _queue.add(q);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final finished = _pos >= _queue.length;
+    final exam = widget.passPct != null;
+    final pct = _queue.isEmpty ? 0 : ((_queue.length - _wrong) * 100 / _queue.length).floor();
+    final ok = !exam || pct >= widget.passPct!;
     return Scaffold(
       backgroundColor: AppColors.washiDeep,
       appBar: AppBar(title: Text(widget.title)),
@@ -568,10 +625,10 @@ class _CourseQuizScreenState extends State<CourseQuizScreen> {
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   const Icon(Icons.emoji_events_outlined, size: 48, color: AppColors.kinDeep),
                   const SizedBox(height: 8),
-                  Text(trf('{0}문제를 모두 맞혔어요', [widget.questions.length]), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.sumi)),
-                  if (_wrong > 0) Text(trf('다시 푼 문제 {0}개', [_wrong]), style: const TextStyle(color: AppColors.muted)),
+                  Text(exam ? (ok ? trf('{0}점 · 합격', [pct]) : trf('{0}점 · {1}점부터 합격이에요', [pct, widget.passPct!])) : trf('{0}문제를 모두 맞혔어요', [widget.questions.length]), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                  if (_wrong > 0) Text(trf(exam ? '틀린 문제 {0}개' : '다시 푼 문제 {0}개', [_wrong]), style: const TextStyle(color: AppColors.muted)),
                   const SizedBox(height: 14),
-                  FilledButton(key: const ValueKey('quiz-close'), onPressed: () => Navigator.of(context).pop(true), child: Text(tr('닫기'))),
+                  FilledButton(key: const ValueKey('quiz-close'), onPressed: () => Navigator.of(context).pop(ok), child: Text(tr('닫기'))),
                 ]),
               )
             : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

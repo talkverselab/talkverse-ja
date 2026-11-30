@@ -22,6 +22,9 @@ class UsagePages {
   /// 문형 누적 읽기 한 단원. [confuse] = 헷갈리는 말.
   static String pattern(int unit, {bool confuse = false}) => '${confuse ? 'conf' : 'pat'}/u$unit';
 
+  /// JLPT 커리큘럼 하루치([plan] = n1_90 · step_150).
+  static String plan(String plan, int day) => 'plan/$plan/$day';
+
   /// JLPT 낱말 한 급.
   static String words(int level) => 'words/n$level';
 
