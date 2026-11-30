@@ -1,6 +1,6 @@
 {
  "lang": "ja",
- "rev": 5,
+ "rev": 6,
  "stages": [
   {
    "n": 1,
@@ -428,7 +428,7 @@
      ],
      "wordSet": "jlpt_n5",
      "pass": 80,
-     "free": false
+     "free": true
     },
     {
      "id": "N4",
@@ -493,7 +493,7 @@
      ],
      "wordSet": "jlpt_n4",
      "pass": 80,
-     "free": false
+     "free": true
     },
     {
      "id": "N3",

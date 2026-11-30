@@ -28,6 +28,8 @@ def pages():
     # 회화 — R0·R1 과 무료 단계에 든 편은 무료(isDialogueFree)
     plan = load('curriculum_ja.json')
     free_ids = {i for s in plan['stages'] if s.get('free') for i in s.get('dialogueIds', [])}
+    # 무료 준비 급수(JLPT 준비 N5·N4)에 든 편은 커리큘럼에서 이용권 없이 열린다 — 회화 메뉴에서는 잠겨 있어도 무료로 센다
+    free_ids |= {i for p in plan.get('prep', []) for l in p['levels'] if l.get('free') for i in l.get('dialogueIds', [])}
     for f in sorted(glob.glob(os.path.join(A, 'data/dialogues/R[0-4]/*/*.json'))):
         d = json.load(open(f, encoding='utf-8'))
         if not d.get('turns'):

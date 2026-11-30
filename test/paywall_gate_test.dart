@@ -18,12 +18,13 @@ void main() {
     Purchase.owned.value = const {};
   });
 
-  test('묶은 JSON — 1단계만 무료, JLPT 준비는 유료, 언어감각 무료 5급(S0 영상 급 + S1~S5, 사용자 11-29 전 언어 통일)', () {
+  test('묶은 JSON — 1단계만 무료, JLPT 준비는 N5·N4 무료, 언어감각 무료 5급(S0 영상 급 + S1~S5, 사용자 11-29 전 언어 통일)', () {
     expect(plan.rev, greaterThanOrEqualTo(2));
     expect(plan.stages.first.free, isTrue);
     expect(plan.stages.skip(1).every((s) => !s.free), isTrue);
-    expect(plan.prep.expand((p) => p.levels).every((l) => !l.free), isTrue);
-    expect(plan.rev, greaterThanOrEqualTo(5)); // 서버 rev 4 보다 높게
+    // JLPT 준비는 N5·N4 만 무료(사용자 2026-11-30 「N4까지는 무료」)
+    expect([for (final l in plan.prep.expand((p) => p.levels)) if (l.free) l.key], ['jlpt:N5', 'jlpt:N4']);
+    expect(plan.rev, greaterThanOrEqualTo(6)); // 서버 rev 보다 높게
     expect(plan.freeSenseLevels, 5);
   });
 

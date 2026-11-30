@@ -46,7 +46,9 @@ void main() {
 
   test('회화·낱말', () {
     expect(cat[UsagePages.conv('r0_culture_a1')], 'free');
-    expect(cat.entries.where((e) => e.key.startsWith('conv/r2_')).every((e) => e.value == 'pro'), isTrue);
+    // r2 편은 무료인 「JLPT 준비 N4」에 들어 있어 무료로 센다(사용자 2026-11-30), r3 부터 이용권
+    expect(cat.entries.where((e) => e.key.startsWith('conv/r2_')).every((e) => e.value == 'free'), isTrue);
+    expect(cat.entries.where((e) => e.key.startsWith('conv/r3_')).every((e) => e.value == 'pro'), isTrue);
     expect([for (final lv in [5, 4, 3, 2, 1]) cat[UsagePages.words(lv)]], ['free', 'free', 'free', 'exam', 'exam']);
   });
 
