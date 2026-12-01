@@ -10,10 +10,13 @@ String dialogueLevelLabel(String region) {
   return m == null ? region : 'L${m.group(1)}';
 }
 
-/// 절벽 구간: 한 칸 내림 R1~R5 → L0~L4(L0 = 가장 자주 쓰는 낱말 구간).
+/// 절벽 구간: R1~R5 → L0A·L0B·L1·L2·L3(사용자 2026-12-01 — 「L0 자주 쓰는 문장」 과정이 앞 두 구간을 덮어 둘을 L0A·L0B 로 묶고 그다음부터 L1).
+const kCliffNames = ['L0A', 'L0B', 'L1', 'L2', 'L3'];
 String cliffLabel(String region) {
   final m = _r.firstMatch(region);
-  return m == null ? region : 'L${int.parse(m.group(1)!) - 1}';
+  if (m == null) return region;
+  final i = int.parse(m.group(1)!) - 1;
+  return i >= 0 && i < kCliffNames.length ? kCliffNames[i] : region;
 }
 
 /// 언어감각 급: 화면 이름은 S(세션) — 커리큘럼 L 단계와 헷갈리지 않게(사용자 11-29). 내부 id·page id·영상 주소는 `L<n>` 그대로.

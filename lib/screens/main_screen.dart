@@ -641,7 +641,7 @@ class _LearnTabState extends State<LearnTab> {
             _section(tr('단어')),
             _NavRow(
               seal: '語彙',
-              title: tr('절벽 단어 L0~L4'),
+              title: tr('절벽 단어 L0A~L3'),
               subtitle: tr('빈도 2,000 · 20어 단원 · 회화 단어 포함'),
               onTap: () => openPane(context, (_) => const WordFreqScreen()),
             ),
@@ -997,7 +997,7 @@ class ExploreTab extends StatelessWidget {
         ),
         _NavRow(
           seal: '語彙',
-          title: tr('절벽 단어 L0~L4'),
+          title: tr('절벽 단어 L0A~L3'),
           subtitle: tr('빈도 2,000 · 20어 단원 · 회화 단어 포함'),
           onTap: () => openPane(context, (_) => const WordFreqScreen()),
         ),

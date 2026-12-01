@@ -40,11 +40,11 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
 
   static Map<String, _Region> get _regions => {
     'ALL': _Region(tr('전체'), AppColors.sumi, 0, kWordCap),
-    'R1': _Region('L0 · 1-62', AppColors.beni, 1, 62),
-    'R2': _Region('L1 · 63-96', AppColors.beniLight, 63, 96),
-    'R3': _Region('L2 · 97-251', AppColors.kin, 97, 251),
-    'R4': _Region('L3 · 252-778', AppColors.matcha, 252, 778),
-    'R5': _Region('L4 · 779-2000', AppColors.muted, 779, kWordCap),
+    'R1': _Region('L0A · 1-62', AppColors.beni, 1, 62),
+    'R2': _Region('L0B · 63-96', AppColors.beniLight, 63, 96),
+    'R3': _Region('L1 · 97-251', AppColors.kin, 97, 251),
+    'R4': _Region('L2 · 252-778', AppColors.matcha, 252, 778),
+    'R5': _Region('L3 · 779-2000', AppColors.muted, 779, kWordCap),
     'C': _Region(tr('회화'), AppColors.ai, 0, 0),
   };
 
