@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/jlpt_plan.dart';
+import 'l0_course_screen.dart';
 import 'jlpt_plan_screen.dart';
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -618,6 +619,7 @@ class _LearnTabState extends State<LearnTab> {
             ),
             // 토크버스 커리큘럼 — 전 언어 공통 메뉴, 회화 메뉴 위(사용자 지시 2026-11-22, 기준 ~/talkverse/CURRICULUM_SPEC.md)
             _section(tr('토크버스 커리큘럼')),
+            const L0CourseCard(), // L0 자주 쓰는 문장(사용자 2026-12-02)
             const CurriculumHomeCard(),
             const SizedBox(height: 10),
             for (final p in JlptPlan.all) JlptPlanCard(plan: p), // JLPT 두 과정(사용자 2026-11-30)

@@ -1,0 +1,456 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
+
+import '../core/embed_env.dart';
+import '../core/l10n.dart';
+import '../core/pane.dart';
+import '../core/platform.dart';
+import '../core/prefs.dart';
+import '../core/theme.dart';
+import '../services/learner_prefs.dart';
+import '../services/ko_reading.dart';
+import '../services/tts_service.dart';
+import '../services/usage_pages.dart';
+
+/// 토크버스 커리큘럼 L0 — 자주 쓰는 문장 200개, 하루 20문장 × 10일(사용자 2026-12-02, 베트남어 과정이 본보기).
+/// 2일차부터 맨 위에 누적 복습(플래시카드: 한국어를 보고 말해 본 뒤 뒤집고, 아는 문장만 체크). 달성률은 낮아도 그대로 보여 주고 칭찬만 한다.
+/// 자료 `assets/data/sentences/ja_l0_sentences.json`: {sets:[{id, sentences:[{id, ja, kana, ko}]}]}. 무료.
+class L0Item {
+  final String id, ja, kana, ko;
+  const L0Item(this.id, this.ja, this.kana, this.ko);
+  String get reading => LearnerPrefs.readingLine(KoReading.convert(kana), kana);
+}
+
+class L0Data {
+  static const perDay = 20;
+  static const asset = 'assets/data/sentences/ja_l0_sentences.json';
+  static Future<List<L0Item>>? _f;
+  static Future<List<L0Item>> load() => _f ??= rootBundle.load(assetPath(asset)).then((b) => parse(utf8.decode(b.buffer.asUint8List(b.offsetInBytes, b.lengthInBytes))));
+
+  static List<L0Item> parse(String raw) => [
+        for (final s in (jsonDecode(raw) as Map<String, dynamic>)['sets'] as List)
+          for (final x in (s as Map<String, dynamic>)['sentences'] as List) L0Item('${x['id']}', '${x['ja']}', '${x['kana'] ?? ''}', '${x['ko'] ?? ''}'),
+      ];
+
+  static int dayCount(List<L0Item> all) => (all.length / perDay).ceil();
+  static List<L0Item> newOf(List<L0Item> all, int day) => all.skip((day - 1) * perDay).take(perDay).toList();
+  static List<L0Item> reviewOf(List<L0Item> all, int day) => all.take((day - 1) * perDay).toList();
+  static int rate(Set<String> known, List<L0Item> items) => items.isEmpty ? 0 : (items.where((x) => known.contains(x.id)).length * 100 / items.length).round();
+
+  static String message(int day) {
+    if (day >= 10) return tr('놀랍지 않나요? 하루 10~20분이면 2주 만에 200문장을 80% 이상 말할 수 있어요.');
+    if (day >= 6) return tr('한 주 더 복습하면 80%가 돼요.');
+    if (day >= 5) return tr('5일을 채웠어요. 달성률이 50% 이상 올라갈 거예요.');
+    return tr('달성률이 10%가 나와도 괜찮아요. 믿고 5일만 누적 복습해 보세요.');
+  }
+}
+
+/// 칭찬 — 꾸짖는 말은 없다. 얼마 만에 오든, 몇 %든 칭찬한다.
+class L0Cheer {
+  static int step(int pct) => pct ~/ 10 * 10;
+  static String? rate(int best, int pct) {
+    final s = step(pct);
+    if (s <= best || s == 0) return null;
+    if (s >= 100) return tr('🏆 달성률 100%! 전부 말했어요. 정말 대단해요!');
+    if (s >= 80) return trf('🎉 달성률 {0}% 달성! 목표였던 80%를 넘었어요!', [s]);
+    if (s >= 50) return trf('🎉 달성률 {0}% 달성! 절반을 넘었어요. 입에 붙기 시작했어요.', [s]);
+    if (s >= 20) return trf('👏 달성률 {0}% 달성! 지난번보다 더 많이 말했어요.', [s]);
+    return tr('👏 달성률 10% 달성! 첫 고지를 넘었어요. 이대로만 하면 돼요.');
+  }
+
+  static String gap(int? gap, int streak) {
+    if (gap == null) return tr('🌱 첫 복습을 해냈어요. 시작이 제일 어려운 거예요!');
+    if (gap <= 0) return tr('💪 오늘 또 했어요! 한 번 더 한 만큼 입에 더 붙어요.');
+    if (gap == 1) return trf('🔥 {0}일째 매일 하고 있어요. 최고예요!', [streak]);
+    if (gap <= 3) return tr('👍 3일 안에 돌아왔어요. 잊기 전에 딱 맞춰 왔어요!');
+    if (gap <= 7) return tr('😊 일주일 안에 돌아왔어요. 다시 온 게 제일 잘한 거예요!');
+    return tr('🤗 다시 돌아왔어요! 돌아온 것만으로 충분히 잘했어요.');
+  }
+
+  static String _day(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  /// 복습 한 번을 기록하고 칭찬 줄들을 돌려준다.
+  static Future<List<String>> record(int pct, {DateTime? now}) async {
+    final p = await Prefs.getInstance();
+    final today = now ?? DateTime.now();
+    final last = DateTime.tryParse(p.getString('l0_last_v1') ?? '');
+    final g = last == null ? null : DateTime(today.year, today.month, today.day).difference(DateTime(last.year, last.month, last.day)).inDays;
+    var streak = p.getInt('l0_streak_v1') ?? 0;
+    streak = g == null ? 1 : g == 0 ? (streak < 1 ? 1 : streak) : g == 1 ? streak + 1 : 1;
+    final best = p.getInt('l0_best_v1') ?? 0;
+    final r = rate(best, pct);
+    await p.setString('l0_last_v1', _day(today));
+    await p.setInt('l0_streak_v1', streak);
+    if (step(pct) > best) await p.setInt('l0_best_v1', step(pct));
+    return [?r, gap(g, streak)];
+  }
+}
+
+/// 기록 — 말할 수 있는 문장(문장 번호), 새 문장을 본 날, 누적 복습을 마친 날.
+class L0Progress {
+  static const _known = 'l0_known_v1', _days = 'l0_days_v1', _reviewed = 'l0_reviewed_v1';
+  static Future<Set<String>> _get(String k) async => ((await Prefs.getInstance()).getStringList(k) ?? const []).toSet();
+  static Future<Set<String>> known() => _get(_known);
+  static Future<Set<String>> days() => _get(_days);
+  static Future<Set<String>> reviewed() => _get(_reviewed);
+  static Future<void> _add(String k, String v) async {
+    final p = await Prefs.getInstance();
+    await p.setStringList(k, ({...?p.getStringList(k), v}).toList());
+  }
+
+  static Future<void> markDay(int day) => _add(_days, '$day');
+  static Future<void> markReviewed(int day) => _add(_reviewed, '$day');
+  static Future<void> setKnown(String id, bool ok) async {
+    final p = await Prefs.getInstance();
+    final s = (p.getStringList(_known) ?? const []).toSet();
+    ok ? s.add(id) : s.remove(id);
+    await p.setStringList(_known, s.toList());
+  }
+}
+
+class L0Meter extends StatelessWidget {
+  final int pct;
+  const L0Meter(this.pct, {super.key});
+  @override
+  Widget build(BuildContext context) => Row(children: [
+        Text(tr('달성률'), style: const TextStyle(fontSize: 12.5, color: AppColors.muted, fontWeight: FontWeight.w700)),
+        const SizedBox(width: 10),
+        Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(99),
+            child: LinearProgressIndicator(value: pct / 100, minHeight: 10, backgroundColor: AppColors.line, color: AppColors.matcha),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Text('$pct%', key: const ValueKey('l0-rate'), style: const TextStyle(fontSize: 14, color: AppColors.sumi, fontWeight: FontWeight.w800)),
+      ]);
+}
+
+/// 커리큘럼 메뉴에 놓는 카드.
+class L0CourseCard extends StatelessWidget {
+  const L0CourseCard({super.key});
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Material(
+          color: AppColors.washi,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.line)),
+          child: ListTile(
+            key: const ValueKey('l0-card'),
+            leading: const CircleAvatar(backgroundColor: AppColors.washiDeep, child: Text('L0', style: TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 13))),
+            title: Text(tr('자주 쓰는 문장 200'), style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.sumi)),
+            subtitle: Text(tr('하루 20문장 · 2일차부터 누적 복습 · 무료')),
+            trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+            onTap: () => openPane(context, (_) => const L0CourseScreen()),
+          ),
+        ),
+      );
+}
+
+/// 첫 화면 — 날짜 목록.
+class L0CourseScreen extends StatefulWidget {
+  const L0CourseScreen({super.key});
+  @override
+  State<L0CourseScreen> createState() => _L0CourseScreenState();
+}
+
+class _L0CourseScreenState extends State<L0CourseScreen> {
+  List<L0Item>? _all;
+  Set<String> _known = {}, _days = {}, _rev = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final all = await L0Data.load();
+    final k = await L0Progress.known(), d = await L0Progress.days(), r = await L0Progress.reviewed();
+    if (mounted)
+      setState(() {
+        _all = all;
+        _known = k;
+        _days = d;
+        _rev = r;
+      });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final all = _all;
+    return Scaffold(
+      appBar: AppBar(title: Text(tr('자주 쓰는 문장 200'))),
+      body: all == null
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(padding: EdgeInsets.fromLTRB(16, 12, 16, 32 + bottomInset(context)), children: [
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.line)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(tr('하루 10~20분, 2주 만에 200문장'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                  const SizedBox(height: 4),
+                  Text(tr('하루 20문장. 2일차부터는 누적 복습이 맨 위에 옵니다. 처음엔 달성률이 10%여도 괜찮아요 — 5일이면 50% 이상, 한 주 더 복습하면 80%가 됩니다.'),
+                      style: const TextStyle(fontSize: 13.5, color: AppColors.sumiLight, height: 1.5)),
+                  const SizedBox(height: 10),
+                  L0Meter(L0Data.rate(_known, all)),
+                ]),
+              ),
+              for (var d = 1; d <= L0Data.dayCount(all); d++) ...[
+                if (d == 1 || d == 6)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
+                    child: Text(d == 1 ? tr('1주 · 첫 100문장') : tr('2주 · 둘째 100문장'), style: const TextStyle(color: AppColors.muted, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                  ),
+                _dayRow(all, d),
+              ],
+            ]),
+    );
+  }
+
+  Widget _dayRow(List<L0Item> all, int d) {
+    final done = _days.contains('$d') && (d == 1 || _rev.contains('$d'));
+    final items = L0Data.newOf(all, d);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Material(
+        color: AppColors.washi,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.line)),
+        child: ListTile(
+          key: ValueKey('l0-day-$d'),
+          leading: CircleAvatar(
+            backgroundColor: done ? AppColors.matcha : AppColors.washiDeep,
+            child: done ? const Icon(Icons.check, color: Colors.white, size: 18) : Text('$d', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800)),
+          ),
+          title: Text(trf('{0}일차', [d]), style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.sumi)),
+          subtitle: Text(d == 1 ? trf('새 문장 {0}개', [items.length]) : trf('누적 복습 {0}문장 + 새 문장 {1}개', [(d - 1) * L0Data.perDay, items.length])),
+          trailing: Text('${L0Data.rate(_known, items)}%', style: const TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700)),
+          onTap: () async {
+            await openFull(context, (_) => L0DayScreen(day: d, all: all));
+            _load();
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// 하루 화면 — (2일차부터) 누적 복습 → 새 문장 20개.
+class L0DayScreen extends StatefulWidget {
+  final int day;
+  final List<L0Item> all;
+  const L0DayScreen({super.key, required this.day, required this.all});
+  @override
+  State<L0DayScreen> createState() => _L0DayScreenState();
+}
+
+class _L0DayScreenState extends State<L0DayScreen> {
+  bool _reviewed = false;
+  Set<String> _known = {};
+
+  @override
+  void initState() {
+    super.initState();
+    UsagePages.view(UsagePages.l0(widget.day));
+    L0Progress.markDay(widget.day);
+    _load();
+  }
+
+  Future<void> _load() async {
+    final r = await L0Progress.reviewed(), k = await L0Progress.known();
+    if (mounted)
+      setState(() {
+        _reviewed = r.contains('${widget.day}');
+        _known = k;
+      });
+  }
+
+  @override
+  void dispose() {
+    TtsService.instance.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = widget.day, items = L0Data.newOf(widget.all, d), rev = L0Data.reviewOf(widget.all, d);
+    return Scaffold(
+      appBar: AppBar(title: Text(trf('{0}일차', [d]))),
+      body: ListView(padding: EdgeInsets.fromLTRB(16, 12, 16, 32 + bottomInset(context)), children: [
+        if (d > 1)
+          Container(
+            margin: const EdgeInsets.only(bottom: 14),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.line)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(_reviewed ? tr('누적 복습 · 오늘 했어요') : tr('누적 복습 · 먼저 해요'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+              const SizedBox(height: 4),
+              Text(L0Data.message(d), style: const TextStyle(fontSize: 13.5, color: AppColors.sumiLight, height: 1.5)),
+              const SizedBox(height: 10),
+              L0Meter(L0Data.rate(_known, rev)),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  key: const ValueKey('l0-review'),
+                  onPressed: () async {
+                    await openFull(context, (_) => L0ReviewScreen(day: d, items: rev));
+                    _load();
+                  },
+                  icon: const Icon(Icons.style_rounded, size: 18),
+                  label: Text(trf('누적 복습 · 플래시카드 {0}문장', [rev.length])),
+                ),
+              ),
+            ]),
+          ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+          child: Text(trf('새 문장 {0}개 · 누르면 들려요', [items.length]), style: const TextStyle(color: AppColors.muted, fontSize: 12.5, fontWeight: FontWeight.w700)),
+        ),
+        for (final x in items)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Material(
+              color: AppColors.washi,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.line)),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => TtsService.instance.speak(x.ja),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+                  child: Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(x.ja, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.35)),
+                        Text(x.reading, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
+                        const SizedBox(height: 2),
+                        Text(x.ko, style: const TextStyle(fontSize: 14, color: AppColors.sumiLight)),
+                      ]),
+                    ),
+                    const Icon(Icons.volume_up_rounded, color: AppColors.muted, size: 20),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
+/// 누적 복습 — 플래시카드. 한국어를 보고 말해 본 뒤 뒤집고, 아는 문장만 체크한다. 「달성률 보기」로 언제든 끝낸다.
+class L0ReviewScreen extends StatefulWidget {
+  final int day;
+  final List<L0Item> items;
+  const L0ReviewScreen({super.key, required this.day, required this.items});
+  @override
+  State<L0ReviewScreen> createState() => _L0ReviewScreenState();
+}
+
+class _L0ReviewScreenState extends State<L0ReviewScreen> {
+  late final List<L0Item> _q = [...widget.items]..shuffle();
+  int _i = 0;
+  bool _back = false;
+  Set<String> _known = {};
+  List<String>? _cheer;
+
+  @override
+  void initState() {
+    super.initState();
+    L0Progress.known().then((k) {
+      if (mounted) setState(() => _known = k);
+    });
+  }
+
+  @override
+  void dispose() {
+    TtsService.instance.stop();
+    super.dispose();
+  }
+
+  Future<void> _finish() async {
+    final pct = L0Data.rate(_known, widget.items);
+    await L0Progress.markReviewed(widget.day);
+    final c = await L0Cheer.record(pct);
+    if (mounted) setState(() => _cheer = c);
+  }
+
+  void _next(bool ok) {
+    final x = _q[_i];
+    L0Progress.setKnown(x.id, ok);
+    setState(() {
+      ok ? _known.add(x.id) : _known.remove(x.id);
+      _back = false;
+      _i++;
+    });
+    if (_i >= _q.length) _finish();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pct = L0Data.rate(_known, widget.items);
+    if (_cheer != null)
+      return Scaffold(
+        appBar: AppBar(title: Text(tr('누적 복습'))),
+        body: Padding(
+          padding: EdgeInsets.fromLTRB(20, 24, 20, 24 + bottomInset(context)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            L0Meter(pct),
+            const SizedBox(height: 20),
+            for (final c in _cheer!) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(c, key: const ValueKey('l0-cheer'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.45))),
+            const Spacer(),
+            FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('마침'))),
+          ]),
+        ),
+      );
+    final x = _q[_i];
+    return Scaffold(
+      appBar: AppBar(title: Text('${_i + 1} / ${_q.length}'), actions: [TextButton(key: const ValueKey('l0-finish'), onPressed: _finish, child: Text(tr('달성률 보기')))]),
+      body: Padding(
+        padding: EdgeInsets.fromLTRB(16, 12, 16, 16 + bottomInset(context)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          L0Meter(pct),
+          const SizedBox(height: 12),
+          Expanded(
+            child: InkWell(
+              key: const ValueKey('l0-flip'),
+              borderRadius: BorderRadius.circular(16),
+              onTap: () {
+                setState(() => _back = !_back);
+                if (_back) TtsService.instance.speak(x.ja);
+              },
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(color: AppColors.washi, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.line), boxShadow: kCardShadow),
+                child: Center(
+                  child: _back
+                      ? Column(mainAxisSize: MainAxisSize.min, children: [
+                          Text(x.ja, textAlign: TextAlign.center, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.4)),
+                          const SizedBox(height: 6),
+                          Text(x.reading, textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+                          const SizedBox(height: 12),
+                          Text(x.ko, textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, color: AppColors.sumiLight)),
+                        ])
+                      : Column(mainAxisSize: MainAxisSize.min, children: [
+                          Text(x.ko, textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.4)),
+                          const SizedBox(height: 14),
+                          Text(tr('일본어로 말해 본 뒤 눌러서 확인'), style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
+                        ]),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(children: [
+            Expanded(child: OutlinedButton(key: const ValueKey('l0-no'), onPressed: () => _next(false), child: Text(tr('아직')))),
+            const SizedBox(width: 10),
+            Expanded(child: FilledButton(key: const ValueKey('l0-yes'), onPressed: () => _next(true), child: Text(tr('말할 수 있어요')))),
+          ]),
+        ]),
+      ),
+    );
+  }
+}

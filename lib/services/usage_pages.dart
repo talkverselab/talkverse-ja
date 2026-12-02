@@ -26,6 +26,9 @@ class UsagePages {
   static String plan(String plan, int day) => 'plan/$plan/$day';
 
   /// JLPT 낱말 한 급.
+  /// L0 자주 쓰는 문장의 하루(무료).
+  static String l0(int day) => 'l0/$day';
+
   static String words(int level) => 'words/n$level';
 
   static void view(String page) => UsageLog.view(page);
