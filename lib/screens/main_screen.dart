@@ -541,9 +541,10 @@ class _LearnTabState extends State<LearnTab> {
               TodayMissionCard(
                 level: today.level == 'L1' ? 'BEGINNER 1' : today.level,
                 lessonTitle: '${today.level} · ${today.title}',
-                lessonSubtitle: trf('민준 & 사쿠라 스토리 {0}{1}', [
+                lessonSubtitle: trf('{2} & 사쿠라 스토리 {0}{1}', [
                   today.emoji,
                   today.place.isNotEmpty ? ' · ${today.place}' : '',
+                  EpisodeCatalog.charA,
                 ]),
                 progress: _todayLearned,
                 total: _todayTotal,

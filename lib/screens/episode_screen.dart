@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/db/app_database.dart';
 import '../embed.dart';
 import '../services/ko_reading.dart';
+import '../services/learner_prefs.dart';
 import '../services/tts_service.dart';
 import '../widgets/japanese_decor.dart';
 import '../widgets/memo_toggle.dart';
@@ -44,7 +45,7 @@ class EpisodeCatalog {
     'L3': tr('L3 내러티브 — 사랑'),
   };
 
-  static String get charA => tr('민준');
+  static String get charA => LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : LearnerPrefs.defaultName(ko: true); // 학습자(전 언어 알렉스·스텔라, 2026-12-02)
   static String get charB => tr('사쿠라');
 
   List<EpisodeMeta> forLevel(String level) => _byLevel[level] ?? const [];

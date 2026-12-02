@@ -43,13 +43,16 @@ class LearnerPrefs {
   /// 화자 코드 → 목소리 성별. A = 학습자(프로필), C = 남성 조연, 그 밖(B·D) = 여성.
   static String voiceGender(String speaker) => speaker == 'A' ? gender.value : (speaker == 'C' ? 'male' : 'female');
 
-  /// 본문의 `{name}` 치환. 이름이 없으면 일본어 관용 자리표시 「〇〇」(한국어 줄은 「○○」).
+  /// 이름을 안 정했을 때의 학습자 이름 — 전 언어 남 Alex · 여 Stella(사용자 2026-12-02, 나라 언급 없음). 일본어 줄은 가타카나, 한국어 줄은 한글.
+  static String defaultName({bool ko = false}) => isFemale ? (ko ? '스텔라' : 'ステラ') : (ko ? '알렉스' : 'アレックス');
+
+  /// 본문의 `{name}` 치환. 이름이 없으면 기본 이름(알렉스·스텔라), 그 밖의 자리는 「〇〇」(한국어 줄은 「○○」).
   /// 회화 턴의 독음 한 줄 — 한국어 UI 는 한글 독음(rd), 그 밖은 가나에서 만든 로마자.
   static String readingLine(String rd, String kana) => AppLangPrefs.isKo ? fill(rd, ko: true) : Romaji.fromKana(fill(kana));
 
   static String fill(String text, {bool ko = false}) {
     if (!text.contains('{')) return text;
-    final n = name.value.isNotEmpty ? name.value : (ko ? '○○' : '〇〇');
+    final n = name.value.isNotEmpty ? name.value : defaultName(ko: ko);
     return text.replaceAll('{name}', n).replaceAll(RegExp(r'\{[a-z_]+\}'), ko ? '○○' : '〇〇'); // 그 밖의 자리({hotel}·{photo_word} 등)도 — 음성이 있는 턴은 음성 본문(값이 채워진 글)이 먼저 보인다
   }
 }
