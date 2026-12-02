@@ -63,8 +63,8 @@ def pages():
             for _ in range(n):
                 day += 1
                 out.append((f"plan/{pid}/{day}", lv_tier(lv, day <= 1), f"{name} {day}일차"))
-    # L0 자주 쓰는 문장 — 하루 20문장 10일, 무료
-    for day in range(1, 11):
+    # L0 자주 쓰는 문장 — 하루 40문장 5일(한자 160자), 무료
+    for day in range(1, 6):
         out.append((f"l0/{day}", 'free', f"자주 쓰는 문장 {day}일차"))
     # JLPT 낱말 — N1·N2 만 시험 권한
     for lv in (5, 4, 3, 2, 1):

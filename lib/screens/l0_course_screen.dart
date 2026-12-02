@@ -16,9 +16,10 @@ import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
 import '../services/usage_pages.dart';
 
-/// 토크버스 커리큘럼 L0 — 자주 쓰는 문장 200개, 하루 20문장 × 10일(사용자 2026-12-02, 베트남어 과정이 본보기).
+/// 토크버스 커리큘럼 L0 — 자주 쓰는 문장 200개와 한자 160자, 하루 40문장 × 5일(사용자 2026-12-02 「160자를 5일 안에 … 50 40 30 20 20 누적복습 … L0도 5일기준」).
+/// 한자는 문장에 나오는 차례로 하루 50·40·30·20·18자(巨·殺 는 뺌). 베트남어 과정이 본보기.
 /// 2일차부터 맨 위에 누적 복습(플래시카드: 한국어를 보고 말해 본 뒤 뒤집고, 아는 문장만 체크). 달성률은 낮아도 그대로 보여 주고 칭찬만 한다.
-/// 자료 `assets/data/sentences/ja_l0_sentences.json`: {sets:[{id, sentences:[{id, ja, kana, ko}]}]}. 무료.
+/// 자료 `assets/data/sentences/ja_l0_sentences.json`: {sets:[{id, kanji:[{c, ko, on, kun}], sentences:[{id, ja, kana, ko}]}]}. 무료.
 class L0Item {
   final String id, ja, kana, ko;
   const L0Item(this.id, this.ja, this.kana, this.ko);
@@ -31,11 +32,28 @@ Future<void> speakL0(String ja) async {
   await TtsService.instance.speak(ja);
 }
 
+class L0Kanji {
+  final String c, ko, on, kun;
+  const L0Kanji(this.c, this.ko, this.on, this.kun);
+}
+
 class L0Data {
-  static const perDay = 20;
+  static const perDay = 40;
+  static List<List<L0Kanji>> kanji = const [];
+
+  /// 그날 새로 나오는 한자.
+  static List<L0Kanji> kanjiOf(int day) => day >= 1 && day <= kanji.length ? kanji[day - 1] : const [];
+  static List<List<L0Kanji>> parseKanji(String raw) => [
+        for (final s in (jsonDecode(raw) as Map<String, dynamic>)['sets'] as List)
+          [for (final k in (s as Map<String, dynamic>)['kanji'] as List? ?? const []) L0Kanji('${k['c']}', '${k['ko'] ?? ''}', '${k['on'] ?? ''}', '${k['kun'] ?? ''}')],
+      ];
   static const asset = 'assets/data/sentences/ja_l0_sentences.json';
   static Future<List<L0Item>>? _f;
-  static Future<List<L0Item>> load() => _f ??= rootBundle.load(assetPath(asset)).then((b) => parse(utf8.decode(b.buffer.asUint8List(b.offsetInBytes, b.lengthInBytes))));
+  static Future<List<L0Item>> load() => _f ??= rootBundle.load(assetPath(asset)).then((b) {
+        final raw = utf8.decode(b.buffer.asUint8List(b.offsetInBytes, b.lengthInBytes));
+        kanji = parseKanji(raw);
+        return parse(raw);
+      });
 
   static List<L0Item> parse(String raw) => [
         for (final s in (jsonDecode(raw) as Map<String, dynamic>)['sets'] as List)
@@ -48,9 +66,8 @@ class L0Data {
   static int rate(Set<String> known, List<L0Item> items) => items.isEmpty ? 0 : (items.where((x) => known.contains(x.id)).length * 100 / items.length).round();
 
   static String message(int day) {
-    if (day >= 10) return tr('놀랍지 않나요? 하루 10~20분이면 2주 만에 200문장을 80% 이상 말할 수 있어요.');
-    if (day >= 6) return tr('한 주 더 복습하면 80%가 돼요.');
-    if (day >= 5) return tr('5일을 채웠어요. 달성률이 50% 이상 올라갈 거예요.');
+    if (day >= 5) return tr('5일째예요. 누적 복습을 마치면 200문장과 한자 160자를 한 바퀴 돈 거예요.');
+    if (day >= 3) return tr('절반을 넘었어요. 달성률은 복습할수록 올라가요.');
     return tr('달성률이 10%가 나와도 괜찮아요. 믿고 5일만 누적 복습해 보세요.');
   }
 }
@@ -98,7 +115,7 @@ class L0Cheer {
 
 /// 기록 — 말할 수 있는 문장(문장 번호), 새 문장을 본 날, 누적 복습을 마친 날.
 class L0Progress {
-  static const _known = 'l0_known_v1', _days = 'l0_days_v1', _reviewed = 'l0_reviewed_v1';
+  static const _known = 'l0_known_v2', _days = 'l0_days_v2', _reviewed = 'l0_reviewed_v2'; // v2 = 5일 판(문장 번호가 바뀜)
   static Future<Set<String>> _get(String k) async => ((await Prefs.getInstance()).getStringList(k) ?? const []).toSet();
   static Future<Set<String>> known() => _get(_known);
   static Future<Set<String>> days() => _get(_days);
@@ -149,7 +166,7 @@ class L0CourseCard extends StatelessWidget {
             key: const ValueKey('l0-card'),
             leading: const CircleAvatar(backgroundColor: AppColors.washiDeep, child: Text('L0', style: TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 13))),
             title: Text(tr('자주 쓰는 문장 200'), style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.sumi)),
-            subtitle: Text(tr('하루 20문장 · 2일차부터 누적 복습 · 무료')),
+            subtitle: Text(tr('5일 · 하루 40문장 · 한자 160자 · 무료')),
             trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
             onTap: () => openPane(context, (_) => const L0CourseScreen()),
           ),
@@ -198,20 +215,16 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.line)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(tr('하루 10~20분, 2주 만에 200문장'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                  Text(tr('5일 만에 200문장과 한자 160자'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                   const SizedBox(height: 4),
-                  Text(tr('하루 20문장. 2일차부터는 누적 복습이 맨 위에 옵니다. 처음엔 달성률이 10%여도 괜찮아요 — 5일이면 50% 이상, 한 주 더 복습하면 80%가 됩니다.'),
+                  Text(tr('하루 40문장. 한자는 문장에 나오는 차례로 50·40·30·20·18자씩 만납니다. 2일차부터는 누적 복습이 맨 위에 옵니다. 처음엔 달성률이 10%여도 괜찮아요.'),
                       style: const TextStyle(fontSize: 13.5, color: AppColors.sumiLight, height: 1.5)),
                   const SizedBox(height: 10),
                   L0Meter(L0Data.rate(_known, all)),
                 ]),
               ),
               for (var d = 1; d <= L0Data.dayCount(all); d++) ...[
-                if (d == 1 || d == 6)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
-                    child: Text(d == 1 ? tr('1주 · 첫 100문장') : tr('2주 · 둘째 100문장'), style: const TextStyle(color: AppColors.muted, fontSize: 12.5, fontWeight: FontWeight.w700)),
-                  ),
+                if (d == 1) const SizedBox(height: 14),
                 _dayRow(all, d),
               ],
             ]),
@@ -233,7 +246,7 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
             child: done ? const Icon(Icons.check, color: Colors.white, size: 18) : Text('$d', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800)),
           ),
           title: Text(trf('{0}일차', [d]), style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.sumi)),
-          subtitle: Text(d == 1 ? trf('새 문장 {0}개', [items.length]) : trf('누적 복습 {0}문장 + 새 문장 {1}개', [(d - 1) * L0Data.perDay, items.length])),
+          subtitle: Text(d == 1 ? trf('새 문장 {0}개 · 새 한자 {1}자', [items.length, L0Data.kanjiOf(d).length]) : trf('누적 복습 {0}문장 + 새 문장 {1}개 · 새 한자 {2}자', [(d - 1) * L0Data.perDay, items.length, L0Data.kanjiOf(d).length])),
           trailing: Text('${L0Data.rate(_known, items)}%', style: const TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700)),
           onTap: () async {
             await openFull(context, (_) => L0DayScreen(day: d, all: all));
@@ -313,6 +326,14 @@ class _L0DayScreenState extends State<L0DayScreen> {
               ),
             ]),
           ),
+        if (L0Data.kanjiOf(d).isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+            child: Text(trf('오늘의 한자 {0}자 · 문장에 나오는 차례', [L0Data.kanjiOf(d).length]), style: const TextStyle(color: AppColors.muted, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          ),
+          Wrap(spacing: 6, runSpacing: 6, children: [for (final k in L0Data.kanjiOf(d)) _KanjiTile(k)]),
+          const SizedBox(height: 16),
+        ],
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
           child: Text(trf('새 문장 {0}개 · 누르면 들려요', [items.length]), style: const TextStyle(color: AppColors.muted, fontSize: 12.5, fontWeight: FontWeight.w700)),
@@ -346,6 +367,26 @@ class _L0DayScreenState extends State<L0DayScreen> {
       ]),
     );
   }
+}
+
+/// 한자 한 글자 — 글자와 훈음, 길게 누르면 읽기.
+class _KanjiTile extends StatelessWidget {
+  final L0Kanji k;
+  const _KanjiTile(this.k);
+  @override
+  Widget build(BuildContext context) => Tooltip(
+        message: [k.on, k.kun].where((x) => x.isNotEmpty).join(' · '),
+        triggerMode: TooltipTriggerMode.tap,
+        child: Container(
+          width: 62,
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          decoration: BoxDecoration(color: AppColors.washi, borderRadius: BorderRadius.circular(8), border: Border.all(color: AppColors.line)),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(k.c, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.2)),
+            Text(k.ko, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10.5, color: AppColors.muted)),
+          ]),
+        ),
+      );
 }
 
 /// 누적 복습 — 플래시카드. 한국어를 보고 말해 본 뒤 뒤집고, 아는 문장만 체크한다. 「달성률 보기」로 언제든 끝낸다.
