@@ -34,7 +34,8 @@ def fetch(path):
 
 
 done = set(open(f'{work}/done.txt').read().split()) if os.path.exists(f'{work}/done.txt') else set()
-ids = [e for e in sorted(L.EP) if e not in done]
+only = os.environ.get('TTS_ONLY', '')   # 편 이름 앞부분으로 거르기(예: TTS_ONLY=l0_)
+ids = [e for e in sorted(L.EP) if e not in done and e.startswith(only)]
 log('남은 편', len(ids))
 for i in range(0, len(ids), N):
     eps = ids[i:i + N]
