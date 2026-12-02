@@ -12,6 +12,7 @@ import '../core/prefs.dart';
 import '../core/theme.dart';
 import '../services/learner_prefs.dart';
 import '../services/ko_reading.dart';
+import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
 import '../services/usage_pages.dart';
 
@@ -22,6 +23,12 @@ class L0Item {
   final String id, ja, kana, ko;
   const L0Item(this.id, this.ja, this.kana, this.ko);
   String get reading => LearnerPrefs.readingLine(KoReading.convert(kana), kana);
+}
+
+/// 녹음이 서버 목록에 있으면 녹음, 없으면 기기 음성.
+Future<void> speakL0(String ja) async {
+  if (await DialogueAudio.instance.playText(ja)) return;
+  await TtsService.instance.speak(ja);
 }
 
 class L0Data {
@@ -270,7 +277,7 @@ class _L0DayScreenState extends State<L0DayScreen> {
 
   @override
   void dispose() {
-    TtsService.instance.stop();
+    DialogueAudio.instance.stop();
     super.dispose();
   }
 
@@ -318,7 +325,7 @@ class _L0DayScreenState extends State<L0DayScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.line)),
               child: InkWell(
                 borderRadius: BorderRadius.circular(12),
-                onTap: () => TtsService.instance.speak(x.ja),
+                onTap: () => speakL0(x.ja),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
                   child: Row(children: [
@@ -367,7 +374,7 @@ class _L0ReviewScreenState extends State<L0ReviewScreen> {
 
   @override
   void dispose() {
-    TtsService.instance.stop();
+    DialogueAudio.instance.stop();
     super.dispose();
   }
 
@@ -420,7 +427,7 @@ class _L0ReviewScreenState extends State<L0ReviewScreen> {
               borderRadius: BorderRadius.circular(16),
               onTap: () {
                 setState(() => _back = !_back);
-                if (_back) TtsService.instance.speak(x.ja);
+                if (_back) speakL0(x.ja);
               },
               child: Container(
                 padding: const EdgeInsets.all(20),

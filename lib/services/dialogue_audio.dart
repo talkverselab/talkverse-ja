@@ -35,6 +35,33 @@ class DialogueAudio {
   Future<bool> play(String episodeId, int turn, {double rate = 1.0, String? script}) async {
     final l = line(episodeId, turn, script: script);
     if (l == null) return false;
+    return _playLine(l, rate, '$episodeId/$turn');
+  }
+
+  /// 문장 글자로 녹음을 찾는다 — L0 「자주 쓰는 문장」(음성 목록의 episode 가 `l0_` 로 시작하는 줄, uk 2026-12-02).
+  /// 학습자 성별 판이 먼저, 없으면 다른 판. 없으면 null(부르는 쪽이 기기 TTS).
+  AudioLine? lineByText(String text, {String prefix = 'l0_'}) {
+    final mine = LearnerPrefs.isFemale ? 'f' : 'm';
+    AudioLine? other;
+    for (final e in ContentSync.instance.audioIndex.entries) {
+      if (!e.key.startsWith(prefix)) continue;
+      for (final voices in e.value.values) {
+        for (final v in voices.entries) {
+          if (v.value.text != text) continue;
+          if (v.key == mine) return v.value;
+          other ??= v.value;
+        }
+      }
+    }
+    return other;
+  }
+
+  Future<bool> playText(String text, {double rate = 1.0}) async {
+    final l = lineByText(text);
+    return l == null ? false : _playLine(l, rate, 'l0/$text');
+  }
+
+  Future<bool> _playLine(AudioLine l, double rate, String tag) async {
     final my = ++_gen;
     try {
       await TtsService.instance.stop();
@@ -58,7 +85,7 @@ class DialogueAudio {
       }
       return true;
     } catch (e) {
-      debugPrint('DialogueAudio: 재생 실패 $episodeId/$turn $e');
+      debugPrint('DialogueAudio: 재생 실패 $tag $e');
       return false;
     }
   }
