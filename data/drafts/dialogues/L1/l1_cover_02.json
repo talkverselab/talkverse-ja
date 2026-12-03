@@ -1,12 +1,123 @@
-{"id":"l1_cover_02","level":"L1","kind":"chat","domain":["life"],"purpose":["making_friends"],
- "title":"세계에서 제일","emoji":"🍛","scene":"룸메이트 리쿠가 카레를 만들었다고 자랑하는 메시지","speakers":{"A":"{name}","B":"リク"},"register":"casual","twist":8,"twist_type":"chaos","flags":[],
- "key":[{"ja":"世界","kana":"せかい","ko":"세계","when":"과장해서 최고라고 할 때"},{"ja":"全部","kana":"ぜんぶ","ko":"전부","when":"남김없이 다"},{"ja":"ただ","kana":"ただ","ko":"다만","when":"조건을 하나 붙일 때"},{"ja":"人間","kana":"にんげん","ko":"사람","when":"사람이라면 다 그렇다고 할 때"},{"ja":"無理","kana":"むり","ko":"무리","when":"못 한다고 할 때"}],
- "turns":[
-  {"num":1,"speaker":"B","ja":"カレー作った。世界で一番うまいよ。","kana":"かれーつくった。せかいでいちばんうまいよ。","ko":"카레 만들었어. 세상에서 제일 맛있어.","emotion":"excited"},
-  {"num":2,"speaker":"A","ja":"マジで？今から帰る！","kana":"まじで？いまからかえる！","ko":"진짜? 지금 갈게!","emotion":"excited","dict":true},
-  {"num":3,"speaker":"B","ja":"ただ、ちょっと多く作りすぎた。","kana":"ただ、ちょっとおおくつくりすぎた。","ko":"다만, 좀 너무 많이 만들었어.","emotion":"worried"},
-  {"num":4,"speaker":"A","ja":"大丈夫。全部食べるよ。","kana":"だいじょうぶ。ぜんぶたべるよ。","ko":"괜찮아. 다 먹을게.","emotion":"cheerful"},
-  {"num":5,"speaker":"B","ja":"全部？十人分だけど。","kana":"ぜんぶ？じゅうにんぶんだけど。","ko":"전부? 열 명분인데.","emotion":"surprised"},
-  {"num":6,"speaker":"A","ja":"…人間には無理だね。","kana":"…にんげんにはむりだね。","ko":"…사람이 할 일은 아니네.","emotion":"amused","dict":true},
-  {"num":7,"speaker":"B","ja":"だから、もう友だち呼んだ。","kana":"だから、もうともだちよんだ。","ko":"그래서 벌써 친구들 불렀어.","emotion":"cheerful"},
-  {"num":8,"speaker":"A","ja":"何人？……え、二十人？","kana":"なんにん？……え、にじゅうにん？","ko":"몇 명? ……뭐, 스무 명?","emotion":"shout"}]}
+{
+ "id": "l1_cover_02",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "life"
+ ],
+ "purpose": [
+  "making_friends"
+ ],
+ "title": "세계에서 제일",
+ "emoji": "🍛",
+ "scene": "룸메이트 리쿠가 카레를 만들었다고 자랑하는 메시지",
+ "speakers": {
+  "A": "{name}",
+  "B": "リク"
+ },
+ "register": "casual",
+ "twist": 8,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "世界",
+   "kana": "せかい",
+   "ko": "세계",
+   "when": "과장해서 최고라고 할 때"
+  },
+  {
+   "ja": "全部",
+   "kana": "ぜんぶ",
+   "ko": "전부",
+   "when": "남김없이 다"
+  },
+  {
+   "ja": "ただ",
+   "kana": "ただ",
+   "ko": "다만",
+   "when": "조건을 하나 붙일 때"
+  },
+  {
+   "ja": "人間",
+   "kana": "にんげん",
+   "ko": "사람",
+   "when": "사람이라면 다 그렇다고 할 때"
+  },
+  {
+   "ja": "無理",
+   "kana": "むり",
+   "ko": "무리",
+   "when": "못 한다고 할 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "カレー作った。世界で一番うまいよ。",
+   "kana": "かれーつくった。せかいでいちばんうまいよ。",
+   "ko": "카레 만들었어. 세상에서 제일 맛있어.",
+   "emotion": "excited"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "マジで？今から帰る！",
+   "kana": "まじで？いまからかえる！",
+   "ko": "진짜? 지금 갈게!",
+   "emotion": "excited",
+   "dict": true
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "ただ、ちょっと多く作りすぎた。",
+   "kana": "ただ、ちょっとおおくつくりすぎた。",
+   "ko": "다만, 좀 너무 많이 만들었어.",
+   "emotion": "worried"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "大丈夫。全部食べるよ。",
+   "kana": "だいじょうぶ。ぜんぶたべるよ。",
+   "ko": "괜찮아. 다 먹을게.",
+   "emotion": "cheerful"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "全部？十人分だけど。",
+   "kana": "ぜんぶ？じゅうにんぶんだけど。",
+   "ko": "전부? 열 명분인데.",
+   "emotion": "surprised"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "…人間には無理だね。",
+   "kana": "…にんげんにはむりだね。",
+   "ko": "…사람이 할 일은 아니네.",
+   "emotion": "amused",
+   "dict": true
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "だから、もう友だち呼んだ。",
+   "kana": "だから、もうともだちよんだ。",
+   "ko": "그래서 벌써 친구들 불렀어.",
+   "emotion": "cheerful"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "何人？……え、二十人？",
+   "kana": "なんにん？……え、にじゅうにん？",
+   "ko": "몇 명? ……뭐, 스무 명?",
+   "emotion": "shout"
+  }
+ ],
+ "written_by": "cg"
+}

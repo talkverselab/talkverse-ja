@@ -1,17 +1,123 @@
-{"id":"l1_friends_01","level":"L1","kind":"chat","domain":["friends"],"purpose":["making_friends"],
- "title":"내일 시간 있어?","emoji":"📱","scene":"언어교류앱에서 알게 된 유카가 밤에 메시지를 보낸다",
- "speakers":{"A":"{name}","B":"ユカ"},"register":"casual","twist":6,"twist_type":"slip","flags":[],
- "key":[{"ja":"ひま？","kana":"ひま？","ko":"한가해?","when":"친구에게 시간 되는지 가볍게 물을 때"},
-        {"ja":"マジで？","kana":"まじで？","ko":"진짜?","when":"놀라거나 반가울 때 맞장구"},
-        {"ja":"いいね","kana":"いいね","ko":"좋네","when":"제안에 바로 찬성할 때"},
-        {"ja":"ちょっと待って","kana":"ちょっとまって","ko":"잠깐만","when":"말을 끊고 확인할 때"},
-        {"ja":"楽しみ","kana":"たのしみ","ko":"기대된다","when":"약속을 정하고 끝인사처럼"}],
- "turns":[
-  {"num":1,"speaker":"B","ja":"ねえ、明日ひま？","kana":"ねえ、あしたひま？","ko":"있잖아, 내일 한가해?","emotion":"cheerful","dict":true},
-  {"num":2,"speaker":"A","ja":"うん、ひまだよ。どうして？","kana":"うん、ひまだよ。どうして？","ko":"응, 한가해. 왜?","emotion":"neutral"},
-  {"num":3,"speaker":"B","ja":"一緒にご飯食べに行かない？","kana":"いっしょにごはんたべにいかない？","ko":"같이 밥 먹으러 안 갈래?","emotion":"excited"},
-  {"num":4,"speaker":"A","ja":"マジで？いいね、行く！","kana":"まじで？いいね、いく！","ko":"진짜? 좋아, 갈래!","emotion":"excited","dict":true},
-  {"num":5,"speaker":"B","ja":"じゃあ、七時にいつものところね。","kana":"じゃあ、しちじにいつものところね。","ko":"그럼 일곱 시에 늘 거기서.","emotion":"cheerful"},
-  {"num":6,"speaker":"A","ja":"オッケー。朝の七時？","kana":"おっけー。あさのしちじ？","ko":"오케이. 아침 일곱 시?","emotion":"neutral"},
-  {"num":7,"speaker":"B","ja":"ちょっと待って。朝からご飯は無理！","kana":"ちょっとまって。あさからごはんはむり！","ko":"잠깐만. 아침부터 밥 먹으러는 무리야!","emotion":"amused"},
-  {"num":8,"speaker":"A","ja":"だよね。じゃあ夜の七時。楽しみ！","kana":"だよね。じゃあよるのしちじ。たのしみ！","ko":"그치. 그럼 저녁 일곱 시. 기대된다!","emotion":"cheerful"}]}
+{
+ "id": "l1_friends_01",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "making_friends"
+ ],
+ "title": "내일 시간 있어?",
+ "emoji": "📱",
+ "scene": "언어교류앱에서 알게 된 유카가 밤에 메시지를 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ユカ"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "slip",
+ "flags": [],
+ "key": [
+  {
+   "ja": "ひま？",
+   "kana": "ひま？",
+   "ko": "한가해?",
+   "when": "친구에게 시간 되는지 가볍게 물을 때"
+  },
+  {
+   "ja": "マジで？",
+   "kana": "まじで？",
+   "ko": "진짜?",
+   "when": "놀라거나 반가울 때 맞장구"
+  },
+  {
+   "ja": "いいね",
+   "kana": "いいね",
+   "ko": "좋네",
+   "when": "제안에 바로 찬성할 때"
+  },
+  {
+   "ja": "ちょっと待って",
+   "kana": "ちょっとまって",
+   "ko": "잠깐만",
+   "when": "말을 끊고 확인할 때"
+  },
+  {
+   "ja": "楽しみ",
+   "kana": "たのしみ",
+   "ko": "기대된다",
+   "when": "약속을 정하고 끝인사처럼"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "ねえ、明日ひま？",
+   "kana": "ねえ、あしたひま？",
+   "ko": "있잖아, 내일 한가해?",
+   "emotion": "cheerful",
+   "dict": true
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "うん、ひまだよ。どうして？",
+   "kana": "うん、ひまだよ。どうして？",
+   "ko": "응, 한가해. 왜?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "一緒にご飯食べに行かない？",
+   "kana": "いっしょにごはんたべにいかない？",
+   "ko": "같이 밥 먹으러 안 갈래?",
+   "emotion": "excited"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "マジで？いいね、行く！",
+   "kana": "まじで？いいね、いく！",
+   "ko": "진짜? 좋아, 갈래!",
+   "emotion": "excited",
+   "dict": true
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "じゃあ、七時にいつものところね。",
+   "kana": "じゃあ、しちじにいつものところね。",
+   "ko": "그럼 일곱 시에 늘 거기서.",
+   "emotion": "cheerful"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "オッケー。朝の七時？",
+   "kana": "おっけー。あさのしちじ？",
+   "ko": "오케이. 아침 일곱 시?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "ちょっと待って。朝からご飯は無理！",
+   "kana": "ちょっとまって。あさからごはんはむり！",
+   "ko": "잠깐만. 아침부터 밥 먹으러는 무리야!",
+   "emotion": "amused"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "だよね。じゃあ夜の七時。楽しみ！",
+   "kana": "だよね。じゃあよるのしちじ。たのしみ！",
+   "ko": "그치. 그럼 저녁 일곱 시. 기대된다!",
+   "emotion": "cheerful"
+  }
+ ],
+ "written_by": "cg"
+}

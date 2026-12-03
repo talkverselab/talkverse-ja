@@ -324,5 +324,6 @@
  ],
  "goal": "상대 말을 못 알아들었을 때 쓰는 생존 표현(ゆっくりお願いします / もう一度お願いします)을 실제 장면에서 익히기",
  "where": "편의점 계산대·X·LINE",
- "twist_type": "chaos"
+ "twist_type": "chaos",
+ "written_by": "cg"
 }

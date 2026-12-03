@@ -750,5 +750,6 @@
  "cast": {
   "B": "man_m_ks",
   "C": "woman_y"
- }
+ },
+ "written_by": "x"
 }

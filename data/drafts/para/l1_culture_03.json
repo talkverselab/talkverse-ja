@@ -236,5 +236,6 @@
    "src": "gemma+claude"
   }
  ],
- "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토",
+ "written_by": "cg"
 }
