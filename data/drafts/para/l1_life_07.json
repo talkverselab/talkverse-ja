@@ -1,0 +1,240 @@
+{
+ "id": "l1_life_07",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "life"
+ ],
+ "purpose": [
+  "daily_life"
+ ],
+ "title": "택배 정체",
+ "emoji": "📦",
+ "scene": "집에 온 무거운 택배를 리쿠가 대신 받아 준다",
+ "speakers": {
+  "A": "{name}",
+  "B": "リク"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "なんか来てたよ",
+   "kana": "なんかきてたよ",
+   "ko": "뭐 와 있던데",
+   "when": "택배·우편이 왔다고 알릴 때",
+   "in_text": false
+  },
+  {
+   "ja": "めっちゃ",
+   "kana": "めっちゃ",
+   "ko": "엄청",
+   "when": "강조할 때",
+   "in_text": true
+  },
+  {
+   "ja": "何それ？",
+   "kana": "なにそれ？",
+   "ko": "그게 뭔데?",
+   "when": "정체를 물을 때",
+   "in_text": true
+  },
+  {
+   "ja": "それ、全部〜？",
+   "kana": "それ、ぜんぶ〜？",
+   "ko": "그거 다 ~?",
+   "when": "양에 놀랐을 때",
+   "in_text": true
+  },
+  {
+   "ja": "多分",
+   "kana": "たぶん",
+   "ko": "아마",
+   "when": "자신 없을 때",
+   "in_text": false
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "ねえ、何か届いてたよ。",
+   "kana": "ねえ、なにかとどいてたよ。",
+   "ko": "야, 뭐 와 있던데.",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "ねえ、荷物来てたよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ねえ、何か届いてたよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ねえ、なんか来てたよ。",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "マジで？ありがとう！",
+   "kana": "まじで？ありがとう！",
+   "ko": "진짜? 고마워!",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "本当？ありがとう！",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "マジで？ありがとう！",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "マジ？ありがとう！",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "めっちゃ重かった。何それ？",
+   "kana": "めっちゃおもかった。なにそれ？",
+   "ko": "엄청 무겁던데. 그거 뭐야?",
+   "emotion": "annoyed",
+   "dict": true,
+   "para": [
+    {
+     "ja": "すごく重かった。何入ってるの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "かなり重かったよ。何それ？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "めっちゃ重かった。何それ？",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "あー…本だよ。",
+   "kana": "あー…ほんだよ。",
+   "ko": "아… 책.",
+   "emotion": "shy",
+   "para": [
+    {
+     "ja": "あー…本だよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "あー…本。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "あー…本。",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "え、全部本なの？",
+   "kana": "え、ぜんぶほんなの？",
+   "ko": "헐, 그게 다 책이야?",
+   "emotion": "surprised",
+   "para": [
+    {
+     "ja": "え、全部本なの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "え、全部本？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "え、全部本？",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "うん。五十冊くらい。",
+   "kana": "うん。ごじゅっさつくらい。",
+   "ko": "응. 쉰 권쯤.",
+   "emotion": "shy",
+   "para": [
+    {
+     "ja": "うん。50冊くらい。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "うん。50本くらい。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "うん。五十くらい。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "それ、全部読むの？",
+   "kana": "それ、ぜんぶよむの？",
+   "ko": "그거 다 읽을 거야?",
+   "emotion": "tsukkomi",
+   "dict": true,
+   "para": [
+    {
+     "ja": "それ、全部読むの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "全部読むつもり？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "それ、全部読むの？",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "いつかね。たぶん。",
+   "kana": "いつかね。たぶん。",
+   "ko": "언젠가. 아마도.",
+   "emotion": "amused",
+   "para": [
+    {
+     "ja": "いつかね。たぶん。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "いつかはね。たぶん。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "いつか。多分。",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}

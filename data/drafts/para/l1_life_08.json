@@ -1,0 +1,240 @@
+{
+ "id": "l1_life_08",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "life"
+ ],
+ "purpose": [
+  "daily_life"
+ ],
+ "title": "청소 당번 가위바위보",
+ "emoji": "✊",
+ "scene": "오늘 청소 당번을 두고 리쿠와 가위바위보로 정한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "リク"
+ },
+ "register": "casual",
+ "twist": 8,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "誰？",
+   "kana": "だれ？",
+   "ko": "누구야?",
+   "when": "차례를 물을 때",
+   "in_text": true
+  },
+  {
+   "ja": "昨日もやったよ",
+   "kana": "きのうもやったよ",
+   "ko": "어제도 했거든",
+   "when": "억울할 때",
+   "in_text": true
+  },
+  {
+   "ja": "じゃんけんで決めよう",
+   "kana": "じゃんけんできめよう",
+   "ko": "가위바위보로 정하자",
+   "when": "공평하게 정할 때",
+   "in_text": true
+  },
+  {
+   "ja": "よろしくね",
+   "kana": "よろしくね",
+   "ko": "잘 부탁해",
+   "when": "일을 넘길 때",
+   "in_text": true
+  },
+  {
+   "ja": "もう一回！",
+   "kana": "もういっかい！",
+   "ko": "한 번 더!",
+   "when": "결과에 불복할 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "ねえ、今日の掃除は誰がやるの？",
+   "kana": "ねえ、きょうのそうじはだれがやるの？",
+   "ko": "저기, 오늘 청소 누구야?",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "ねえ、今日の掃除は誰がやるの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ねえ、今日の掃除当番は誰？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ねえ、今日の掃除って誰？",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "お前だよ。",
+   "kana": "おまえだよ。",
+   "ko": "너야.",
+   "emotion": "teasing",
+   "para": [
+    {
+     "ja": "お前だよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "君だよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "お前だよ。",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "え、昨日もやったよ。",
+   "kana": "え、きのうもやったよ。",
+   "ko": "어, 어제도 했거든.",
+   "emotion": "annoyed",
+   "dict": true,
+   "para": [
+    {
+     "ja": "え、昨日もやったもん。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "え、昨日もやったよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "え、昨日もやったよ。",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "じゃあ、じゃんけんで決めようよ。",
+   "kana": "じゃあ、じゃんけんできめようよ。",
+   "ko": "그럼 가위바위보로 정하자.",
+   "emotion": "cheerful",
+   "para": [
+    {
+     "ja": "じゃあ、じゃんけんで決めようよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "じゃあ、じゃんけんで決めよう。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "じゃあ、じゃんけんで決めよう。",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "いいよ。いくよ！",
+   "kana": "いいよ。いくよ！",
+   "ko": "오케이. 간다!",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "いいよ。いくよ！",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "いいよ。いくぞ！",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "オッケー。行くよ！",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "…負けた。",
+   "kana": "…まけた。",
+   "ko": "…졌다.",
+   "emotion": "sad",
+   "para": [
+    {
+     "ja": "…負けた。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "…負けちゃった。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "…負けた。",
+   "src": "gemma"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "やった！じゃあ、よろしくね。",
+   "kana": "やった！じゃあ、よろしくね。",
+   "ko": "앗싸! 그럼 잘 부탁해.",
+   "emotion": "teasing",
+   "para": [
+    {
+     "ja": "やった！じゃあ、よろしくね。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "やった！お願いね。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "やった！じゃ、よろしくね。",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "待って、もう一回やって！",
+   "kana": "まって、もういっかいやって！",
+   "ko": "잠깐, 한 번 더!",
+   "emotion": "shout",
+   "dict": true,
+   "para": [
+    {
+     "ja": "待って、もう一回やって！",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "待って、もう一回！",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "待って、もう一回！",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}

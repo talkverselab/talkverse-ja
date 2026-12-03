@@ -1,0 +1,240 @@
+{
+ "id": "l1_life_04",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "life"
+ ],
+ "purpose": [
+  "daily_life"
+ ],
+ "title": "열쇠를 두고 나왔다",
+ "emoji": "🔑",
+ "scene": "집 앞에서 열쇠가 없는 걸 알고 리쿠에게 연락한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "リク"
+ },
+ "register": "casual",
+ "twist": 7,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "やばい",
+   "kana": "やばい",
+   "ko": "큰일 났다",
+   "when": "당황했을 때",
+   "in_text": true
+  },
+  {
+   "ja": "いつ帰る？",
+   "kana": "いつかえる？",
+   "ko": "언제 와?",
+   "when": "귀가 시간을 물을 때",
+   "in_text": false
+  },
+  {
+   "ja": "あと〜？",
+   "kana": "あと〜？",
+   "ko": "~이나 더?",
+   "when": "남은 시간에 놀랄 때",
+   "in_text": true
+  },
+  {
+   "ja": "てか",
+   "kana": "てか",
+   "ko": "근데·그보다",
+   "when": "말을 돌릴 때",
+   "in_text": true
+  },
+  {
+   "ja": "〜てみた？",
+   "kana": "〜てみた？",
+   "ko": "~해 봤어?",
+   "when": "해결책을 권할 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "やばい、鍵忘れた。",
+   "kana": "やばい、かぎわすれた。",
+   "ko": "큰일 났다, 열쇠 두고 나왔어.",
+   "emotion": "worried",
+   "dict": true,
+   "para": [
+    {
+     "ja": "やばい、鍵ない。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "やばい、鍵忘れた。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "やばい、鍵忘れた。",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "え、今どこにいるの？",
+   "kana": "え、いまどこにいるの？",
+   "ko": "어, 지금 어딘데?",
+   "emotion": "surprised",
+   "para": [
+    {
+     "ja": "え、今どこにいるの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "え、今どこ？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "え、今どこ？",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "家の前。いつ帰ってくる？",
+   "kana": "いえのまえ。いつかえってくる？",
+   "ko": "집 앞. 언제 와?",
+   "emotion": "worried",
+   "para": [
+    {
+     "ja": "家の前。いつ帰ってくる？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "家の前。いつ戻る？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "家の前。いつ帰る？",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "ごめん、今日は仕事で十時になる。",
+   "kana": "ごめん、きょうはしごとでじゅうじになる。",
+   "ko": "미안, 오늘 일 때문에 열 시야.",
+   "emotion": "polite",
+   "para": [
+    {
+     "ja": "ごめん、今日は仕事で十時になる。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ごめん、今日は仕事で十時まで。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ごめん、今日は仕事で十時。",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "うそ…あと三時間もあるの？",
+   "kana": "うそ…あとさんじかんもあるの？",
+   "ko": "말도 안 돼… 세 시간이나?",
+   "emotion": "sad",
+   "para": [
+    {
+     "ja": "うそ…あと三時間もあるの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "うそ…あと三時間？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "うそ…あと三時間？",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "てか、ドアは見てみた？",
+   "kana": "てか、どあはみてみた？",
+   "ko": "근데 문은 확인해 봤어?",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "それより、ドアは確認した？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "っていうか、ドアは見てみた？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "てか、ドアは見てみた？",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "…開いてた。",
+   "kana": "…あいてた。",
+   "ko": "…열려 있었어.",
+   "emotion": "surprised",
+   "dict": true,
+   "para": [
+    {
+     "ja": "…開いてた。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "…開いてたよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "…開いてた。",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "俺も忘れてた。ごめんね。",
+   "kana": "おれもわすれてた。ごめんね。",
+   "ko": "나도 깜빡했네. 미안.",
+   "emotion": "shy",
+   "para": [
+    {
+     "ja": "俺も忘れてた。ごめんね。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "俺も忘れてた。ごめん。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "俺も忘れてた。ごめん。",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}
