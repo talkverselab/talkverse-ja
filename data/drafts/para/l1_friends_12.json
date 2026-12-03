@@ -1,0 +1,240 @@
+{
+ "id": "l1_friends_12",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "small_talk"
+ ],
+ "title": "어디서 잘랐어?",
+ "emoji": "✂️",
+ "scene": "머리를 자르고 유카에게 사진을 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ユカ"
+ },
+ "register": "casual",
+ "twist": 7,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "見て",
+   "kana": "みて",
+   "ko": "봐 봐",
+   "when": "사진을 보여 줄 때",
+   "in_text": true
+  },
+  {
+   "ja": "めっちゃいいじゃん",
+   "kana": "めっちゃいいじゃん",
+   "ko": "완전 좋잖아",
+   "when": "칭찬할 때",
+   "in_text": true
+  },
+  {
+   "ja": "〜のほうが",
+   "kana": "〜のほうが",
+   "ko": "~ 쪽이 (더)",
+   "when": "둘을 비교할 때",
+   "in_text": true
+  },
+  {
+   "ja": "全然",
+   "kana": "ぜんぜん",
+   "ko": "전혀",
+   "when": "부정을 강하게 할 때",
+   "in_text": true
+  },
+  {
+   "ja": "〜と思う？",
+   "kana": "〜とおもう？",
+   "ko": "~ 같아?",
+   "when": "상대에게 맞혀 보라고 할 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "髪切ったよ。見て。",
+   "kana": "かみきったよ。みて。",
+   "ko": "머리 잘랐어. 봐 봐.",
+   "emotion": "shy",
+   "dict": true,
+   "para": [
+    {
+     "ja": "髪切ったよ。見て。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "髪切ったから見て。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "髪切った。見て。",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "待って、めっちゃいいじゃん！",
+   "kana": "まって、めっちゃいいじゃん！",
+   "ko": "잠깐, 완전 괜찮은데!",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "ちょっと、すごくいいじゃん！",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "待って、いい感じ！",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "待って、めっちゃいいじゃん！",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "本当？前の方がいいかな？",
+   "kana": "ほんとう？まえのほうがいいかな？",
+   "ko": "진짜? 전이 더 낫지 않아?",
+   "emotion": "worried",
+   "para": [
+    {
+     "ja": "本当？前の方がいいかな？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "マジで？前の方がよかった？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "本当？前のほうがよくない？",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "全然。今のほうがいいよ。",
+   "kana": "ぜんぜん。いまのほうがいいよ。",
+   "ko": "전혀. 지금이 더 좋아.",
+   "emotion": "gentle",
+   "para": [
+    {
+     "ja": "全然。今のほうがいいよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ううん。今のほうが好き。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "全然。今のほうが好き。",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "よかった。どこのお店だと思う？",
+   "kana": "よかった。どこのおみせだとおもう？",
+   "ko": "다행이다. 어느 가게 같아?",
+   "emotion": "teasing",
+   "para": [
+    {
+     "ja": "よかった。どこで切ったと思う？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "よかった。どこのお店だと思う？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "よかった。どこの店だと思う？",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "えー、駅前の店かな？",
+   "kana": "えー、えきまえのみせかな？",
+   "ko": "음, 역 앞 가게?",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "えー、駅前のところ？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "えー、駅前の店かな？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "えー、駅前の店？",
+   "src": "gemma"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "自分で切ったんだ。",
+   "kana": "じぶんできったんだ。",
+   "ko": "내가 직접 잘랐어.",
+   "emotion": "amused",
+   "dict": true,
+   "para": [
+    {
+     "ja": "自分で切ったんだ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "自分で切ったよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "自分で切った。",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "うそ！今度、私のもお願い。",
+   "kana": "うそ！こんど、わたしのもおねがい。",
+   "ko": "헐! 다음엔 내 것도 부탁해.",
+   "emotion": "surprised",
+   "para": [
+    {
+     "ja": "うそ！次、私のもやって。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "うそ！今度、私のもお願い。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "うそ！次、私のもお願い。",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}
