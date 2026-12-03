@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../services/learner_prefs.dart';
+import '../core/tr_text.dart';
 
 /// 후리가나 표시/미표시 버튼(앱바용) — 전역 `LearnerPrefs.furigana` 하나를 바꾼다. 기본 미표시.
 /// 표시로 켤 때는 「힘들어도 후리가나를 보지 않고 익혀보세요」를 한 번 알린다(사용자 지시 2026-11-07).

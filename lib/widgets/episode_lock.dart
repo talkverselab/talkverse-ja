@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../screens/paywall_screen.dart';
 import '../services/dialogue_service.dart';
 import '../services/paywall_gate.dart';
+import '../core/tr_text.dart';
 
 /// 편을 여는 화면의 잠금(uk 12-03 4753e41f) — 목록이 아니라 편 화면에서 막는다.
 /// 커리큘럼·JLPT 준비처럼 다른 길로 들어와도 잠긴 편은 본문 대신 이 안내가 나오고 열람 기록도 남기지 않는다.

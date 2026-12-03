@@ -2,7 +2,7 @@
 import '../services/achievements.dart';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -15,6 +15,7 @@ import '../services/ko_reading.dart';
 import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
 import '../services/usage_pages.dart';
+import '../core/tr_text.dart';
 
 /// 토크버스 커리큘럼 L0 — 자주 쓰는 문장 200개와 한자 160자, 하루 40문장 × 5일(사용자 2026-12-02 「160자를 5일 안에 … 50 40 30 20 20 누적복습 … L0도 5일기준」).
 /// 한자는 문장에 나오는 차례로 하루 50·40·30·20·18자(巨·殺 는 뺌). 베트남어 과정이 본보기.

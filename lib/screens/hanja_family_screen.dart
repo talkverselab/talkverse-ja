@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -9,6 +9,7 @@ import '../services/kanji_index_service.dart';
 import '../widgets/family_map.dart';
 import '../widgets/japanese_decor.dart';
 import '../widgets/selectable_ja_text.dart';
+import '../core/tr_text.dart';
 
 /// 「패밀리 한자」 — 한자유니버스 가족 DB(한자 세션 지시 2026-11-02): 소리 가족(발음부) + 책 가족(교재 소리 쌍) + 헷갈리는 쌍.
 /// 목록(가족 뿌리) → 가족 지도(FamilyMap) + 구성원 → 글자 탭 = 한자 팝업(글자 형성·어원·모핑 그림). 아이패드: 왼쪽 목록 · 오른쪽 가족.

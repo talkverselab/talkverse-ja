@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../services/jlpt_plan.dart';
 import 'achievement_screen.dart';
@@ -41,6 +41,7 @@ import 'jlpt_prep_screen.dart';
 import 'jlpt_course_screen.dart';
 import 'jlpt_patterns_screen.dart';
 import 'app_guide_screen.dart';
+import '../core/tr_text.dart';
 
 /// 배우기 맨 위 요약 띠 등에서 탭을 바꿔 달라고 할 때(달성률 탭 = 3).
 final mainTabRequest = ValueNotifier<int?>(null);

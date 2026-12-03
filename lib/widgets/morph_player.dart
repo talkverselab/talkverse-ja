@@ -3,11 +3,12 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../services/morph_cache.dart';
+import '../core/tr_text.dart';
 
 /// 그림 → 글자 모핑 재생기 — 한자앱 `lib/widgets/morph_player.dart` 복제(한자 세션 지시 2026-11-02).
 /// 한 번만 재생하고 마지막 장면(글자)에서 멈춘다. 그때 ↻ 다시 재생 버튼. 상태 pending 은 제작용 빌드에서만 표시.

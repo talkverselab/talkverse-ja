@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import '../services/kanji_index_service.dart';
 import '../widgets/japanese_decor.dart';
 import '../widgets/selectable_ja_text.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 한자 사전 — 검색(한자·뜻·읽기·단어) + 빈도순 브라우저 (1,078자).
 class KanjiDictionaryScreen extends StatefulWidget {

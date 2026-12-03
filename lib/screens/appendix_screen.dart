@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -13,6 +13,7 @@ import '../widgets/word_card.dart';
 import '../widgets/word_sheet.dart';
 import 'kana_keyboard_screen.dart';
 import 'word_unit_flash_screen.dart';
+import '../core/tr_text.dart';
 
 /// 부록 — 정규과정 밖의 자료 모음(vi 체크리스트 2-13, 사용자 2026-12-03).
 /// ① JLPT 어휘(급수별 20낱말 묶음 · 그림 단어 카드 · 플래시카드) ② 가나 키보드 연습.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import '../services/kanji_index_service.dart';
@@ -7,6 +7,7 @@ import '../widgets/japanese_decor.dart';
 import '../widgets/selectable_ja_text.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 한자음 매핑 — 한국 한자음(훈음의 '음') ↔ 일본 음독(音読み).
 /// zh 발음부(声旁) 화면 스타일: 카드 그리드 → 탭하면 한자 가족 시트.

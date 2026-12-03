@@ -1,7 +1,7 @@
 import '../core/embed_env.dart';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../widgets/word_card.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -14,6 +14,7 @@ import '../core/platform.dart';
 import '../core/l10n.dart';
 import '../core/pane.dart';
 import 'gairaigo_quiz_screen.dart';
+import '../core/tr_text.dart';
 
 /// 영어등유래단어 — 외래어가 일본어로 음차되는 규칙(영어) + 유래 언어별 줄기.
 /// 예외는 [예외] 배지.

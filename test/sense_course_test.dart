@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:japanese_universe/core/ui_lang.dart';
 import 'package:japanese_universe/core/l10n.dart';
 import 'package:japanese_universe/screens/sense_course_screen.dart';
 import 'package:japanese_universe/services/purchase.dart';
@@ -106,8 +107,8 @@ void main() {
     t.view.physicalSize = const Size(320, 3000);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
-    AppLangPrefs.lang.value = AppLang.en; // 영어 설명판은 영어 화면에서만
-    addTearDown(() => AppLangPrefs.lang.value = AppLang.ko);
+    UiLang.code = 'en'; // 영어 설명판은 영어 화면에서만
+    addTearDown(() => UiLang.code = 'ko');
     await t.pumpWidget(const MaterialApp(home: SenseLessonScreen(index: 0)));
     await settle(t, find.byKey(const ValueKey('sense-finish')));
     expect(t.takeException(), isNull);
@@ -131,22 +132,22 @@ void main() {
 
   test('영상은 화면 언어별 칸 — 영어 설명판(video_en)은 한국어 화면에서 숨음', () {
     const ls = <String, dynamic>{'id': 'L0-ep0', 'kind': 'memorize', 'sentences': [], 'video_en': 'https://x/en.mp4'};
-    expect(SenseCourse.videoOf(ls, AppLang.ko), '');
-    expect(SenseCourse.videoOf(ls, AppLang.en), 'https://x/en.mp4');
-    expect(SenseCourse.videoOf(ls, AppLang.zh), 'https://x/en.mp4');
+    expect(SenseCourse.videoOf(ls, 'ko'), '');
+    expect(SenseCourse.videoOf(ls, 'en'), 'https://x/en.mp4');
+    expect(SenseCourse.videoOf(ls, 'zh-Hant'), 'https://x/en.mp4');
     const both = <String, dynamic>{'video': 'https://x/ko.mp4', 'video_en': 'https://x/en.mp4'};
-    expect(SenseCourse.videoOf(both, AppLang.ko), 'https://x/ko.mp4');
-    expect(SenseCourse.videoOf(both, AppLang.en), 'https://x/en.mp4');
-    expect(SenseCourse.videoOf(const {'video': 'https://x/v.mp4'}, AppLang.en), 'https://x/v.mp4');
-    expect(SenseCourse.videoOf(const {'video': 'https://x/v.mp4', 'video_ja': 'https://x/ja.mp4'}, AppLang.ja), 'https://x/ja.mp4');
+    expect(SenseCourse.videoOf(both, 'ko'), 'https://x/ko.mp4');
+    expect(SenseCourse.videoOf(both, 'en'), 'https://x/en.mp4');
+    expect(SenseCourse.videoOf(const {'video': 'https://x/v.mp4'}, 'en'), 'https://x/v.mp4');
+    expect(SenseCourse.videoOf(const {'video': 'https://x/v.mp4', 'video_ja': 'https://x/ja.mp4'}, 'ja'), 'https://x/ja.mp4');
     const ko = <String, dynamic>{'lang': 'ko', 'video': 'https://x/ko.mp4'};
-    expect(SenseCourse.videoOf(ko, AppLang.ko), 'https://x/ko.mp4');
-    expect(SenseCourse.videoOf(ko, AppLang.en), '');
-    AppLangPrefs.lang.value = AppLang.ko;
+    expect(SenseCourse.videoOf(ko, 'ko'), 'https://x/ko.mp4');
+    expect(SenseCourse.videoOf(ko, 'en'), '');
+    AppLangPrefs.lang.value = 'ko';
     expect(SenseCourse.hasContent(Map<String, dynamic>.from(ls)), false);
-    AppLangPrefs.lang.value = AppLang.en;
+    UiLang.code = 'en';
     expect(SenseCourse.hasContent(Map<String, dynamic>.from(ls)), true);
-    AppLangPrefs.lang.value = AppLang.ko;
+    AppLangPrefs.lang.value = 'ko';
   });
 
   test('묶음 원고 — 영상 급: 한국어 설명판(lang ko) + 영어 설명판 7편(video_en), 주소는 서버 영상 폴더', () {

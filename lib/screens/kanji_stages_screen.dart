@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/pane.dart';
 import '../core/theme.dart';
@@ -8,6 +8,7 @@ import '../widgets/japanese_decor.dart';
 import 'kanji_learn_screen.dart';
 import 'kanji_quiz_screen.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 한자 단계 목록 — JLPT N5→N1 순, 레벨 안 회화 빈도순 20자 × N단계. 단계 탭 → 누적 4지선다 퀴즈.
 class KanjiStagesScreen extends StatefulWidget {

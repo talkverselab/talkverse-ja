@@ -1,6 +1,6 @@
 import '../services/usage_pages.dart';
 import '../widgets/sync_status_card.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'download_settings_screen.dart';
@@ -22,6 +22,9 @@ import 'login_screen.dart';
 import 'paywall_screen.dart';
 import '../widgets/japanese_decor.dart';
 import '../core/l10n.dart';
+import '../core/ui_lang.dart';
+import 'ui_lang_select_screen.dart';
+import '../core/tr_text.dart';
 
 
 class ProfileScreen extends StatefulWidget {
@@ -57,27 +60,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.dispose();
   }
 
-  /// 표시 언어 고르기 — 탭마다 돌리지 않고 목록에서 고른다(바꾸면 앱이 새로 그려진다).
-  Future<void> _pickLanguage() async {
-    final picked = await showDialog<AppLang>(
-      context: context,
-      builder: (c) => SimpleDialog(
-        backgroundColor: AppColors.washi,
-        title: Text(tr('언어 / Language')),
-        children: [
-          for (final l in AppLang.values)
-            ListTile(
-              key: ValueKey('lang-${l.name}'),
-              title: Text(l.label, style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.sumi)),
-              trailing: l == AppLangPrefs.lang.value ? const Icon(Icons.check, color: AppColors.beni, size: 20) : null,
-              onTap: () => Navigator.pop(c, l),
-            ),
-        ],
-      ),
-    );
-    if (picked != null && picked != AppLangPrefs.lang.value) await AppLangPrefs.set(picked);
-  }
-
+  /// 화면 언어 고르기(21개) — 고르면 앱이 새 언어로 다시 그려진다(2026-12-03 vi 방식).
+  Future<void> _pickLanguage() => openFull(context, (_) => const UiLangSelectScreen());
 
   Future<void> _resetProgress() async {
     final ok = await showDialog<bool>(
@@ -281,7 +265,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _SettingItem(
                 icon: Icons.language,
                 title: tr('언어 / Language'),
-                subtitle: AppLangPrefs.lang.value.label,
+                subtitle: UiLang.nameOf(UiLang.code),
                 onTap: _pickLanguage),
             // 통합 앱(Talkverse)에서만: 다른 언어 앱으로(2026-11-09)
             if (switchLanguage != null)

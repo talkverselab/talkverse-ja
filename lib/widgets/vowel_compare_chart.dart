@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import '../services/kana_phonetics.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// IPA 모음 사다리꼴 1장 위에 일본어 모음(빨강 ●)과
 /// 이웃한 영어 모음들(파랑 ●)을 함께 찍어 위치 차이를 보여준다.

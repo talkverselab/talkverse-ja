@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import 'word_card.dart';
 import '../core/prefs.dart';
@@ -15,6 +15,7 @@ import '../services/tts_service.dart';
 import '../services/word_service.dart';
 import 'japanese_decor.dart';
 import 'word_sheet.dart';
+import '../core/tr_text.dart';
 
 /// 회화 앞의 「새 단어」 → 「문법 한 장」 → 회화(vi 체크리스트 2-4·2-5, 2026-12-03 — 베트남어 앱 episode_word_intro·episode_grammar_intro 를 옮김).
 /// 처음 만든 것(2026-11-08): 편을 처음 열면 「새 단어·문법」 목록을 바닥 시트로 한 번 띄움 → 이제는 편을 열 때마다

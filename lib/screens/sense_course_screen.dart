@@ -3,12 +3,13 @@ import '../core/level_label.dart';
 import '../services/usage_pages.dart';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import '../services/script_sync.dart';
 import 'package:http/http.dart' as http;
 import 'package:video_player/video_player.dart';
 
 import '../core/l10n.dart';
+import '../core/ui_lang.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
 import '../core/prefs.dart';
@@ -18,6 +19,7 @@ import '../services/tts_service.dart';
 import '../widgets/selectable_ja_text.dart';
 import 'gairaigo_screen.dart';
 import '../services/paywall_gate.dart';
+import '../core/tr_text.dart';
 
 /// 언어감각 익히기 — 정규과정(2026-11-11 사용자 지시). L1~L10, 급마다 외울 대화 1회 + 참고(2026-11-17 전면 수정).
 /// 회차 = 문법 짧은 설명(points.tip) → 감 익히는 문장(points.sentences). 데이터 `assets/data/grammar/sense_course.json`.
@@ -49,11 +51,11 @@ class SenseCourse {
 
   /// 회차 영상 주소 — 앱 표시 언어별 칸 `video_<언어>` 가 먼저(ko·en·ja·zh), 없으면 한국어가 아닌 화면은 `video_en`, 마지막으로 `video`(2026-11-26: 한국어 화자에게 영어 설명 영상이 나오던 것).
   /// 회차에 `lang` 이 있으면 그 화면 언어에서만 영상이 나온다. 영어 설명판은 `video_en` 에만 두면 한국어 화면에서는 안 보이고, 이 칸을 모르는 옛 빌드에서도 영상 없는 회차라 숨는다.
-  static String videoOf(Map<String, dynamic> ls, [AppLang? lang]) {
-    final l = lang ?? AppLangPrefs.lang.value;
-    if (ls['lang'] is String && ls['lang'] != l.name) return ''; // 한 언어 화자용 회차(`lang: ko` = 한국어 설명판) — 옛 빌드는 이 칸을 몰라 `video` 를 그대로 보여 줌
+  static String videoOf(Map<String, dynamic> ls, [String? lang]) {
+    final l = lang ?? UiLang.code;
+    if (ls['lang'] is String && ls['lang'] != l) return ''; // 한 언어 화자용 회차(`lang: ko` = 한국어 설명판) — 옛 빌드는 이 칸을 몰라 `video` 를 그대로 보여 줌
     String? at(String k) => (ls[k] is String && (ls[k] as String).isNotEmpty) ? ls[k] as String : null;
-    return at('video_${l.name}') ?? (l == AppLang.ko ? null : at('video_en')) ?? at('video') ?? '';
+    return at('video_$l') ?? (l == 'ko' ? null : at('video_en')) ?? at('video') ?? '';
   }
 
   /// 내용이 있는 회차인가 — 외울 문장·참고 항목·다른 메뉴 버튼 중 하나라도 있어야 보인다.

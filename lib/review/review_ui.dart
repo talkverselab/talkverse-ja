@@ -5,10 +5,11 @@ import '../core/l10n.dart';
 import 'dart:io';
 import '../services/content_sync.dart';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import 'review_engine.dart';
 import 'review_service.dart';
+import '../core/tr_text.dart';
 
 /// 카드 한 장의 내용. prompt = 학습자 언어(한국어) 뜻, target = 목표어.
 class ReviewFace {

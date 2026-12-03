@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/platform.dart';
@@ -6,6 +6,7 @@ import '../core/prefs.dart';
 import '../core/theme.dart';
 import '../data/db/seed_loader.dart';
 import '../services/content_sync.dart';
+import '../core/tr_text.dart';
 
 /// 내려받기 설정 — 회화 단계·단어 급·음성을 골라 그 몫만 기기에 받는다(저장됨). 아래에 변경 기록(사용자 지시 2026-11-10).
 class DownloadSettingsScreen extends StatefulWidget {

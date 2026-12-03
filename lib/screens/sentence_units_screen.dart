@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/level_label.dart';
 import '../core/l10n.dart';
@@ -11,6 +11,7 @@ import '../services/learner_prefs.dart';
 import '../services/mastery.dart';
 import 'dialogue_screen.dart' show openDialogueAt;
 import 'word_unit_flash_screen.dart';
+import '../core/tr_text.dart';
 
 /// 문장 10 단원(사용자 지시 2026-11-11 uk 경유 「단어는 20개 문장은 10개」).
 /// 그 급(R0~R4) 회화에 실제 나온 줄을 편 순서대로 10줄씩 묶는다. 말이 아닌 줄(「……。」·괄호 지문·♡)과 같은 문장은 뺀다.

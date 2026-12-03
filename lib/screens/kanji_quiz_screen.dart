@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:drift/drift.dart' hide Column;
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import '../data/db/app_database.dart';
@@ -10,6 +10,7 @@ import '../services/kanji_index_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/selectable_ja_text.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 한자 4~8지선다 퀴즈(단계가 오를수록 보기 증가, 헷갈리는 오답 우선) — 현재 단계 출제, 누적 단계는 오답 풀.
 class KanjiQuizScreen extends StatefulWidget {

@@ -1,12 +1,13 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../services/hanja_family_service.dart';
 import '../services/morph_cache.dart';
 import 'morph_player.dart';
+import '../core/tr_text.dart';
 
 /// 소리 가족 마인드맵 — 한자앱 `lib/widgets/family_map.dart` 복제(한자 세션 지시 2026-11-02).
 /// 가운데 씨앗(소리 부품)에서 가지가 뻗고, 가지 색은 한국 한자음이 씨앗과 얼마나 같은지(동일/거의 비슷/조금 다름/다름).

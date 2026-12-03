@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -9,6 +9,7 @@ import '../services/tts_service.dart';
 import '../widgets/japanese_decor.dart';
 import '../widgets/selectable_ja_text.dart';
 import 'kanji_quiz_screen.dart';
+import '../core/tr_text.dart';
 
 /// 「한자 배우기」 — 단계(20자)를 한 글자씩 **먼저 배우고**(한자유니버스 공용 DB: 글자 형성·팁·어원·소리 가족·그림 + 읽기·단어),
 /// 다 보면 그 단계 4지선다로 간다(사용자 지시 2026-11-02 "바로 문제로 나와… 배우기가 나와야").

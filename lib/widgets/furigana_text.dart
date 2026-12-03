@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import '../services/kanji_index_service.dart';
 import '../services/word_service.dart';
 import 'selectable_ja_text.dart';
+import '../core/tr_text.dart';
 
 /// 후리가나(루비) 텍스트 — 분절 위에 읽기 표시. 한자 탭 → 한자 정보 시트 (tappable=true).
 class FuriganaText extends StatelessWidget {

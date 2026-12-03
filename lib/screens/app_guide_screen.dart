@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
 import '../widgets/japanese_decor.dart';
+import '../core/tr_text.dart';
 
 /// 앱 사용법 — 처음 쓰는 사람을 위한 순서·탭별 안내·알아 둘 것(사용자 지시 2026-11-08 "앱사용법 만들라고 했잖아").
 /// 들어가는 곳: 두 화면 왼쪽 레일 맨 아래(「앱 소개」 위), 설정 및 프로필 → 정보.

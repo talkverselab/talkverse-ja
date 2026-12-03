@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import '../services/tts_service.dart';
@@ -7,6 +7,7 @@ import '../widgets/kana_sound_sheet.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
 import '../services/achievements.dart';
+import '../core/tr_text.dart';
 
 const _hira = [
   ['あ', 'い', 'う', 'え', 'お'],

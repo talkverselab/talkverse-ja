@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -9,6 +9,7 @@ import '../services/romaji.dart';
 import '../services/tts_service.dart';
 import '../services/word_service.dart';
 import 'l0_course_screen.dart' show L0Data;
+import '../core/tr_text.dart';
 
 /// 가나 키보드 연습(vi 키보드 연습을 일본어로, 사용자 2026-12-03 vi 체크리스트 2-13).
 /// 첫 화면 = 가나 넣는 법(로마자 입력·12키 플릭) 한 장 + 「낱말 따라 쓰기」「문장 따라 쓰기」 묶음.

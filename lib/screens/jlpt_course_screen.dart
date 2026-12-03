@@ -3,7 +3,7 @@ import '../services/usage_pages.dart';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/embed_env.dart';
@@ -16,6 +16,7 @@ import '../services/paywall_gate.dart';
 import '../services/tts_service.dart';
 import 'jlpt_patterns_screen.dart';
 import 'word_unit_flash_screen.dart';
+import '../core/tr_text.dart';
 
 /// 급별 JLPT 과정(사용자 지시 2026-11-28) — N5~N1 을 장으로 나눠 낱말 → 문형 → 대화 읽기 → 대화 듣기 → 복습 문제.
 /// 낱말은 쉬운 한자(자주 쓰는 한자·같은 소리 부품 패밀리) 순의 한자 묶음, 읽기·듣기는 시험 지문이 아니라 일상 대화(영화·음악·애니 같은 관심사, 자체 작성 — 사용자 2026-11-28 「일상대화로」).

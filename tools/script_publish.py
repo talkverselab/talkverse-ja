@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """원고를 서버에 올려 깔린 앱이 심사·새 빌드 없이 받게 한다(사용자 지시 2026-11-17). 규격 = docs/CONTENT_SYNC.md §6.
 
-대상(이 도구가 원본 — 옛 도구로 덮어쓰지 말 것): 회화 편 `assets/data/dialogues/R0~R4/**.json`(편 파일의 무료 표시 `free` 포함) + `assets/data/grammar/**.json`(언어감각 과정) + `assets/data/sentences/**.json`(L0 자주 쓰는 문장).
+대상(이 도구가 원본 — 옛 도구로 덮어쓰지 말 것): 회화 편 `assets/data/dialogues/R0~R4/**.json`(편 파일의 무료 표시 `free` 포함) + `assets/data/grammar/**.json`(언어감각 과정) + `assets/data/sentences/**.json`(L0 자주 쓰는 문장) + `assets/data/i18n/*.json`(화면 언어 번역 묶음).
 앱 안 기준표 `assets/data/script_rev.json`(rev·파일별 sha1 앞 12자리)과 지금 파일을 견주어 바뀐 것만 올린다.
 
   python3 tools/script_publish.py             # 무엇이 바뀌었는지만 본다(아무것도 안 올림)
@@ -42,7 +42,7 @@ def bundled_dirs():
 def current():
     dirs = bundled_dirs()
     paths = [p for p in sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))) if str(Path(p).parent.relative_to(DATA)) in dirs]
-    paths += sorted(glob.glob(str(DATA / 'grammar/**/*.json'), recursive=True)) + sorted(glob.glob(str(DATA / 'sentences/**/*.json'), recursive=True))   # 언어감각·문법 + L0 자주 쓰는 문장(vi 체크리스트 1-3, 2026-12-03)
+    paths += sorted(glob.glob(str(DATA / 'grammar/**/*.json'), recursive=True)) + sorted(glob.glob(str(DATA / 'sentences/**/*.json'), recursive=True)) + sorted(glob.glob(str(DATA / 'i18n/*.json')))   # 화면 언어 번역 묶음(2026-12-03) · 언어감각·문법 + L0 자주 쓰는 문장(vi 체크리스트 1-3, 2026-12-03)
     out = {}
     for p in paths:
         b = Path(p).read_bytes()

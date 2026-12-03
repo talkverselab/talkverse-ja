@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import '../services/content_sync.dart';
 import '../widgets/furigana_toggle.dart';
 
@@ -12,6 +12,7 @@ import '../services/learner_prefs.dart';
 import '../services/dialogue_audio.dart';
 import '../widgets/japanese_decor.dart';
 import '../widgets/lemma_chips.dart';
+import '../core/tr_text.dart';
 
 /// 편의 문장 플래시카드 — 앞면은 **그림만**(글자 없음, 사용자 지시 2026-11-03), 탭하면 일본어·가나·독음·한국어.
 /// 그림 = 턴 장면 그림(`art`) → 핵심 단어 그림 → 장면 카드. 틀림/맞음 2단계, 틀린 카드는 끝에 다시.

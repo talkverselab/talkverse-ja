@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import '../services/content_sync.dart';
 import '../core/prefs.dart';
 
@@ -12,6 +12,7 @@ import '../widgets/japanese_decor.dart';
 import '../widgets/selectable_ja_text.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 복습 덱 목록 — decks/*.json (L1 회화 · native 회화체 · R1 골격 · 한자 80 · 교육부 어휘).
 class FlashcardScreen extends StatefulWidget {

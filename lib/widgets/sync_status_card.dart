@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/db/seed_loader.dart';
 import '../services/art_service.dart';
 import '../services/content_sync.dart';
+import '../core/tr_text.dart';
 
 /// 프로필의 내려받기 현황(사용자 지시 2026-11-11 "프로필에 db다운로드 진행률 보이고 재시작 버튼도").
 /// 종류별 받은 수/전체·%·막대, 마지막으로 받은 시각·콘텐츠 번호·단어표(DB) 번호, 「다시 받기」.

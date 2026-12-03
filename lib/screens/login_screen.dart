@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../widgets/legal_links.dart';
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../services/account.dart';
+import '../core/tr_text.dart';
 
 /// 로그인 — Talkverse 공용 계정(한자앱 `login_screen.dart` 복제, 2026-11-02). 서버에 설정된 제공자만 버튼으로 보인다(iOS 는 Apple 네이티브 항상).
 /// 네 버튼은 늘 구글·네이버·카카오·애플 순(사용자 지시); 서버에 아직 없는 제공자는 누르면 '준비 중'. 아래 이메일 로그인은 심사·테스트용 데모 계정만.

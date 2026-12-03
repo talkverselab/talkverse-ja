@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart' hide Column;
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import '../core/prefs.dart';
 
 import '../core/theme.dart';
@@ -11,6 +11,7 @@ import '../widgets/japanese_decor.dart';
 import 'episode_screen.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 카드 학습 상태: 몰라요 / 공부중 / 알아요.
 /// DB 매핑: 알아요=learned true · 공부중=learned false+reviewCount>0 ·

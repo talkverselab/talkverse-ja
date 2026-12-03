@@ -1,8 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
+import '../core/tr_text.dart';
 
 /// 落款 (らっかん) — 사각 인장. 기본은 「일본어」 워드마크 그라데이션(구리 → 황갈), 색을 주면 그 단색.
 class SealStamp extends StatelessWidget {

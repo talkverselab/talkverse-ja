@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/theme.dart';
@@ -6,6 +6,7 @@ import '../screens/hanja_family_screen.dart' show openHanjaFamily;
 import '../services/hanja_family_service.dart';
 import '../services/kanji_index_service.dart';
 import 'selectable_ja_text.dart' show showKanjiSheet;
+import '../core/tr_text.dart';
 
 /// 단어 속 한자를 소리 가족으로 엮는다(사용자 지시 2026-11-11 "단어 안에서도 한자가 있으면 패밀리 한자로 엮이도록").
 /// 한자마다 한 줄: 씨앗(소리 부품) + 같은 가족 글자들. 글자를 누르면 한자 팝업, 「가족 지도」는 가족 화면.

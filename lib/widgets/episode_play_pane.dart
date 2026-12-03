@@ -2,7 +2,7 @@ import 'dart:async';
 import '../services/content_sync.dart';
 import 'furigana_toggle.dart';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -18,6 +18,7 @@ import 'learner_setup_dialog.dart';
 import '../services/dialogue_audio.dart';
 import 'achievement_desk.dart';
 import 'selectable_ja_text.dart';
+import '../core/tr_text.dart';
 
 /// 「모든 문장 듣기」 재생 패널 — Grok UXUI 시안 02 「만화책 읽기형」(사용자 확정 2026-11-02, `data/review/uxui/sian_02.md`).
 ///

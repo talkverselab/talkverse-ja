@@ -1,9 +1,10 @@
 import 'achievements.dart';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/prefs.dart';
+import '../core/tr_text.dart';
 
 /// 카드 숙련도 0~100%(사용자 지시 2026-11-11 uk 경유 「%로 하고 파랑에서 빨강으로」).
 /// 알았음 +20 · 다시 −20(0 밑으로 안 감) · 오래 안 보면 7일마다 −5.

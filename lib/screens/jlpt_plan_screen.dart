@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -16,6 +16,7 @@ import 'dialogue_screen.dart';
 import 'jlpt_course_screen.dart';
 import 'jlpt_patterns_screen.dart';
 import 'word_unit_flash_screen.dart';
+import '../core/tr_text.dart';
 
 const _kSet = 20;
 

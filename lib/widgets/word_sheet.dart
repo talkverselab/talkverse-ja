@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import '../services/kanji_index_service.dart';
@@ -10,6 +10,7 @@ import 'japanese_decor.dart';
 import 'selectable_ja_text.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 단어 정보 시트 열기
 Future<void> showWordSheet(BuildContext context, WordEntry word) {

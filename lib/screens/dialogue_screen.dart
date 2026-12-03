@@ -1,6 +1,6 @@
 import '../core/level_label.dart';
 import '../services/usage_pages.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../widgets/dialogue_preview.dart';
@@ -19,6 +19,7 @@ import '../widgets/japanese_decor.dart';
 import '../widgets/selectable_ja_text.dart';
 import 'custom_script_screen.dart';
 import 'dialogue_card_screen.dart';
+import '../core/tr_text.dart';
 
 /// 새 회화(R0~R4) 주제 목록 → 편 목록 → 편 화면 — Grok UXUI 시안 02 「만화책 읽기형」(사용자 확정 2026-11-02).
 /// 아이패드: 홈 맨 위 「오늘의 컷」, 편 화면 = 왼쪽 대화 스크립트 + 오른쪽 큰 장면 컷(말풍선) + 하단 재생 컨트롤.

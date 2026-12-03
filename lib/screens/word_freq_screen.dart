@@ -3,7 +3,7 @@ import '../core/embed_env.dart';
 import 'dart:convert';
 
 import 'package:csv/csv.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/l10n.dart';
@@ -16,6 +16,7 @@ import '../services/word_service.dart' show WordService;
 import '../widgets/japanese_decor.dart';
 import '../widgets/word_card.dart';
 import 'word_unit_flash_screen.dart';
+import '../core/tr_text.dart';
 
 /// 절벽 단어 — 회화 빈도 1~2,000위를 절벽구간(R1~R5)별 **20어 단원**으로, 단어는 **네모 타일**로 보여 준다(사용자 지시 2026-11-07).
 /// 위 버튼 「절벽구간 단어만 / 회화 단어 포함」 — 포함이면 215편 회화에 나오지만 2,000위 밖인 단어(assets/data/freq/conv_words_ja.json)가

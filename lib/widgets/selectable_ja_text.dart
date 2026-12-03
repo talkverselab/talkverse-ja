@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import '../services/content_sync.dart';
 
 import '../core/theme.dart';
@@ -18,6 +18,7 @@ import 'word_card.dart';
 import '../services/cum_words.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 문장 본문 — 레마(내용어)마다 **탭하면 단어창**, 한자는 길게 누르면(레마 밖 한자는 탭으로) 한자 시트. 후리가나는 레마 읽기로 얹는다
 /// (전역 설정 `LearnerPrefs.furigana`, 기본 미표시). 사용자 지시 2026-11-07 "문장 레마별로 단어창 바로 뜨게 … 한자도 되고 레마가 되는 경우".

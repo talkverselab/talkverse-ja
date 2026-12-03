@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/platform.dart';
@@ -8,6 +8,7 @@ import '../services/purchase.dart';
 import '../widgets/legal_links.dart';
 import 'custom_script_screen.dart' show kCustomScriptLive;
 import 'login_screen.dart';
+import '../core/tr_text.dart';
 
 /// 유료 잠금 시트 — 상품 고르기 + 인앱 결제(출시 점검 2026-11-09).
 /// 스토어 규정: 가격·기간·자동 갱신·해지 방법을 구매 버튼 가까이, 평생은 「서비스 운영 기간 동안」, 구매 복원, 미리 선택된 상품 없음,

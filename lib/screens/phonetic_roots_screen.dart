@@ -2,7 +2,7 @@ import '../core/level_label.dart';
 import '../core/embed_env.dart';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/theme.dart';
@@ -12,6 +12,7 @@ import '../widgets/japanese_decor.dart';
 import '../widgets/selectable_ja_text.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 발음부(音符) 탐색 — IDS 분해 + 음독 일치 자동판정 (JLPT 한자 기반).
 /// 카드를 탭하면 그 발음부를 공유하는 한자 가족 시트가 열린다. zh 声旁 화면 포팅.

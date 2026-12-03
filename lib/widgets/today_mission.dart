@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import 'japanese_decor.dart';
+import '../core/tr_text.dart';
 
 /// 오늘의 학습 카드 — 현재 진행 중인 에피소드 (후지산 일러스트 + progress).
 class TodayMissionCard extends StatelessWidget {

@@ -1,7 +1,7 @@
 import '../core/embed_env.dart';
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import '../services/kana_phonetics.dart';
@@ -9,6 +9,7 @@ import 'vowel_compare_chart.dart';
 import '../services/tts_service.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 가나 탭 → 발음 상세 시트.
 /// 열리면 1초 뒤 자동 재생, IPA·조음 위치·영어/한국어 비교, 다시듣기 버튼.

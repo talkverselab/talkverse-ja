@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/level_label.dart';
 import '../core/l10n.dart';
@@ -13,6 +13,7 @@ import '../services/tts_service.dart';
 import '../services/word_examples.dart';
 import '../widgets/word_kanji_families.dart';
 import 'dialogue_screen.dart' show openDialogueAt;
+import '../core/tr_text.dart';
 
 /// 단원 플래시카드·단어 시트에 넘기는 단어 한 개(절벽·JLPT 공용).
 class StudyWord {

@@ -3,7 +3,7 @@ import 'jlpt_plan_screen.dart';
 import '../services/usage_pages.dart';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -17,6 +17,7 @@ import '../services/paywall_gate.dart';
 import '../widgets/episode_lock.dart';
 import '../services/word_service.dart';
 import '../widgets/japanese_decor.dart';
+import '../core/tr_text.dart';
 
 /// 토크버스 커리큘럼 — 전 언어 공통 기준(`~/talkverse/CURRICULUM_SPEC.md`, 2026-11-22). 일본어앱이 기준 구현.
 /// 레벨 고르기 → 다이얼로그 고르기(3·5·10) → 편마다 듣기·확인 문제 → 코스 시험(80% 이상 통과) → 다음 코스. 하루 분량·복습.

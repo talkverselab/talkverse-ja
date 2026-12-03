@@ -1,12 +1,13 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
 import '../services/tts_service.dart';
+import '../core/tr_text.dart';
 
 /// 외국어 유래 단어 퀴즈 복습(사용자 지시 2026-11-17 「JLPT 스타일로」).
 /// 문자·어휘 영역의 두 꼴 — 표기(바르게 쓴 가타카나 고르기)와 뜻 고르기, 보기 1~4.

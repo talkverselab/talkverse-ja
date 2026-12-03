@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import '../core/prefs.dart';
 
 import 'kana_hangul_map.dart';
 import '../core/l10n.dart';
 import 'romaji.dart';
+import '../core/tr_text.dart';
 
 /// 가나 → 한글독음 변환 + 전역 표시 설정 (모든 메뉴 공용).
 class KoReading {

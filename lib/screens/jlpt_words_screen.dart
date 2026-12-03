@@ -1,7 +1,7 @@
 import '../services/usage_pages.dart';
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/platform.dart';
 import '../widgets/word_card.dart';
@@ -17,6 +17,7 @@ import '../widgets/japanese_decor.dart';
 import '../widgets/word_sheet.dart';
 import '../core/l10n.dart';
 import 'word_unit_flash_screen.dart';
+import '../core/tr_text.dart';
 
 /// JLPT 단어 — 레벨 탭(N5→N1·회화) · 검색 · 단어 카드 격자(그림·후리가나·읽기·뜻) → 단어 시트.
 class JlptWordsScreen extends StatefulWidget {

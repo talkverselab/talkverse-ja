@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:csv/csv.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/embed_env.dart';
@@ -11,6 +11,7 @@ import '../core/theme.dart';
 import '../services/kana_phonetics.dart';
 import '../services/tts_service.dart';
 import '../services/word_service.dart';
+import '../core/tr_text.dart';
 
 /// 글자와 발음(사용자 2026-12-03, vi 체크리스트 2-14) — 위쪽 글자 띠에서 가나를 고르면 아래 칸이 바뀐다.
 /// 아래 칸: 글자·소리(IPA·비슷한 한국어 소리) · 입 단면 조음도(분홍 = 혀, 빨간 점 = 소리 나는 곳) · 한국어와 다른 점 · 예시 낱말(L0·L1 낱말).

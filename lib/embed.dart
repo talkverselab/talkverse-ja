@@ -4,6 +4,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'core/embed_env.dart';
 import 'core/l10n.dart';
+import 'core/ui_lang.dart';
+import 'screens/ui_lang_select_screen.dart';
 import 'core/theme.dart';
 import 'data/db/app_database.dart';
 import 'data/db/seed_loader.dart';
@@ -110,7 +112,7 @@ class JapaneseUniverseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 표시 언어가 바뀌면 key 가 바뀌어 앱 전체가 새로 그려진다 (홈으로 돌아감).
-    return ValueListenableBuilder<AppLang>(
+    return ValueListenableBuilder<String>(
       valueListenable: AppLangPrefs.lang,
       builder: (context, lang, _) => MaterialApp(
         key: ValueKey(lang),
@@ -119,7 +121,7 @@ class JapaneseUniverseApp extends StatelessWidget {
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
         themeMode: ThemeMode.light,
-        home: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen(),
+        home: _FirstLang(child: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen()),
         // 아이폰 Dynamic Type·갤럭시 글자 크기 설정이 커도 타일이 깨지지 않게 1.2배까지만
         builder: (context, child) {
           final mq = MediaQuery.of(context);
@@ -132,4 +134,19 @@ class JapaneseUniverseApp extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// 처음 실행이면 화면 언어부터 고른다(21개, 2026-12-03 vi 방식). 통합 앱 안에서는 묻지 않는다.
+class _FirstLang extends StatefulWidget {
+  final Widget child;
+  const _FirstLang({required this.child});
+  @override
+  State<_FirstLang> createState() => _FirstLangState();
+}
+
+class _FirstLangState extends State<_FirstLang> {
+  late bool _ask = !embedded && !UiLang.chosen;
+  @override
+  Widget build(BuildContext context) => _ask ? UiLangSelectScreen(onDone: () => setState(() => _ask = false)) : widget.child;
 }

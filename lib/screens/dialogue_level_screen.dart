@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/level_label.dart';
@@ -10,6 +10,7 @@ import '../services/dialogue_service.dart';
 import '../services/paywall_gate.dart';
 import '../widgets/furigana_toggle.dart';
 import 'dialogue_screen.dart' show DialogueListScreen;
+import '../core/tr_text.dart';
 
 /// 홈 정규과정의 회화 단계 한 줄(L1~L4) — 베트남어앱 `DialogueLevel` 과 같은 뜻(CHANGES 12-02 「레벨의 뜻」 사용자 확정 문구).
 /// 내부 키는 회화 단계 R1~R4 그대로(화면 이름만 L1~L4).

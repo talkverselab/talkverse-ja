@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/theme.dart';
@@ -7,6 +7,7 @@ import '../services/content_sync.dart';
 import '../services/ko_reading.dart';
 import '../services/word_service.dart' show FuriSeg;
 import 'furigana_text.dart';
+import '../core/tr_text.dart';
 
 /// 단어 카드 — 모든 단어 화면 공용(사용자 지시 2026-11-10 "모든 단어화면 카드형식").
 /// 위: 단어 그림(없으면 단어를 크게), 아래: 표기(후리가나)·읽기·뜻. 왼쪽 위 배지, 오른쪽 위 듣기.

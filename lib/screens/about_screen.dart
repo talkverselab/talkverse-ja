@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/level_label.dart';
@@ -6,6 +6,7 @@ import '../core/platform.dart';
 import '../core/theme.dart';
 import '../services/kanji_index_service.dart';
 import '../widgets/japanese_decor.dart';
+import '../core/tr_text.dart';
 
 /// 앱 소개 — 이 앱의 뼈대인 **절벽구간**을 설명한다(사용자 지시 2026-11-07: 왼쪽 레일 맨 아래 「앱 소개」).
 /// 1. 단어 기준  2. 한자 기준  3. 산출 방식  4. 앱에서 쓰는 곳.

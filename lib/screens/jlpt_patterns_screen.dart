@@ -2,7 +2,7 @@
 import '../services/usage_pages.dart';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/embed_env.dart';
@@ -14,6 +14,7 @@ import '../core/theme.dart';
 import '../services/ko_reading.dart';
 import '../services/paywall_gate.dart';
 import '../services/tts_service.dart';
+import '../core/tr_text.dart';
 
 /// JLPT 문형 누적 읽기 — 문형마다 읽을 문장 1~3개, 포인트는 파란 밑줄, 아래에 짧은 설명(사용자 지시 2026-11-28: 암기가 아니라 누적 읽기).
 /// 날마다 새 단원을 읽고 앞 단원을 처음부터 다시 읽는다. 단원마다 읽은 횟수를 센다.

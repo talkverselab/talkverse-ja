@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/pane.dart';
@@ -13,6 +13,7 @@ import '../services/entitlement.dart';
 import '../services/learner_prefs.dart';
 import '../widgets/japanese_decor.dart';
 import 'dialogue_screen.dart';
+import '../core/tr_text.dart';
 
 /// 「맞춤 회화 만들기」 — 2026-11-02. 도메인(주제) · 상황 · 레벨을 고르면 그 사람만의 편 1개를 서버가 만든다(비동기, 몇 분~).
 /// 위: 「내 맞춤 회화」 서랍(만드는 중·완성·실패) / 아래: 입력 3단계 + 만들기. 첫 1편 무료.

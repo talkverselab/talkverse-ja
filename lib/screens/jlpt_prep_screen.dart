@@ -1,7 +1,7 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/embed_env.dart';
@@ -18,6 +18,7 @@ import 'jlpt_patterns_screen.dart';
 import 'jlpt_words_screen.dart';
 import 'kanji_stages_screen.dart';
 import 'word_unit_flash_screen.dart';
+import '../core/tr_text.dart';
 
 /// JLPT 대비 — 시험 날까지 날짜별 계획(사용자 지시 2026-11-28). 데이터 `assets/data/jlpt/prep_n1.json`.
 /// 날마다 할 일을 체크하고, 단어 단원·한자 퀴즈는 앱 안 화면으로 바로 연다. 교재는 「교재 N장」으로만 적는다(책 이름·쪽수는 싣지 않음).

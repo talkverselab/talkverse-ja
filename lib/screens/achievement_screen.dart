@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
 import '../services/achievements.dart';
+import '../core/tr_text.dart';
 
 /// 달성률 탭·요약 띠·줄 동그라미 — 베트남어앱(vi a7cb28e) 구조(2026-12-03, vi 체크리스트 2-8).
 const _gold = Color(0xFFF5B800);

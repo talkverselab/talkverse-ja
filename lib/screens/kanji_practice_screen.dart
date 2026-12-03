@@ -2,7 +2,7 @@ import '../services/achievements.dart';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/embed_env.dart';
@@ -14,6 +14,7 @@ import '../core/theme.dart';
 import '../services/kanji_index_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/selectable_ja_text.dart' show showKanjiSheet;
+import '../core/tr_text.dart';
 
 /// 한자 연습(사용자 지시 2026-11-11 「패밀리가 많은 한자부터 가르치게」).
 /// 소리 부품이 같은 글자가 3자 이상인 패밀리 94개를 큰 가족부터, **하루 3자씩**(사용자 지시 2026-11-17 — 그 전에는 하루 3패밀리).

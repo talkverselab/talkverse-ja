@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import '../embed.dart';
 import '../services/kanji_index_service.dart';
 import '../widgets/japanese_decor.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 학습 진행 — Turns/UserProgress 실데이터 기반.
 class ProgressScreen extends StatefulWidget {

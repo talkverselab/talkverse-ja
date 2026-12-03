@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import 'package:japanese_universe/core/tr_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:japanese_universe/screens/jlpt_patterns_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';

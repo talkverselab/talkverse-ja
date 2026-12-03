@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../core/theme.dart';
 import '../services/memo_service.dart';
 import '../core/l10n.dart';
+import '../core/tr_text.dart';
 
 /// 문장별 메모 토글. 작은 아이콘 → 탭하면 입력 영역 펼침.
 class MemoToggle extends StatefulWidget {
