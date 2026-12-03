@@ -1,0 +1,1600 @@
+[
+{
+"ko": "좋을 호",
+"area": "sentences"
+},
+{
+"ko": "나눌 분",
+"area": "sentences"
+},
+{
+"ko": "날 출",
+"area": "sentences"
+},
+{
+"ko": "필 발",
+"area": "sentences"
+},
+{
+"ko": "어찌 하",
+"area": "sentences"
+},
+{
+"ko": "때 시",
+"area": "sentences"
+},
+{
+"ko": "임금 군",
+"area": "sentences"
+},
+{
+"ko": "이름 명",
+"area": "sentences"
+},
+{
+"ko": "앞 전",
+"area": "sentences"
+},
+{
+"ko": "기운 기",
+"area": "sentences"
+},
+{
+"ko": "악할 악",
+"area": "sentences"
+},
+{
+"ko": "말씀 언",
+"area": "sentences"
+},
+{
+"ko": "이제 금",
+"area": "sentences"
+},
+{
+"ko": "날 일",
+"area": "sentences"
+},
+{
+"ko": "남을 잔",
+"area": "sentences"
+},
+{
+"ko": "업 업",
+"area": "sentences"
+},
+{
+"ko": "사사 사",
+"area": "sentences"
+},
+{
+"ko": "배울 학",
+"area": "sentences"
+},
+{
+"ko": "날 생",
+"area": "sentences"
+},
+{
+"ko": "온전할 전",
+"area": "sentences"
+},
+{
+"ko": "떼 부",
+"area": "sentences"
+},
+{
+"ko": "밥 식",
+"area": "sentences"
+},
+{
+"ko": "가장 최",
+"area": "sentences"
+},
+{
+"ko": "뒤 후",
+"area": "sentences"
+},
+{
+"ko": "볼 견",
+"area": "sentences"
+},
+{
+"ko": "귀신 신",
+"area": "sentences"
+},
+{
+"ko": "모양 양",
+"area": "sentences"
+},
+{
+"ko": "원할 원",
+"area": "sentences"
+},
+{
+"ko": "바를 정",
+"area": "sentences"
+},
+{
+"ko": "곧을 직",
+"area": "sentences"
+},
+{
+"ko": "계집 녀",
+"area": "sentences"
+},
+{
+"ko": "성품 성",
+"area": "sentences"
+},
+{
+"ko": "모 방",
+"area": "sentences"
+},
+{
+"ko": "가게 점",
+"area": "sentences"
+},
+{
+"ko": "인원 원",
+"area": "sentences"
+},
+{
+"ko": "들을 문",
+"area": "sentences"
+},
+{
+"ko": "근본 본",
+"area": "sentences"
+},
+{
+"ko": "마땅 당",
+"area": "sentences"
+},
+{
+"ko": "느낄 감",
+"area": "sentences"
+},
+{
+"ko": "움직일 동",
+"area": "sentences"
+},
+{
+"ko": "과녁 적",
+"area": "sentences"
+},
+{
+"ko": "네.",
+"ja": "はい。",
+"area": "sentences"
+},
+{
+"ko": "응.",
+"ja": "うん。",
+"area": "sentences"
+},
+{
+"ko": "괜찮아?",
+"ja": "大丈夫？",
+"area": "sentences"
+},
+{
+"ko": "왔어.",
+"ja": "来たよ。",
+"area": "sentences"
+},
+{
+"ko": "아니요.",
+"ja": "いいえ。",
+"area": "sentences"
+},
+{
+"ko": "꼭 갈 거야.",
+"ja": "絶対行く。",
+"area": "sentences"
+},
+{
+"ko": "제일 좋아해.",
+"ja": "一番好き。",
+"area": "sentences"
+},
+{
+"ko": "그렇네.",
+"ja": "そうだね。",
+"area": "sentences"
+},
+{
+"ko": "그런가.",
+"ja": "そうかな。",
+"area": "sentences"
+},
+{
+"ko": "그렇습니다.",
+"ja": "そうです。",
+"area": "sentences"
+},
+{
+"ko": "알았어.",
+"ja": "分かった。",
+"area": "sentences"
+},
+{
+"ko": "출발은 몇 시야?",
+"ja": "出発は何時？",
+"area": "sentences"
+},
+{
+"ko": "네 이름은?",
+"ja": "君の名前は？",
+"area": "sentences"
+},
+{
+"ko": "속이 안 좋아.",
+"ja": "気分が悪い。",
+"area": "sentences"
+},
+{
+"ko": "없습니다.",
+"ja": "ありません。",
+"area": "sentences"
+},
+{
+"ko": "들었어. · 그런 말을 들었어.",
+"ja": "言われたよ。",
+"area": "sentences"
+},
+{
+"ko": "그렇습니까?",
+"ja": "そうですか。",
+"area": "sentences"
+},
+{
+"ko": "그렇구나.",
+"ja": "そうなんだ。",
+"area": "sentences"
+},
+{
+"ko": "모르겠어.",
+"ja": "分からない。",
+"area": "sentences"
+},
+{
+"ko": "오늘은 야근이야.",
+"ja": "今日は残業だ。",
+"area": "sentences"
+},
+{
+"ko": "저는 학생입니다.",
+"ja": "私は学生です。",
+"area": "sentences"
+},
+{
+"ko": "전부 먹었어.",
+"ja": "全部食べたよ。",
+"area": "sentences"
+},
+{
+"ko": "끝까지 봐.",
+"ja": "最後まで見て。",
+"area": "sentences"
+},
+{
+"ko": "신이시여, 제발.",
+"ja": "神様、お願い。",
+"area": "sentences"
+},
+{
+"ko": "솔직하게 말해.",
+"ja": "正直に言って。",
+"area": "sentences"
+},
+{
+"ko": "하고 싶지 않아.",
+"ja": "やりたくない。",
+"area": "sentences"
+},
+{
+"ko": "여기 있어.",
+"ja": "ここにいるよ。",
+"area": "sentences"
+},
+{
+"ko": "아, 맞다.",
+"ja": "あっ、そうだ。",
+"area": "sentences"
+},
+{
+"ko": "알겠습니다.",
+"ja": "分かりました。",
+"area": "sentences"
+},
+{
+"ko": "여성분이십니까?",
+"ja": "女性の方ですか。",
+"area": "sentences"
+},
+{
+"ko": "그런 거였구나.",
+"ja": "そういうことか。",
+"area": "sentences"
+},
+{
+"ko": "이것도 주세요.",
+"ja": "これもください。",
+"area": "sentences"
+},
+{
+"ko": "점원에게 물어봐.",
+"ja": "店員さんに聞いて。",
+"area": "sentences"
+},
+{
+"ko": "당신과 가고 싶어.",
+"ja": "あなたと行きたい。",
+"area": "sentences"
+},
+{
+"ko": "정말 감동적이었어.",
+"ja": "本当に感動的だった。",
+"area": "sentences"
+},
+{
+"ko": "잠깐 괜찮습니까?",
+"ja": "ちょっといいですか。",
+"area": "sentences"
+},
+{
+"ko": "너는 뭘 하고 있는 거야.",
+"ja": "お前は何をしてるんだ。",
+"area": "sentences"
+},
+{
+"ko": "그래서 말이야, 어떻게 됐어?",
+"ja": "それでさ、どうなったの？",
+"area": "sentences"
+},
+{
+"ko": "그러니까, 이제 됐다니까.",
+"ja": "だからさ、もういいって。",
+"area": "sentences"
+},
+{
+"ko": "봤는데 모르겠더라.",
+"ja": "見たけど、分からなかった。",
+"area": "sentences"
+},
+{
+"ko": "어긋날 위",
+"area": "sentences"
+},
+{
+"ko": "높을 고",
+"area": "sentences"
+},
+{
+"ko": "급할 급",
+"area": "sentences"
+},
+{
+"ko": "도울 조",
+"area": "sentences"
+},
+{
+"ko": "윗 상",
+"area": "sentences"
+},
+{
+"ko": "손 수",
+"area": "sentences"
+},
+{
+"ko": "반드시 필",
+"area": "sentences"
+},
+{
+"ko": "요긴할 요",
+"area": "sentences"
+},
+{
+"ko": "모일 회",
+"area": "sentences"
+},
+{
+"ko": "가까울 근",
+"area": "sentences"
+},
+{
+"ko": "변할 변",
+"area": "sentences"
+},
+{
+"ko": "맺을 결",
+"area": "sentences"
+},
+{
+"ko": "알 지",
+"area": "sentences"
+},
+{
+"ko": "사이 간",
+"area": "sentences"
+},
+{
+"ko": "합할 합",
+"area": "sentences"
+},
+{
+"ko": "마당 장",
+"area": "sentences"
+},
+{
+"ko": "바 소",
+"area": "sentences"
+},
+{
+"ko": "집 가",
+"area": "sentences"
+},
+{
+"ko": "돌아갈 귀",
+"area": "sentences"
+},
+{
+"ko": "쓸 용",
+"area": "sentences"
+},
+{
+"ko": "일 사",
+"area": "sentences"
+},
+{
+"ko": "잃을 실",
+"area": "sentences"
+},
+{
+"ko": "예도 례",
+"area": "sentences"
+},
+{
+"ko": "사람 인",
+"area": "sentences"
+},
+{
+"ko": "많을 다",
+"area": "sentences"
+},
+{
+"ko": "나 엄",
+"area": "sentences"
+},
+{
+"ko": "생각 사",
+"area": "sentences"
+},
+{
+"ko": "없을 무",
+"area": "sentences"
+},
+{
+"ko": "다스릴 리",
+"area": "sentences"
+},
+{
+"ko": "뜻 의",
+"area": "sentences"
+},
+{
+"ko": "맛 미",
+"area": "sentences"
+},
+{
+"ko": "땅 지",
+"area": "sentences"
+},
+{
+"ko": "아래 하",
+"area": "sentences"
+},
+{
+"ko": "모일 사",
+"area": "sentences"
+},
+{
+"ko": "긴 장",
+"area": "sentences"
+},
+{
+"ko": "눈 목",
+"area": "sentences"
+},
+{
+"ko": "말씀 화",
+"area": "sentences"
+},
+{
+"ko": "열매 실",
+"area": "sentences"
+},
+{
+"ko": "아비 부",
+"area": "sentences"
+},
+{
+"ko": "으뜸 원",
+"area": "sentences"
+},
+{
+"ko": "뭐?",
+"ja": "何？",
+"area": "sentences"
+},
+{
+"ko": "아니야.",
+"ja": "違うよ。",
+"area": "sentences"
+},
+{
+"ko": "비싸네. · 높네.",
+"ja": "高いね。",
+"area": "sentences"
+},
+{
+"ko": "서둘러.",
+"ja": "急いで。",
+"area": "sentences"
+},
+{
+"ko": "도와줘.",
+"ja": "助けて。",
+"area": "sentences"
+},
+{
+"ko": "좋아. · 괜찮아.",
+"ja": "いいよ。",
+"area": "sentences"
+},
+{
+"ko": "잘하네.",
+"ja": "上手だね。",
+"area": "sentences"
+},
+{
+"ko": "필요 없어.",
+"ja": "必要ない。",
+"area": "sentences"
+},
+{
+"ko": "보고 싶어.",
+"ja": "会いたい。",
+"area": "sentences"
+},
+{
+"ko": "요즘 어때?",
+"ja": "最近どう？",
+"area": "sentences"
+},
+{
+"ko": "힘들겠네.",
+"ja": "大変だね。",
+"area": "sentences"
+},
+{
+"ko": "괜찮습니다. · 됐습니다.",
+"ja": "結構です。",
+"area": "sentences"
+},
+{
+"ko": "몰라.",
+"ja": "知らない。",
+"area": "sentences"
+},
+{
+"ko": "미안해.",
+"ja": "ごめんね。",
+"area": "sentences"
+},
+{
+"ko": "무엇입니까?",
+"ja": "何ですか。",
+"area": "sentences"
+},
+{
+"ko": "그건 뭐야?",
+"ja": "それは何？",
+"area": "sentences"
+},
+{
+"ko": "시간에 맞췄어.",
+"ja": "間に合った。",
+"area": "sentences"
+},
+{
+"ko": "장소는 어디야?",
+"ja": "場所はどこ？",
+"area": "sentences"
+},
+{
+"ko": "집에 가자.",
+"ja": "家に帰ろう。",
+"area": "sentences"
+},
+{
+"ko": "볼일이 있어.",
+"ja": "用事がある。",
+"area": "sentences"
+},
+{
+"ko": "실례합니다.",
+"ja": "失礼します。",
+"area": "sentences"
+},
+{
+"ko": "사람이 많네.",
+"ja": "人が多いね。",
+"area": "sentences"
+},
+{
+"ko": "이 사람입니다.",
+"ja": "この人です。",
+"area": "sentences"
+},
+{
+"ko": "좋네요.",
+"ja": "いいですね。",
+"area": "sentences"
+},
+{
+"ko": "괜찮습니까?",
+"ja": "いいですか。",
+"area": "sentences"
+},
+{
+"ko": "괜찮습니다.",
+"ja": "大丈夫です。",
+"area": "sentences"
+},
+{
+"ko": "고마워.",
+"ja": "ありがとう。",
+"area": "sentences"
+},
+{
+"ko": "죄송합니다. · 저기요.",
+"ja": "すみません。",
+"area": "sentences"
+},
+{
+"ko": "뭐 하고 있어?",
+"ja": "何してるの？",
+"area": "sentences"
+},
+{
+"ko": "나도 그렇게 생각해.",
+"ja": "俺もそう思う。",
+"area": "sentences"
+},
+{
+"ko": "무리하지 마.",
+"ja": "無理しないで。",
+"area": "sentences"
+},
+{
+"ko": "무슨 뜻이야?",
+"ja": "どういう意味？",
+"area": "sentences"
+},
+{
+"ko": "지하철로 가.",
+"ja": "地下鉄で行く。",
+"area": "sentences"
+},
+{
+"ko": "사장님 계십니까?",
+"ja": "社長はいますか。",
+"area": "sentences"
+},
+{
+"ko": "눈을 보고 말해.",
+"ja": "目を見て話して。",
+"area": "sentences"
+},
+{
+"ko": "사실은 알고 있었어.",
+"ja": "実は、知ってた。",
+"area": "sentences"
+},
+{
+"ko": "아버지는 잘 계셔?",
+"ja": "お父さんは元気？",
+"area": "sentences"
+},
+{
+"ko": "이것은 무엇입니까?",
+"ja": "これは何ですか。",
+"area": "sentences"
+},
+{
+"ko": "그 얘기 들었어.",
+"ja": "その話、聞いたよ。",
+"area": "sentences"
+},
+{
+"ko": "감사합니다.",
+"ja": "ありがとうございます。",
+"area": "sentences"
+},
+{
+"ko": "아닐 불",
+"area": "sentences"
+},
+{
+"ko": "이를 조",
+"area": "sentences"
+},
+{
+"ko": "나 아",
+"area": "sentences"
+},
+{
+"ko": "붙을 착",
+"area": "sentences"
+},
+{
+"ko": "믿을 신",
+"area": "sentences"
+},
+{
+"ko": "베풀 장",
+"area": "sentences"
+},
+{
+"ko": "낯 면",
+"area": "sentences"
+},
+{
+"ko": "버금 차",
+"area": "sentences"
+},
+{
+"ko": "써 이",
+"area": "sentences"
+},
+{
+"ko": "법도 도",
+"area": "sentences"
+},
+{
+"ko": "누구 수",
+"area": "sentences"
+},
+{
+"ko": "쇠 금",
+"area": "sentences"
+},
+{
+"ko": "기다릴 대",
+"area": "sentences"
+},
+{
+"ko": "밝을 명",
+"area": "sentences"
+},
+{
+"ko": "아들 자",
+"area": "sentences"
+},
+{
+"ko": "종 복",
+"area": "sentences"
+},
+{
+"ko": "섬길 사",
+"area": "sentences"
+},
+{
+"ko": "가질 지",
+"area": "sentences"
+},
+{
+"ko": "힘 력",
+"area": "sentences"
+},
+{
+"ko": "물건 물",
+"area": "sentences"
+},
+{
+"ko": "결단할 결",
+"area": "sentences"
+},
+{
+"ko": "바깥 외",
+"area": "sentences"
+},
+{
+"ko": "즐길 락",
+"area": "sentences"
+},
+{
+"ko": "나눌 별",
+"area": "sentences"
+},
+{
+"ko": "설 립",
+"area": "sentences"
+},
+{
+"ko": "잇닿을 련",
+"area": "sentences"
+},
+{
+"ko": "통할 통",
+"area": "sentences"
+},
+{
+"ko": "저 피",
+"area": "sentences"
+},
+{
+"ko": "집 옥",
+"area": "sentences"
+},
+{
+"ko": "불안하네.",
+"ja": "不安だな。",
+"area": "sentences"
+},
+{
+"ko": "빨리 와.",
+"ja": "早く来て。",
+"area": "sentences"
+},
+{
+"ko": "참아.",
+"ja": "我慢して。",
+"area": "sentences"
+},
+{
+"ko": "도착했어.",
+"ja": "着いたよ。",
+"area": "sentences"
+},
+{
+"ko": "믿고 있어.",
+"ja": "信じてる。",
+"area": "sentences"
+},
+{
+"ko": "힘내.",
+"ja": "頑張って。",
+"area": "sentences"
+},
+{
+"ko": "재미있네.",
+"ja": "面白いね。",
+"area": "sentences"
+},
+{
+"ko": "다음은 언제야?",
+"ja": "次はいつ？",
+"area": "sentences"
+},
+{
+"ko": "이상입니다.",
+"ja": "以上です。",
+"area": "sentences"
+},
+{
+"ko": "다음에 또.",
+"ja": "今度また。",
+"area": "sentences"
+},
+{
+"ko": "어떻게 할래?",
+"ja": "どうする？",
+"area": "sentences"
+},
+{
+"ko": "어떻게 생각해?",
+"ja": "どう思う？",
+"area": "sentences"
+},
+{
+"ko": "아무도 없어.",
+"ja": "誰もいない。",
+"area": "sentences"
+},
+{
+"ko": "돈이 없어.",
+"ja": "お金がない。",
+"area": "sentences"
+},
+{
+"ko": "기다리고 있어.",
+"ja": "待ってるよ。",
+"area": "sentences"
+},
+{
+"ko": "내일 또 봐.",
+"ja": "また明日ね。",
+"area": "sentences"
+},
+{
+"ko": "여자아이야.",
+"ja": "女の子だよ。",
+"area": "sentences"
+},
+{
+"ko": "나도 갈게.",
+"ja": "僕も行くよ。",
+"area": "sentences"
+},
+{
+"ko": "어쩔 수 없네.",
+"ja": "仕方ないね。",
+"area": "sentences"
+},
+{
+"ko": "기분 좋아.",
+"ja": "気持ちいい。",
+"area": "sentences"
+},
+{
+"ko": "힘이 되어 줄게.",
+"ja": "力になるよ。",
+"area": "sentences"
+},
+{
+"ko": "먹을 거 있어?",
+"ja": "食べ物ある？",
+"area": "sentences"
+},
+{
+"ko": "벌써 정했어?",
+"ja": "もう決めた？",
+"area": "sentences"
+},
+{
+"ko": "밖에 나가자.",
+"ja": "外に出よう。",
+"area": "sentences"
+},
+{
+"ko": "가끔 옵니다.",
+"ja": "時々来ます。",
+"area": "sentences"
+},
+{
+"ko": "즐거웠어.",
+"ja": "楽しかった。",
+"area": "sentences"
+},
+{
+"ko": "딱히 상관없어.",
+"ja": "別にいいよ。",
+"area": "sentences"
+},
+{
+"ko": "도움이 될 거야.",
+"ja": "役に立つよ。",
+"area": "sentences"
+},
+{
+"ko": "연락해.",
+"ja": "連絡してね。",
+"area": "sentences"
+},
+{
+"ko": "무슨 일 있었어?",
+"ja": "何かあった？",
+"area": "sentences"
+},
+{
+"ko": "아무것도 없어.",
+"ja": "何もないよ。",
+"area": "sentences"
+},
+{
+"ko": "무슨 일이야?",
+"ja": "どうしたの？",
+"area": "sentences"
+},
+{
+"ko": "어떡하지.",
+"ja": "どうしよう。",
+"area": "sentences"
+},
+{
+"ko": "어떻습니까?",
+"ja": "どうですか。",
+"area": "sentences"
+},
+{
+"ko": "그 말대로입니다.",
+"ja": "その通りです。",
+"area": "sentences"
+},
+{
+"ko": "그는 안 와.",
+"ja": "彼は来ないよ。",
+"area": "sentences"
+},
+{
+"ko": "방에 있어.",
+"ja": "部屋にいるよ。",
+"area": "sentences"
+},
+{
+"ko": "그렇게 생각합니다.",
+"ja": "そう思います。",
+"area": "sentences"
+},
+{
+"ko": "무슨 말을 하는 거야?",
+"ja": "何を言ってるの？",
+"area": "sentences"
+},
+{
+"ko": "지을 작",
+"area": "sentences"
+},
+{
+"ko": "가질 취",
+"area": "sentences"
+},
+{
+"ko": "마음 심",
+"area": "sentences"
+},
+{
+"ko": "사내 남",
+"area": "sentences"
+},
+{
+"ko": "생각할 고",
+"area": "sentences"
+},
+{
+"ko": "한가지 동",
+"area": "sentences"
+},
+{
+"ko": "싸움 전",
+"area": "sentences"
+},
+{
+"ko": "실마리 서",
+"area": "sentences"
+},
+{
+"ko": "하여금 사",
+"area": "sentences"
+},
+{
+"ko": "두 이",
+"area": "sentences"
+},
+{
+"ko": "어그러질 려",
+"area": "sentences"
+},
+{
+"ko": "끌 인",
+"area": "sentences"
+},
+{
+"ko": "풀 해",
+"area": "sentences"
+},
+{
+"ko": "가운데 중",
+"area": "sentences"
+},
+{
+"ko": "마칠 종",
+"area": "sentences"
+},
+{
+"ko": "돌아올 회",
+"area": "sentences"
+},
+{
+"ko": "먼저 선",
+"area": "sentences"
+},
+{
+"ko": "통달할 달",
+"area": "sentences"
+},
+{
+"ko": "수레 차",
+"area": "sentences"
+},
+{
+"ko": "봤어.",
+"ja": "見たよ。",
+"area": "sentences"
+},
+{
+"ko": "가자.",
+"ja": "行こう。",
+"area": "sentences"
+},
+{
+"ko": "그만해.",
+"ja": "やめて。",
+"area": "sentences"
+},
+{
+"ko": "안 봤어.",
+"ja": "見てない。",
+"area": "sentences"
+},
+{
+"ko": "가고 싶어.",
+"ja": "行きたい。",
+"area": "sentences"
+},
+{
+"ko": "이제 됐어.",
+"ja": "もういいよ。",
+"area": "sentences"
+},
+{
+"ko": "봐, 이거.",
+"ja": "見て、これ。",
+"area": "sentences"
+},
+{
+"ko": "이제 갈게.",
+"ja": "もう行くね。",
+"area": "sentences"
+},
+{
+"ko": "또 올게.",
+"ja": "また来るね。",
+"area": "sentences"
+},
+{
+"ko": "해 볼게.",
+"ja": "やってみる。",
+"area": "sentences"
+},
+{
+"ko": "내가 만든 거야.",
+"ja": "私が作ったの。",
+"area": "sentences"
+},
+{
+"ko": "집어 줄래?",
+"ja": "取ってくれる？",
+"area": "sentences"
+},
+{
+"ko": "걱정하지 마.",
+"ja": "心配しないで。",
+"area": "sentences"
+},
+{
+"ko": "소중한 사람입니다.",
+"ja": "大切な人です。",
+"area": "sentences"
+},
+{
+"ko": "남자였어.",
+"ja": "男の人だった。",
+"area": "sentences"
+},
+{
+"ko": "생각해 둘게.",
+"ja": "考えておくね。",
+"area": "sentences"
+},
+{
+"ko": "저도 같습니다.",
+"ja": "私も同じです。",
+"area": "sentences"
+},
+{
+"ko": "도전해 볼게.",
+"ja": "挑戦してみる。",
+"area": "sentences"
+},
+{
+"ko": "같이 가자.",
+"ja": "一緒に行こう。",
+"area": "sentences"
+},
+{
+"ko": "써도 돼?",
+"ja": "使ってもいい？",
+"area": "sentences"
+},
+{
+"ko": "둘이서 가자.",
+"ja": "二人で行こう。",
+"area": "sentences"
+},
+{
+"ko": "금방 돌아오겠습니다.",
+"ja": "すぐ戻ります。",
+"area": "sentences"
+},
+{
+"ko": "감기에 걸렸어.",
+"ja": "風邪を引いた。",
+"area": "sentences"
+},
+{
+"ko": "이해할 수 없어.",
+"ja": "理解できない。",
+"area": "sentences"
+},
+{
+"ko": "그거 좋네.",
+"ja": "それはいいね。",
+"area": "sentences"
+},
+{
+"ko": "그걸로 됐어.",
+"ja": "それでいいよ。",
+"area": "sentences"
+},
+{
+"ko": "잠깐 봐.",
+"ja": "ちょっと見て。",
+"area": "sentences"
+},
+{
+"ko": "다녀오겠습니다.",
+"ja": "行ってきます。",
+"area": "sentences"
+},
+{
+"ko": "가고 싶지 않아.",
+"ja": "行きたくない。",
+"area": "sentences"
+},
+{
+"ko": "와 주세요.",
+"ja": "来てください。",
+"area": "sentences"
+},
+{
+"ko": "해 보고 싶어.",
+"ja": "やってみたい。",
+"area": "sentences"
+},
+{
+"ko": "할 수밖에 없어.",
+"ja": "やるしかない。",
+"area": "sentences"
+},
+{
+"ko": "다나카 씨입니까?",
+"ja": "田中さんですか。",
+"area": "sentences"
+},
+{
+"ko": "이미 끝났어.",
+"ja": "もう終わったよ。",
+"area": "sentences"
+},
+{
+"ko": "한 번 더 말해 줘.",
+"ja": "もう一回言って。",
+"area": "sentences"
+},
+{
+"ko": "선생님이 되고 싶어.",
+"ja": "先生になりたい。",
+"area": "sentences"
+},
+{
+"ko": "친구와 왔습니다.",
+"ja": "友達と来ました。",
+"area": "sentences"
+},
+{
+"ko": "전철로 갑니다.",
+"ja": "電車で行きます。",
+"area": "sentences"
+},
+{
+"ko": "잠깐 기다려.",
+"ja": "ちょっと待って。",
+"area": "sentences"
+},
+{
+"ko": "이것으로 괜찮습니까?",
+"ja": "これでいいですか。",
+"area": "sentences"
+},
+{
+"ko": "그럴 연",
+"area": "sentences"
+},
+{
+"ko": "스스로 자",
+"area": "sentences"
+},
+{
+"ko": "해 년",
+"area": "sentences"
+},
+{
+"ko": "죽을 사",
+"area": "sentences"
+},
+{
+"ko": "몸 체",
+"area": "sentences"
+},
+{
+"ko": "굳을 확",
+"area": "sentences"
+},
+{
+"ko": "처음 초",
+"area": "sentences"
+},
+{
+"ko": "가르칠 교",
+"area": "sentences"
+},
+{
+"ko": "향할 향",
+"area": "sentences"
+},
+{
+"ko": "놈 자",
+"area": "sentences"
+},
+{
+"ko": "새 신",
+"area": "sentences"
+},
+{
+"ko": "목숨 명",
+"area": "sentences"
+},
+{
+"ko": "들 입",
+"area": "sentences"
+},
+{
+"ko": "줄 부",
+"area": "sentences"
+},
+{
+"ko": "인간 세",
+"area": "sentences"
+},
+{
+"ko": "글 서",
+"area": "sentences"
+},
+{
+"ko": "서로 상",
+"area": "sentences"
+},
+{
+"ko": "나라 국",
+"area": "sentences"
+},
+{
+"ko": "있어.",
+"ja": "あるよ。",
+"area": "sentences"
+},
+{
+"ko": "없어.",
+"ja": "ないよ。",
+"area": "sentences"
+},
+{
+"ko": "해냈네.",
+"ja": "やったね。",
+"area": "sentences"
+},
+{
+"ko": "있습니다.",
+"ja": "あります。",
+"area": "sentences"
+},
+{
+"ko": "있습니까? · 계십니까?",
+"ja": "いますか。",
+"area": "sentences"
+},
+{
+"ko": "당신은요?",
+"ja": "あなたは？",
+"area": "sentences"
+},
+{
+"ko": "내가 할게.",
+"ja": "俺がやるよ。",
+"area": "sentences"
+},
+{
+"ko": "시간이 없어.",
+"ja": "時間がない。",
+"area": "sentences"
+},
+{
+"ko": "그건 아니야.",
+"ja": "それはない。",
+"area": "sentences"
+},
+{
+"ko": "말 안 했어.",
+"ja": "言ってない。",
+"area": "sentences"
+},
+{
+"ko": "말하지 마.",
+"ja": "言わないで。",
+"area": "sentences"
+},
+{
+"ko": "제가 하겠습니다.",
+"ja": "私がやります。",
+"area": "sentences"
+},
+{
+"ko": "좋은 일이네.",
+"ja": "いいことだね。",
+"area": "sentences"
+},
+{
+"ko": "본 적 없어.",
+"ja": "見たことない。",
+"area": "sentences"
+},
+{
+"ko": "그렇게 말했어.",
+"ja": "そう言ったよ。",
+"area": "sentences"
+},
+{
+"ko": "뭐라고 했어?",
+"ja": "何て言ったの？",
+"area": "sentences"
+},
+{
+"ko": "전혀 모르겠어.",
+"ja": "全然分からない。",
+"area": "sentences"
+},
+{
+"ko": "제가 직접 하겠습니다.",
+"ja": "自分でやります。",
+"area": "sentences"
+},
+{
+"ko": "올해도 잘 부탁해.",
+"ja": "今年もよろしく。",
+"area": "sentences"
+},
+{
+"ko": "죽을 만큼 피곤해.",
+"ja": "死ぬほど疲れた。",
+"area": "sentences"
+},
+{
+"ko": "몸조심해.",
+"ja": "体に気をつけて。",
+"area": "sentences"
+},
+{
+"ko": "확실히 그렇네.",
+"ja": "確かにそうだね。",
+"area": "sentences"
+},
+{
+"ko": "처음 왔습니다.",
+"ja": "初めて来ました。",
+"area": "sentences"
+},
+{
+"ko": "가르쳐 주세요.",
+"ja": "教えてください。",
+"area": "sentences"
+},
+{
+"ko": "지금 가고 있어.",
+"ja": "今、向かってる。",
+"area": "sentences"
+},
+{
+"ko": "이미 말했는데.",
+"ja": "もう言ったけど。",
+"area": "sentences"
+},
+{
+"ko": "병원에 다녀왔어.",
+"ja": "医者に行ってきた。",
+"area": "sentences"
+},
+{
+"ko": "새것이 갖고 싶어.",
+"ja": "新しいのがほしい。",
+"area": "sentences"
+},
+{
+"ko": "열심히 하겠습니다.",
+"ja": "一生懸命やります。",
+"area": "sentences"
+},
+{
+"ko": "그렇지 않아.",
+"ja": "そんなことないよ。",
+"area": "sentences"
+},
+{
+"ko": "말한 적이 있어.",
+"ja": "言ったことがある。",
+"area": "sentences"
+},
+{
+"ko": "들어가도 됩니까?",
+"ja": "入ってもいいですか。",
+"area": "sentences"
+},
+{
+"ko": "사귀어 주세요.",
+"ja": "付き合ってください。",
+"area": "sentences"
+},
+{
+"ko": "신세 많이 졌습니다.",
+"ja": "お世話になりました。",
+"area": "sentences"
+},
+{
+"ko": "여기에 써 주세요.",
+"ja": "ここに書いてください。",
+"area": "sentences"
+},
+{
+"ko": "상의하고 싶은 게 있어.",
+"ja": "相談したいことがある。",
+"area": "sentences"
+},
+{
+"ko": "어느 나라에서 오셨습니까?",
+"ja": "どこの国から来ましたか。",
+"area": "sentences"
+},
+{
+"ko": "가 본 적이 있습니까?",
+"ja": "行ったことがありますか。",
+"area": "sentences"
+},
+{
+"ko": "당신을 좋아합니다.",
+"ja": "あなたのことが好きです。",
+"area": "sentences"
+},
+{
+"ko": "정규과정 · 영상 → 대화 통째로 외우기 → 참고",
+"area": "grammar"
+},
+{
+"ko": "영상으로 보는 일본어 감각",
+"area": "grammar"
+},
+{
+"ko": "일본어는 한국어와 뼈대가 같아요",
+"area": "grammar"
+},
+{
+"ko": "46초짜리 짧은 애니메이션이에요. 조사·어순·생략·꾸밈 순서·높임말 — 한국어 순서 그대로, 낱말만 바꾸면 돼요.",
+"area": "grammar"
+},
+{
+"ko": "다른 건 발음이에요",
+"area": "grammar"
+}
+]
