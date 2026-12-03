@@ -1,3 +1,4 @@
+import 'achievements.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -70,6 +71,7 @@ class Mastery {
     _m[id] = (v, _ymd(clock()));
     version.value++;
     await _save();
+    Achieve.touch(); // 공부한 날(연속 일수)
     return v;
   }
 

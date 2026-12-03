@@ -10,17 +10,26 @@ class LearnerPrefs {
   static const _kName = 'learner_name';
   static const _kGender = 'learner_gender'; // male | female
   static const _kFurigana = 'furigana_show';
+  static const _kCumWords = 'show_cum_words';
 
   static final ValueNotifier<String> name = ValueNotifier('');
   static final ValueNotifier<String> gender = ValueNotifier('male');
   /// 후리가나 표시 — 기본 **미표시**(사용자 지시 2026-11-07 "힘들어도 후리가나를 보지 않고 익혀보세요"). 문장·단어 어디서나 이 값 하나.
   static final ValueNotifier<bool> furigana = ValueNotifier(false);
+  /// 회화 「누적 단어 포함」 — 켜면 레마 밖의 앞 단계 낱말(절벽 단어)에도 노란 줄·단어 카드(vi 체크리스트 2-6, 2026-12-03). 기본 꺼짐.
+  static final ValueNotifier<bool> cumWords = ValueNotifier(false);
 
   static Future<void> load() async {
     final p = await Prefs.getInstance();
     name.value = p.getString(_kName) ?? '';
     gender.value = p.getString(_kGender) ?? 'male';
     furigana.value = p.getBool(_kFurigana) ?? false;
+    cumWords.value = p.getBool(_kCumWords) ?? false;
+  }
+
+  static Future<void> setCumWords(bool v) async {
+    cumWords.value = v;
+    (await Prefs.getInstance()).setBool(_kCumWords, v);
   }
 
   static Future<void> setFurigana(bool v) async {

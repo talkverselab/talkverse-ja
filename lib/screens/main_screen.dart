@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../services/jlpt_plan.dart';
+import 'achievement_screen.dart';
+import 'dialogue_level_screen.dart';
 import 'l0_course_screen.dart';
 import 'jlpt_plan_screen.dart';
 import '../core/l10n.dart';
@@ -15,8 +17,6 @@ import '../services/tts_service.dart';
 import '../services/paywall_gate.dart';
 import '../widgets/japanese_decor.dart';
 import '../widgets/today_mission.dart';
-import 'custom_script_screen.dart';
-import 'curriculum_screen.dart';
 import 'dialogue_screen.dart';
 import 'episode_screen.dart';
 import 'flashcard_screen.dart';
@@ -24,6 +24,8 @@ import 'gairaigo_screen.dart';
 import 'hanja_sound_screen.dart';
 import 'jlpt_words_screen.dart';
 import 'kana_chart_screen.dart';
+import 'letters_sounds_screen.dart';
+import 'appendix_screen.dart';
 import 'kanji_dictionary_screen.dart';
 import 'kanji_practice_screen.dart';
 import 'kanji_stages_screen.dart';
@@ -40,7 +42,10 @@ import 'jlpt_course_screen.dart';
 import 'jlpt_patterns_screen.dart';
 import 'app_guide_screen.dart';
 
-/// 메인 — 탭 4개: 배우기(오늘의 학습·기초 수업·에피소드 단원) · 복습(문장 카드·덱·한자 퀴즈) · 탐색(사전·단어·한자음…) · 나(진행·설정).
+/// 배우기 맨 위 요약 띠 등에서 탭을 바꿔 달라고 할 때(달성률 탭 = 3).
+final mainTabRequest = ValueNotifier<int?>(null);
+
+/// 메인 — 탭 5개: 배우기(오늘의 학습·정규과정·기초…) · 복습(문장 카드·덱·한자 퀴즈) · 탐색(사전·단어·한자음…) · 달성률(전체 %·갈래 막대·배지, 2026-12-03) · 나(진행·설정).
 /// 한자유니버스와 같은 구조(사용자 지시 2026-11-01: 아이패드·갤탭·폴드 UX 를 한자앱 기준으로).
 /// 넓은 화면(isWide): 앱바 아래 왼쪽 = 탭 레일 + 그 탭의 목록, 오른쪽 = 고른 내용(자기 Navigator). 폰: 하단 탭 + 내용 전체 화면.
 /// 학습(에피소드·카드 세션·퀴즈)은 어느 쪽이든 openFull 로 목록을 감추고 전체 화면.
@@ -64,6 +69,25 @@ class _MainScreenState extends State<MainScreen> {
     });
   });
 
+  @override
+  void initState() {
+    super.initState();
+    mainTabRequest.addListener(_onTabRequest);
+  }
+
+  @override
+  void dispose() {
+    mainTabRequest.removeListener(_onTabRequest);
+    super.dispose();
+  }
+
+  void _onTabRequest() {
+    final i = mainTabRequest.value;
+    if (i == null) return;
+    mainTabRequest.value = null;
+    if (mounted) _selectTab(i);
+  }
+
   void _selectTab(int i) {
     _wide.currentState?.popUntil((r) => r.isFirst); // 탭을 바꾸면 넓은 칸(회화)을 닫는다
     setState(() => _index = i);
@@ -73,6 +97,7 @@ class _MainScreenState extends State<MainScreen> {
     (Icons.menu_book_outlined, Icons.menu_book, tr('배우기')),
     (Icons.style_outlined, Icons.style, tr('복습')),
     (Icons.explore_outlined, Icons.explore, tr('탐색')),
+    (Icons.emoji_events_outlined, Icons.emoji_events, tr('달성률')),
     (Icons.person_outline, Icons.person, tr('설정 및 프로필')),
   ];
 
@@ -101,7 +126,7 @@ class _MainScreenState extends State<MainScreen> {
     );
     final stack = IndexedStack(
       index: _index,
-      children: const [LearnTab(), ReviewTab(), ExploreTab(), MeTab()],
+      children: const [LearnTab(), ReviewTab(), ExploreTab(), AchievementPane(), MeTab()],
     );
     // 폰(한 화면): 하단 탭 + 내용 전체 화면
     if (!isWide(context)) {
@@ -289,12 +314,15 @@ class _NavRow extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback onTap;
+  final String? ach; // 달성률 갈래 — 있으면 꺾쇠 대신 동그란 달성률
   const _NavRow({
+    super.key,
     required this.seal,
     this.sealColor,
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.ach,
   });
 
   @override
@@ -346,11 +374,14 @@ class _NavRow extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Icon(
-                    Icons.chevron_right,
-                    color: AppColors.muted,
-                    size: 20,
-                  ),
+                  if (ach != null)
+                    AchBuilder(builder: (context, s) => AchRing(s?.area(ach!), size: 34))
+                  else
+                    const Icon(
+                      Icons.chevron_right,
+                      color: AppColors.muted,
+                      size: 20,
+                    ),
                 ],
               ),
             ),
@@ -522,7 +553,7 @@ class _LearnTabState extends State<LearnTab> {
                 const SizedBox(width: 6),
                 const SakuraIcon(size: 18),
                 const Spacer(),
-                const StreakChip(days: 1),
+                AchBuilder(builder: (context, s) => StreakChip(days: s?.streak ?? 0)),
               ],
             ),
             const SizedBox(height: 2),
@@ -534,6 +565,8 @@ class _LearnTabState extends State<LearnTab> {
                 fontWeight: FontWeight.w500,
               ),
             ),
+            // 달성률 요약(전체 %·배지·연속 일수) — 누르면 달성률 탭(vi 체크리스트 2-8)
+            AchSummaryCard(onTap: () => mainTabRequest.value = 3),
             _section(tr('오늘의 학습')),
             if (today == null)
               const SizedBox(height: 120)
@@ -588,13 +621,51 @@ class _LearnTabState extends State<LearnTab> {
               subtitle: tr('있다 = いる / ある … 짧은 문장으로 차이 읽기'),
               onTap: () => openPane(context, (_) => const JlptPatternDaysScreen(set: PatternSet.confuse)),
             ),
+            _NavRow(
+              seal: 'N5',
+              sealColor: AppColors.matcha,
+              title: tr('JLPT 단어'),
+              subtitle: 'N5 735 · N4 676 · N3 2,135 · N2 1,744 · N1 2,698',
+              onTap: () => openPane(context, (_) => const JlptWordsScreen()),
+            ),
+            for (final p in JlptPlan.all) JlptPlanCard(plan: p), // JLPT 두 과정(사용자 2026-11-30)
+            // 정규과정(vi 체크리스트 2-1, 사용자 2026-12-03 「vi 와 같게」): 언어감각 익히기 → L0~L4 를 차례로 → 절벽 단어
             _section(tr('정규과정')),
             _NavRow(
+              key: const ValueKey('home-sense'),
               seal: '感覚',
               sealColor: AppColors.ai,
               title: tr('언어감각 익히기'),
-              subtitle: tr('L1 조사부터 L10까지 · 영상 → 대화 통째로 외우기'),
+              subtitle: tr('매일 읽으세요'),
               onTap: () => openPane(context, (_) => const SenseCourseScreen()),
+              ach: 'sense',
+            ),
+            _NavRow(
+              key: const ValueKey('home-l0'),
+              seal: 'L0',
+              sealColor: AppColors.matcha,
+              title: tr('L0 · 화자들이 가장 많이 쓰는 문장'),
+              subtitle: tr('자주 쓰는 문장 200 · 5일 · 하루 40문장 · 한자 160자'),
+              onTap: () => openPane(context, (_) => const L0CourseScreen()),
+              ach: 'l0',
+            ),
+            for (final lv in DialogueLevelInfo.all)
+              _NavRow(
+                key: ValueKey('home-${lv.code}'),
+                seal: lv.code,
+                sealColor: AppColors.beni,
+                title: '${lv.code} · ${tr(lv.title)}',
+                subtitle: tr(lv.sub),
+                onTap: () => openPane(context, (_) => DialogueLevelScreen(level: lv)),
+                ach: 'dlg_${lv.region}',
+              ),
+            _NavRow(
+              key: const ValueKey('home-cliff-words'),
+              seal: '語彙',
+              title: tr('절벽 단어 L0~L3'),
+              subtitle: tr('빈도 2,000 · 20어 단원 · 회화 단어 포함'),
+              onTap: () => openPane(context, (_) => const WordFreqScreen()),
+              ach: 'cliff',
             ),
             _section(tr('기초')),
             _NavRow(
@@ -603,6 +674,14 @@ class _LearnTabState extends State<LearnTab> {
               title: tr('50음도와 발음'),
               subtitle: 'ひらがな·カタカナ',
               onTap: () => openPane(context, (_) => const KanaChartScreen()),
+              ach: 'kana',
+            ),
+            _NavRow(
+              seal: '口',
+              sealColor: AppColors.beni,
+              title: tr('글자와 발음'),
+              subtitle: tr('글자를 고르면 소리·입 모양·예시 낱말'),
+              onTap: () => openPane(context, (_) => const LettersSoundsScreen()),
             ),
             _NavRow(
               seal: 'カナ',
@@ -617,43 +696,7 @@ class _LearnTabState extends State<LearnTab> {
               title: tr('한자 연습'),
               subtitle: tr('패밀리가 큰 한자부터 · 하루 3자'),
               onTap: () => openPane(context, (_) => const KanjiPracticeScreen()),
-            ),
-            // 토크버스 커리큘럼 — 전 언어 공통 메뉴, 회화 메뉴 위(사용자 지시 2026-11-22, 기준 ~/talkverse/CURRICULUM_SPEC.md)
-            _section(tr('토크버스 커리큘럼')),
-            const L0CourseCard(), // L0 자주 쓰는 문장(사용자 2026-12-02)
-            const CurriculumHomeCard(),
-            const SizedBox(height: 10),
-            for (final p in JlptPlan.all) JlptPlanCard(plan: p), // JLPT 두 과정(사용자 2026-11-30)
-            _section(tr('회화')),
-            _NavRow(
-              seal: '会話',
-              sealColor: AppColors.beni,
-              title: tr('주제별 회화 L0~L4'),
-              subtitle: tr('모든 문장 듣기 · 그림 카드 · 왕초보/초보'),
-              onTap: () => openPane(context, (_) => const DialogueHomeScreen()),
-            ),
-            // 맞춤 회화는 만드는 쪽(워커)이 켜져 있을 때만 — 꺼진 채로 보이면 「접수됐어요」 뒤 아무것도 오지 않는다(스토어 심사, 2026-11-22).
-            if (kCustomScriptLive)
-              _NavRow(
-                seal: '✨',
-              sealColor: AppColors.kinDeep,
-              title: tr('맞춤 회화 만들기'),
-              subtitle: tr('주제·상황·레벨 → 나만의 1편 · 첫 편 무료'),
-              onTap: () => openPane(context, (_) => const CustomScriptScreen()),
-            ),
-            _section(tr('단어')),
-            _NavRow(
-              seal: '語彙',
-              title: tr('절벽 단어 L0~L3'),
-              subtitle: tr('빈도 2,000 · 20어 단원 · 회화 단어 포함'),
-              onTap: () => openPane(context, (_) => const WordFreqScreen()),
-            ),
-            _NavRow(
-              seal: 'N5',
-              sealColor: AppColors.matcha,
-              title: tr('JLPT 단어'),
-              subtitle: 'N5 735 · N4 676 · N3 2,135 · N2 1,744 · N1 2,698',
-              onTap: () => openPane(context, (_) => const JlptWordsScreen()),
+              ach: 'kanji',
             ),
             if (_lessons.isNotEmpty) _section(tr('에피소드')),
             if (_readyLevels.length > 1) SizedBox(
@@ -699,6 +742,13 @@ class _LearnTabState extends State<LearnTab> {
             const SizedBox(height: 10),
             for (final l in _lessons) _LessonRow(lesson: l, onReturn: _load),
             _section(tr('참고')),
+            _NavRow(
+              seal: '付録',
+              sealColor: AppColors.kinDeep,
+              title: tr('부록'),
+              subtitle: tr('JLPT 어휘 그림 카드 · 가나 키보드 연습'),
+              onTap: () => openPane(context, (_) => const AppendixScreen()),
+            ),
             _NavRow(
               seal: '音符',
               sealColor: AppColors.ai,
@@ -989,6 +1039,15 @@ class ExploreTab extends StatelessWidget {
           title: tr('한자음'),
           subtitle: tr('한국 한자음 ↔ 音読み'),
           onTap: () => openPane(context, (_) => const HanjaSoundScreen()),
+        ),
+        // 주제별 회화(왕초보·초보 모드 포함) — 홈에서는 정규과정 L1~L4 줄로 들어가고, 주제로 훑어보기는 여기(2026-12-03)
+        _section(tr('회화')),
+        _NavRow(
+          seal: '会話',
+          sealColor: AppColors.beni,
+          title: tr('주제별 회화 L0~L4'),
+          subtitle: tr('모든 문장 듣기 · 그림 카드 · 왕초보/초보'),
+          onTap: () => openPane(context, (_) => const DialogueHomeScreen()),
         ),
         _section(tr('단어')),
         _NavRow(

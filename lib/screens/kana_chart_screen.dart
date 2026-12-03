@@ -6,6 +6,7 @@ import '../widgets/japanese_decor.dart';
 import '../widgets/kana_sound_sheet.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
+import '../services/achievements.dart';
 
 const _hira = [
   ['あ', 'い', 'う', 'え', 'お'],
@@ -115,6 +116,9 @@ const _youRomaji = [
   ['bya', 'byu', 'byo'],
   ['pya', 'pyu', 'pyo'],
 ];
+
+/// 달성률(50음도 갈래) 전체 칸 수 — 청음·탁음·요음의 빈칸 아닌 글자 × 히라가나·가타카나.
+int get kKanaTotal => [for (final t in [..._hira, ..._dakuHira, ..._youHira]) ...t].where((k) => k.isNotEmpty).length * 2;
 
 /// 50음도 — 청음·탁음·요음 × 히라가나/가타카나. 셀 탭 → TTS.
 class KanaChartScreen extends StatefulWidget {
@@ -272,7 +276,10 @@ class _KanaChartScreenState extends State<KanaChartScreen> {
                         child: k.isEmpty
                             ? const SizedBox(height: 58)
                             : InkWell(
-                                onTap: () => showKanaSoundSheet(context, kana: k, romaji: ro, color: color),
+                                onTap: () {
+                                  Achieve.mark('kana', k); // 달성률: 들어 본 칸(가나 글자 자체가 키)
+                                  showKanaSoundSheet(context, kana: k, romaji: ro, color: color);
+                                },
                                 child: Container(
                                   height: 58,
                                   decoration: BoxDecoration(

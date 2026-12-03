@@ -1,3 +1,4 @@
+import '../services/achievements.dart';
 import '../core/level_label.dart';
 import '../services/usage_pages.dart';
 import 'dart:convert';
@@ -36,6 +37,7 @@ class SenseCourse {
     final p = await Prefs.getInstance();
     final s = (p.getStringList(_kDoneKey) ?? <String>[]).toSet()..add(id);
     await p.setStringList(_kDoneKey, s.toList());
+    Achieve.touch(); // 달성률·공부한 날
   }
 
   /// 서버 원고가 새로 받아졌으면 다시 읽게 캐시를 비운다(바뀌었으면 true). 문법 내용은 심사 없이 서버에서 고친다(사용자 지시 11-23).

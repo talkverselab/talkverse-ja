@@ -43,3 +43,33 @@ class FuriganaToggleAction extends StatelessWidget {
     );
   }
 }
+
+/// 「누적 단어 포함」 버튼(회화 화면용) — 켜면 레마 밖의 앞 단계 낱말에도 노란 줄을 긋고 누르면 단어 카드(vi 체크리스트 2-6).
+/// 전역 `LearnerPrefs.cumWords` 하나를 바꾼다. 기본 꺼짐.
+class CumWordsToggle extends StatelessWidget {
+  const CumWordsToggle({super.key});
+
+  static const yellow = Color(0xFFF5B800);
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+        valueListenable: LearnerPrefs.cumWords,
+        builder: (context, on, _) => Tooltip(
+          message: tr('앞 단계 낱말에도 노란 줄을 긋고, 누르면 단어 카드를 띄워요'),
+          child: InkWell(
+            key: const ValueKey('cum-words'),
+            borderRadius: BorderRadius.circular(999),
+            onTap: () => LearnerPrefs.setCumWords(!on),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: on ? const Color(0xFFFFF3C4) : AppColors.washi,
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: on ? yellow : AppColors.line, width: on ? 1.6 : 1),
+              ),
+              child: Text(tr('누적 단어 포함'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: on ? AppColors.sumi : AppColors.muted)),
+            ),
+          ),
+        ),
+      );
+}

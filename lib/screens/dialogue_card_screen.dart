@@ -38,6 +38,12 @@ class _DialogueCardScreenState extends State<DialogueCardScreen> {
     super.dispose();
   }
 
+  /// 건너뛰기 — 이 문장은 틀린 것으로 적고 바로 다음 문장으로(vi 체크리스트 2-7, 2026-12-03). 틀린 카드처럼 끝에 다시 나온다.
+  void _skip() {
+    DialogueAudio.instance.stop();
+    _mark(false);
+  }
+
   void _mark(bool ok) {
     if (ok) {
       _right++;
@@ -67,7 +73,7 @@ class _DialogueCardScreenState extends State<DialogueCardScreen> {
   Widget build(BuildContext context) {
     final wide = isWide(context);
     final art = _CardArt(key: ValueKey('${d.id}:${t.num}:art'), d: d, t: t);
-    final text = _CardText(d: d, t: t, flipped: _flipped);
+    final text = _CardText(d: d, t: t, flipped: _flipped, onSkip: _skip);
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(
@@ -146,7 +152,8 @@ class _CardText extends StatelessWidget {
   final Dialogue d;
   final DialogueTurn t;
   final bool flipped;
-  const _CardText({required this.d, required this.t, required this.flipped});
+  final VoidCallback onSkip;
+  const _CardText({required this.d, required this.t, required this.flipped, required this.onSkip});
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +179,7 @@ class _CardText extends StatelessWidget {
               ]),
             )
           : Center(
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
+              child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Text(name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                 const SizedBox(height: 10),
                 // 앞면에 한국어 뜻 — 무엇을 말할지 알고 일본어로(사용자 지시 2026-11-04 "한국말로 보여줘야지")
@@ -181,7 +188,15 @@ class _CardText extends StatelessWidget {
                 Text(tr('이 말을 일본어로 해 보세요'), style: const TextStyle(fontSize: 12, color: AppColors.muted)),
                 const SizedBox(height: 4),
                 Text(tr('탭해서 확인'), style: const TextStyle(fontSize: 11, color: AppColors.muted, letterSpacing: 2)),
-              ]),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  key: const ValueKey('speak-skip'),
+                  onPressed: onSkip,
+                  style: OutlinedButton.styleFrom(visualDensity: VisualDensity.compact, foregroundColor: AppColors.sumiLight, side: const BorderSide(color: AppColors.line)),
+                  icon: const Icon(Icons.skip_next, size: 18),
+                  label: Text(tr('건너뛰기')),
+                ),
+              ])),
             ),
     );
   }

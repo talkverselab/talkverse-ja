@@ -1,4 +1,5 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
+import '../services/achievements.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -122,6 +123,7 @@ class L0Progress {
   static Future<void> _add(String k, String v) async {
     final p = await Prefs.getInstance();
     await p.setStringList(k, ({...?p.getStringList(k), v}).toList());
+    Achieve.touch(); // 달성률·공부한 날
   }
 
   static Future<void> markDay(int day) => _add(_days, '$day');
@@ -131,6 +133,7 @@ class L0Progress {
     final s = (p.getStringList(_known) ?? const []).toSet();
     ok ? s.add(id) : s.remove(id);
     await p.setStringList(_known, s.toList());
+    Achieve.touch();
   }
 }
 

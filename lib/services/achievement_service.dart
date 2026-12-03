@@ -1,3 +1,4 @@
+import 'achievements.dart';
 import '../core/embed_env.dart';
 import 'dart:convert';
 
@@ -12,7 +13,7 @@ import 'dialogue_service.dart';
 /// 성과 기록·집계 — Grok UXUI 시안 02 §5 + `uxui_ipad_answer_02.md` B (2026-11-02).
 ///
 /// **센다**: 편 완주(「모든 문장 듣기」 끝까지) · 라이트너 단계/졸업(ReviewService) · 핵심 표현(그림 카드 맞음/틀림) · 한자 팝업으로 본 글자 수 · 빈도 커버율.
-/// **안 센다**: 앱 오픈·스트릭·포인트·순위. 저장은 Prefs `achievements_v1`(JSON 하나).
+/// **안 센다**: 앱 오픈·포인트·순위(공부한 날·연속 일수는 2026-12-03 부터 `Achieve` 가 따로 센다). 저장은 Prefs `achievements_v1`(JSON 하나).
 class AchievementService {
   AchievementService._();
   static final AchievementService instance = AchievementService._();
@@ -48,6 +49,7 @@ class AchievementService {
 
   Future<void> _save() async {
     changes.value++;
+    Achieve.touch(); // 공부한 날(연속 일수)
     final data = json.encode({'episodes': _episodes, 'kanji': _kanji.toList(), 'cards': _cards, 'daily': _daily});
     (await Prefs.getInstance()).setString(_key, data);
   }

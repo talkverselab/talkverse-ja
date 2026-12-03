@@ -14,6 +14,8 @@ import '../services/learner_prefs.dart';
 import 'furigana_text.dart';
 import 'japanese_decor.dart';
 import 'word_sheet.dart';
+import 'word_card.dart';
+import '../services/cum_words.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
 
@@ -25,8 +27,10 @@ class SelectableJaText extends StatefulWidget {
   final TextStyle? style;
   final String? highlightText;
   final List<Lemma> lemmas;
+  /// 회화 문장 — 「누적 단어 포함」(LearnerPrefs.cumWords)이 켜지면 레마 밖 가나 낱말에도 노란 줄·단어 카드(2026-12-03).
+  final bool cum;
 
-  const SelectableJaText({super.key, required this.text, this.style, this.highlightText, this.lemmas = const []});
+  const SelectableJaText({super.key, required this.text, this.style, this.highlightText, this.lemmas = const [], this.cum = false});
 
   @override
   State<SelectableJaText> createState() => _SelectableJaTextState();
@@ -47,6 +51,38 @@ class _SelectableJaTextState extends State<SelectableJaText> {
   void initState() {
     super.initState();
     _loadWords();
+    if (widget.cum && !CumWords.instance.ready) {
+      CumWords.instance.ensureLoaded().then((_) { if (mounted) setState(() {}); });
+    }
+  }
+
+  static final _kanaChar = RegExp(r'^[\u3041-\u309F\u30A0-\u30FF]$');
+
+  /// [k] 자리에서 시작하는 누적 단어(레마 밖 가나 글자를 길게 먼저) — (낱말, 글자 수), 없으면 null.
+  (String, int)? _cumAt(List<_Span> spans, int k) {
+    for (var n = CumWords.maxLen; n >= 1; n--) {
+      if (k + n > spans.length) continue;
+      final buf = StringBuffer();
+      var ok = true;
+      for (var j = k; j < k + n; j++) {
+        if (spans[j].lemma != null || !_kanaChar.hasMatch(spans[j].text)) { ok = false; break; }
+        buf.write(spans[j].text);
+      }
+      if (ok && CumWords.instance.has(buf.toString())) return (buf.toString(), n);
+    }
+    return null;
+  }
+
+  Future<void> _openCum(String w) async {
+    final found = await WordService.instance.byLemmas([w]);
+    if (!mounted) return;
+    final e = found[w];
+    if (e != null) {
+      await showWordSheet(context, e);
+    } else {
+      await showCumWordCard(context, w, CumWords.instance.ko(w));
+    }
+    if (mounted) setState(() => _focused = null);
   }
 
   @override
@@ -130,13 +166,33 @@ class _SelectableJaTextState extends State<SelectableJaText> {
     final style = widget.style ?? const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.3);
     final rubyStyle = TextStyle(fontSize: (style.fontSize ?? 20) * 0.5, color: AppColors.ai, fontWeight: FontWeight.w700, height: 1.0);
     final spans = _split();
-    return ValueListenableBuilder<bool>(
-      valueListenable: LearnerPrefs.furigana,
-      builder: (context, furi, _) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([LearnerPrefs.furigana, LearnerPrefs.cumWords]),
+      builder: (context, _) {
+        final furi = LearnerPrefs.furigana.value;
+        final cumOn = widget.cum && LearnerPrefs.cumWords.value && CumWords.instance.ready;
         final children = <Widget>[];
-        var idx = 0;
-        for (final sp in spans) {
-          final i = idx++;
+        for (var k = 0; k < spans.length; k++) {
+          final i = k;
+          final sp = spans[k];
+          final cum = cumOn ? _cumAt(spans, k) : null;
+          if (cum != null) {
+            final (w, n) = cum;
+            k += n - 1;
+            children.add(Material(
+              key: ValueKey('cum-$i'),
+              color: _focused == i ? AppColors.beni.withValues(alpha: 0.18) : Colors.transparent,
+              child: InkWell(
+                onTap: () { setState(() => _focused = i); _openCum(w); },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 1),
+                  decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0xFFF5B800), width: 2.4))),
+                  child: Text(w, style: style),
+                ),
+              ),
+            ));
+            continue;
+          }
           if (sp.lemma == null) {
             final c = sp.text;
             if (!KanjiIndexService.isKanji(c)) { children.add(Text(c, style: style)); continue; }
@@ -200,6 +256,30 @@ class _SelectableJaTextState extends State<SelectableJaText> {
       },
     );
   }
+}
+
+/// 단어 DB 에 없는 누적 단어(조사·조동사 등) — 단어 카드 한 장을 바닥 시트로(「누적 단어 포함」, 2026-12-03).
+Future<void> showCumWordCard(BuildContext context, String word, String ko) {
+  void speak() => TtsService.instance.speak(word);
+  speak();
+  return showModalBottomSheet(
+    context: context,
+    backgroundColor: AppColors.washi,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(18))),
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+        child: Center(
+          heightFactor: 1,
+          child: SizedBox(
+            width: 220,
+            height: 260,
+            child: WordCard(word: word, gloss: ko.isEmpty ? tr('(뜻 정보 없음)') : ko, dimGloss: ko.isEmpty, badge: tr('누적'), badgeColor: const Color(0xFFD49A00), onSpeak: speak),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// 한자 정보 바텀시트 열기

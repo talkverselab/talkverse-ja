@@ -1,3 +1,4 @@
+import '../services/achievements.dart';
 import 'dart:convert';
 import 'dart:math';
 
@@ -84,6 +85,7 @@ class KanjiPractice {
   static Future<void> markDone(int day) async {
     final p = await Prefs.getInstance();
     await p.setStringList(_kDone, {...?p.getStringList(_kDone), '$day'}.toList());
+    Achieve.touch(); // 달성률·공부한 날
   }
 }
 

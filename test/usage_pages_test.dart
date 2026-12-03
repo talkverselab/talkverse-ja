@@ -46,9 +46,11 @@ void main() {
 
   test('회화·낱말', () {
     expect(cat[UsagePages.conv('r0_culture_a1')], 'free');
-    // r2 편은 무료인 「JLPT 준비 N4」에 들어 있어 무료로 센다(사용자 2026-11-30), r3 부터 이용권
-    expect(cat.entries.where((e) => e.key.startsWith('conv/r2_')).every((e) => e.value == 'free'), isTrue);
-    expect(cat.entries.where((e) => e.key.startsWith('conv/r3_')).every((e) => e.value == 'pro'), isTrue);
+    // 편 파일 free 표시(2026-12-03): L0 전부 무료, L2~L4 는 주제마다 첫 편(다섯 편씩)만 무료
+    expect(cat.entries.where((e) => e.key.startsWith('conv/r0_')).every((e) => e.value == 'free'), isTrue);
+    final r3 = cat.entries.where((e) => e.key.startsWith('conv/r3_'));
+    expect(r3.where((e) => e.value == 'free').length, 5);
+    expect(r3.every((e) => e.value == 'free' || e.value == 'pro'), isTrue);
     expect([for (final lv in [5, 4, 3, 2, 1]) cat[UsagePages.words(lv)]], ['free', 'free', 'free', 'exam', 'exam']);
   });
 

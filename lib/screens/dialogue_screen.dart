@@ -254,14 +254,14 @@ class _DialogueOpen extends StatefulWidget {
 
 class _DialogueScreenState extends State<_DialogueOpen> {
   Dialogue get d => widget.dialogue;
+  bool _intro = true; // 회화 앞 「새 단어」→「문법 한 장」을 보는 중(vi 체크리스트 2-4·2-5, 2026-12-03)
 
   @override
   void initState() {
     super.initState();
     DialogueService.instance.setLastOpened(d.id);
     UsagePages.view(UsagePages.conv(d.id));
-    // 처음 여는 편이면 새 단어·문법을 먼저 보여 준다(2026-11-08)
-    WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) maybeShowDialoguePreview(context, d); });
+    // 편을 열 때마다 새 단어(한 칸씩·소리 자동) → 문법 한 장을 먼저 보여 준다(2026-11-08 첫 열기 시트 → 2026-12-03 vi 방식).
   }
 
   @override
@@ -300,7 +300,7 @@ class _DialogueScreenState extends State<_DialogueOpen> {
       ),
       body: Column(children: [
         if (d.kind == 'custom') AiContentBanner(id: d.id), // AI 생성 표시 + 신고(2026-11-09)
-        Expanded(child: _body(wide)),
+        Expanded(child: _intro ? DialogueIntro(key: ValueKey('intro-${d.id}'), dialogue: d, onDone: () { if (mounted) setState(() => _intro = false); }) : _body(wide)),
       ]),
     );
   }
@@ -319,6 +319,8 @@ class _DialogueScreenState extends State<_DialogueOpen> {
                       label: Text(tr('모든 문장 듣기'), style: const TextStyle(fontWeight: FontWeight.w800)),
                     ),
                   ),
+                  const SizedBox(width: 8),
+                  const CumWordsToggle(),
                 ]),
               ),
               Padding(
@@ -394,7 +396,7 @@ class _Bubble extends StatelessWidget {
                 ]),
                 const SizedBox(height: 4),
                 // 한자를 누르면 한자 팝업(글자 형성·그림) — 사용자가 좋아한 그 창 그대로
-                SelectableJaText(text: LearnerPrefs.fill(t.shown), lemmas: t.lemmas, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.4)),
+                SelectableJaText(text: LearnerPrefs.fill(t.shown), lemmas: t.lemmas, cum: true, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.4)),
                 if (t.kana.isNotEmpty && t.kana != t.ja) Text(LearnerPrefs.fill(t.kana), style: const TextStyle(fontSize: 12, color: AppColors.ai, fontWeight: FontWeight.w700)),
                 if (t.rd.isNotEmpty) Text(LearnerPrefs.readingLine(t.rd, t.kana), style: const TextStyle(fontSize: 12, color: AppColors.muted)),
                 const SizedBox(height: 3),
