@@ -1,0 +1,192 @@
+{
+ "id": "l2_friends_04",
+ "level": "L2",
+ "kind": "talk",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "borrowing_money"
+ ],
+ "title": "천 엔만 빌려줘",
+ "emoji": "💸",
+ "scene": "편의점 계산대 앞에서 지갑을 두고 온 켄이 학습자에게 돈을 빌린다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 8,
+ "twist_type": "slip",
+ "flags": [],
+ "key": [
+  {
+   "ja": "財布忘れた",
+   "kana": "さいふわすれた",
+   "ko": "지갑 두고 왔어",
+   "when": "돈이 없을 때",
+   "in_text": true
+  },
+  {
+   "ja": "貸して",
+   "kana": "かして",
+   "ko": "빌려줘",
+   "when": "부탁할 때",
+   "in_text": true
+  },
+  {
+   "ja": "絶対返す",
+   "kana": "ぜったいかえす",
+   "ko": "꼭 갚을게",
+   "when": "돈을 빌릴 때 약속",
+   "in_text": true
+  },
+  {
+   "ja": "いくら？",
+   "kana": "いくら？",
+   "ko": "얼마?",
+   "when": "금액을 물을 때",
+   "in_text": true
+  },
+  {
+   "ja": "この前も",
+   "kana": "このまえも",
+   "ko": "저번에도",
+   "when": "전에 있던 일을 꺼낼 때",
+   "in_text": true
+  },
+  {
+   "ja": "しょうがないな",
+   "kana": "しょうがないな",
+   "ko": "어쩔 수 없네",
+   "when": "마지못해 들어줄 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "やばい。財布忘れた。",
+   "kana": "やばい。さいふわすれた。",
+   "ko": "큰일. 지갑 두고 왔다.",
+   "emotion": "worried",
+   "dict": true,
+   "base": "やばい。財布忘れた。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "え、マジで？いくら？",
+   "kana": "え、まじで？いくら？",
+   "ko": "어, 진짜? 얼마?",
+   "emotion": "surprised",
+   "base": "え、マジで？いくら？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "千円。貸して。絶対返す。",
+   "kana": "せんえん。かして。ぜったいかえす。",
+   "ko": "천 엔. 빌려줘. 꼭 갚을게.",
+   "emotion": "polite",
+   "base": "千円。貸して。絶対返す。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "ケン、この前もそう言ったよね。",
+   "kana": "けん、このまえもそういったよね。",
+   "ko": "켄, 저번에도 그렇게 말했잖아.",
+   "emotion": "annoyed",
+   "base": "ケン、この前もそう言ったよね。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "この前のは、もう返した。",
+   "kana": "このまえのは、もうかえした。",
+   "ko": "저번 건 이미 갚았어.",
+   "emotion": "neutral",
+   "base": "この前のは、もう返した。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "え、返してもらってないけど。",
+   "kana": "え、かえしてもらってないけど。",
+   "ko": "어, 안 받았는데.",
+   "emotion": "surprised",
+   "base": "え、返してもらってないけど。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "…ユカに返した。",
+   "kana": "…ゆかにかえした。",
+   "ko": "…유카한테 갚았어.",
+   "emotion": "stiff",
+   "base": "…ユカに返した。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "なんでユカなの！？",
+   "kana": "なんでゆかなの！？",
+   "ko": "왜 유카한테야!?",
+   "emotion": "tsukkomi",
+   "base": "なんでユカなの！？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 9,
+   "speaker": "B",
+   "ja": "ユカにも借りてたから。順番。",
+   "kana": "ゆかにもかりてたから。じゅんばん。",
+   "ko": "유카한테도 빌렸으니까. 순서대로.",
+   "emotion": "neutral",
+   "base": "ユカにも借りてたから。順番。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "ja": "しょうがないな。はい、千円。",
+   "kana": "しょうがないな。はい、せんえん。",
+   "ko": "어쩔 수 없네. 자, 천 엔.",
+   "emotion": "annoyed",
+   "dict": true,
+   "base": "しょうがないな。はい、千円。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 11,
+   "speaker": "B",
+   "ja": "サンキュー。次は{name}の番。",
+   "kana": "さんきゅー。つぎは{name}のばん。",
+   "ko": "땡큐. 다음은 {name} 차례.",
+   "emotion": "cheerful",
+   "base": "サンキュー。次は{name}の番。",
+   "para": [],
+   "src": "claude"
+  }
+ ],
+ "para_src": "밑글 확정(바꿔쓰기 없음)"
+}

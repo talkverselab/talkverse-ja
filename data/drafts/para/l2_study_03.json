@@ -1,0 +1,192 @@
+{
+ "id": "l2_study_03",
+ "level": "L2",
+ "kind": "talk",
+ "domain": [
+  "study"
+ ],
+ "purpose": [
+  "presentation"
+ ],
+ "title": "발표 전 오 분",
+ "emoji": "🎤",
+ "scene": "발표 직전 복도, 긴장한 학습자를 같은 조 미오가 다독인다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ミオ"
+ },
+ "register": "casual",
+ "twist": 8,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "緊張する",
+   "kana": "きんちょうする",
+   "ko": "긴장돼",
+   "when": "중요한 일 직전에",
+   "in_text": true
+  },
+  {
+   "ja": "手が冷たい",
+   "kana": "てがつめたい",
+   "ko": "손이 차가워",
+   "when": "긴장한 몸 상태",
+   "in_text": true
+  },
+  {
+   "ja": "深呼吸して",
+   "kana": "しんこきゅうして",
+   "ko": "심호흡해",
+   "when": "긴장한 사람에게",
+   "in_text": true
+  },
+  {
+   "ja": "練習したじゃん",
+   "kana": "れんしゅうしたじゃん",
+   "ko": "연습했잖아",
+   "when": "자신감을 줄 때",
+   "in_text": true
+  },
+  {
+   "ja": "実は",
+   "kana": "じつは",
+   "ko": "사실은",
+   "when": "숨긴 걸 털어놓을 때",
+   "in_text": true
+  },
+  {
+   "ja": "いつも通り",
+   "kana": "いつもとおり",
+   "ko": "평소대로",
+   "when": "긴장 풀라고 할 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "あと五分で発表…緊張する。",
+   "kana": "あとごぷんではっぴょう…きんちょうする。",
+   "ko": "5분 뒤에 발표… 긴장돼.",
+   "emotion": "worried",
+   "dict": true,
+   "base": "あと五分で発表…緊張する。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "大丈夫だよ。あんなに練習したじゃん。",
+   "kana": "だいじょうぶだよ。あんなにれんしゅうしたじゃん。",
+   "ko": "괜찮아. 그렇게 연습했잖아.",
+   "emotion": "gentle",
+   "base": "大丈夫だよ。あんなに練習したじゃん。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "見て、手が冷たい。",
+   "kana": "みて、てがつめたい。",
+   "ko": "봐 봐, 손이 차가워.",
+   "emotion": "worried",
+   "base": "見て、手が冷たい。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "本当だ。ほら、深呼吸して。",
+   "kana": "ほんとうだ。ほら、しんこきゅうして。",
+   "ko": "진짜네. 자, 심호흡해.",
+   "emotion": "gentle",
+   "base": "本当だ。ほら、深呼吸して。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "すー、はー。…ミオは緊張しないの？",
+   "kana": "すー、はー。…みおはきんちょうしないの？",
+   "ko": "스-, 하-. …미오는 긴장 안 해?",
+   "emotion": "neutral",
+   "base": "すー、はー。…ミオは緊張しないの？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "私？全然。",
+   "kana": "わたし？ぜんぜん。",
+   "ko": "나? 전혀.",
+   "emotion": "cheerful",
+   "base": "私？全然。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "いいなあ。うらやましい。",
+   "kana": "いいなあ。うらやましい。",
+   "ko": "좋겠다. 부럽다.",
+   "emotion": "sad",
+   "base": "いいなあ。うらやましい。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "…実は、昨日の夜、寝られなかった。",
+   "kana": "…じつは、きのうのよる、ねられなかった。",
+   "ko": "…사실 어젯밤에 잠 못 잤어.",
+   "emotion": "shy",
+   "base": "…実は、昨日の夜、寝られなかった。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 9,
+   "speaker": "A",
+   "ja": "え、ミオも？",
+   "kana": "え、みおも？",
+   "ko": "어, 미오도?",
+   "emotion": "surprised",
+   "base": "え、ミオも？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 10,
+   "speaker": "B",
+   "ja": "だから、二人で緊張しよう。いつも通りにね。",
+   "kana": "だから、ふたりできんちょうしよう。いつもとおりにね。",
+   "ko": "그러니까 둘이 같이 긴장하자. 평소대로.",
+   "emotion": "amused",
+   "dict": true,
+   "base": "だから、二人で緊張しよう。いつも通りにね。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 11,
+   "speaker": "A",
+   "ja": "それ、全然大丈夫じゃないじゃん。",
+   "kana": "それ、ぜんぜんだいじょうぶじゃないじゃん。",
+   "ko": "그거 하나도 안 괜찮잖아.",
+   "emotion": "tsukkomi",
+   "base": "それ、全然大丈夫じゃないじゃん。",
+   "para": [],
+   "src": "claude"
+  }
+ ],
+ "para_src": "밑글 확정(바꿔쓰기 없음)"
+}

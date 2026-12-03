@@ -1,0 +1,203 @@
+{
+ "id": "l2_love_18",
+ "level": "L2",
+ "kind": "talk",
+ "domain": [
+  "love"
+ ],
+ "purpose": [
+  "festival"
+ ],
+ "title": "불꽃놀이 소리에 묻힌 말",
+ "emoji": "🎆",
+ "scene": "여름 축제 밤, 불꽃놀이를 보던 사쿠라가 무언가를 말한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "サクラ"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "slip",
+ "flags": [],
+ "key": [
+  {
+   "ja": "始まった",
+   "kana": "はじまった",
+   "ko": "시작했다",
+   "when": "행사가 시작될 때",
+   "in_text": true
+  },
+  {
+   "ja": "すごい！",
+   "kana": "すごい！",
+   "ko": "대박!",
+   "when": "감탄할 때",
+   "in_text": true
+  },
+  {
+   "ja": "聞こえなかった",
+   "kana": "きこえなかった",
+   "ko": "안 들렸어",
+   "when": "소리가 커서 못 들었을 때",
+   "in_text": true
+  },
+  {
+   "ja": "もう一回",
+   "kana": "もういっかい",
+   "ko": "한 번 더",
+   "when": "다시 말해 달라고 할 때",
+   "in_text": true
+  },
+  {
+   "ja": "二回は言わない",
+   "kana": "にかいはいわない",
+   "ko": "두 번은 말 안 해",
+   "when": "부끄러운 말을 했을 때",
+   "in_text": true
+  },
+  {
+   "ja": "来年も",
+   "kana": "らいねんも",
+   "ko": "내년에도",
+   "when": "다음을 약속할 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "あ、始まった！",
+   "kana": "あ、はじまった！",
+   "ko": "아, 시작했다!",
+   "emotion": "excited",
+   "dict": true,
+   "base": "あ、始まった！",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "すごい！空が全部、花みたい。",
+   "kana": "すごい！そらがぜんぶ、はなみたい。",
+   "ko": "대박! 하늘이 다 꽃 같아.",
+   "emotion": "excited",
+   "base": "すごい！空が全部、花みたい。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "ね。毎年来てるけど、今年が一番きれい。",
+   "kana": "ね。まいとしきてるけど、ことしがいちばんきれい。",
+   "ko": "그치. 매년 오는데 올해가 제일 예뻐.",
+   "emotion": "gentle",
+   "base": "ね。毎年来てるけど、今年が一番きれい。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "へえ、どうして？",
+   "kana": "へえ、どうして？",
+   "ko": "오, 왜?",
+   "emotion": "cheerful",
+   "base": "へえ、どうして？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "どうしてって…",
+   "kana": "どうしてって…",
+   "ko": "왜냐니…",
+   "emotion": "shy",
+   "base": "どうしてって…",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "{name}が隣にいるからでしょ。",
+   "kana": "{name}がとなりにいるからでしょ。",
+   "ko": "{name}이 옆에 있으니까 그렇지.",
+   "emotion": "shy",
+   "base": "{name}が隣にいるからでしょ。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "え？ごめん、音が大きくて聞こえなかった。",
+   "kana": "え？ごめん、おとがおおきくてきこえなかった。",
+   "ko": "응? 미안, 소리가 커서 안 들렸어.",
+   "emotion": "surprised",
+   "base": "え？ごめん、音が大きくて聞こえなかった。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "…なんでもない。",
+   "kana": "…なんでもない。",
+   "ko": "…아무것도 아냐.",
+   "emotion": "flustered",
+   "base": "…なんでもない。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 9,
+   "speaker": "A",
+   "ja": "うそ。もう一回言って。",
+   "kana": "うそ。もういっかいいって。",
+   "ko": "거짓말. 한 번 더 말해 줘.",
+   "emotion": "teasing",
+   "base": "うそ。もう一回言って。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 10,
+   "speaker": "B",
+   "ja": "二回は言わない。",
+   "kana": "にかいはいわない。",
+   "ko": "두 번은 말 안 해.",
+   "emotion": "shy",
+   "dict": true,
+   "base": "二回は言わない。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 11,
+   "speaker": "A",
+   "ja": "じゃあ、来年もここで、もう一回聞かせて。",
+   "kana": "じゃあ、らいねんもここで、もういっかいきかせて。",
+   "ko": "그럼 내년에도 여기서 한 번 더 들려줘.",
+   "emotion": "gentle",
+   "base": "じゃあ、来年もここで、もう一回聞かせて。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 12,
+   "speaker": "B",
+   "ja": "…ちゃんと聞こえてたでしょ。",
+   "kana": "…ちゃんときこえてたでしょ。",
+   "ko": "…다 들었지.",
+   "emotion": "tsukkomi",
+   "base": "…ちゃんと聞こえてたでしょ。",
+   "para": [],
+   "src": "claude"
+  }
+ ],
+ "para_src": "밑글 확정(바꿔쓰기 없음)"
+}

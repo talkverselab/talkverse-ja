@@ -1,0 +1,192 @@
+{
+ "id": "l2_love_15",
+ "level": "L2",
+ "kind": "chat",
+ "domain": [
+  "love"
+ ],
+ "purpose": [
+  "sending_photos"
+ ],
+ "title": "사진 잘못 보냈다",
+ "emoji": "📸",
+ "scene": "사쿠라가 오늘 입은 옷을 보여 달라고 하자 학습자가 사진을 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "サクラ"
+ },
+ "register": "casual",
+ "twist": 4,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "写真送って",
+   "kana": "しゃしんおくって",
+   "ko": "사진 보내 줘",
+   "when": "상대 모습이 궁금할 때",
+   "in_text": true
+  },
+  {
+   "ja": "ちょっと待ってて",
+   "kana": "ちょっとまってて",
+   "ko": "잠깐 기다려",
+   "when": "준비할 시간이 필요할 때",
+   "in_text": true
+  },
+  {
+   "ja": "間違えた",
+   "kana": "まちがえた",
+   "ko": "잘못 보냈어",
+   "when": "실수했을 때",
+   "in_text": true
+  },
+  {
+   "ja": "消して",
+   "kana": "けして",
+   "ko": "지워 줘",
+   "when": "창피한 걸 보냈을 때",
+   "in_text": true
+  },
+  {
+   "ja": "もう保存した",
+   "kana": "もうほぞんした",
+   "ko": "벌써 저장했어",
+   "when": "놀릴 때",
+   "in_text": true
+  },
+  {
+   "ja": "似合ってる",
+   "kana": "にあってる",
+   "ko": "잘 어울려",
+   "when": "옷차림을 칭찬할 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "今日の服、写真送って！",
+   "kana": "きょうのふく、しゃしんおくって！",
+   "ko": "오늘 옷 사진 보내 줘!",
+   "emotion": "excited",
+   "dict": true,
+   "base": "今日の服、写真送って！",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "え、恥ずかしいな。ちょっと待ってて。",
+   "kana": "え、はずかしいな。ちょっとまってて。",
+   "ko": "어, 부끄러운데. 잠깐 기다려.",
+   "emotion": "shy",
+   "base": "え、恥ずかしいな。ちょっと待ってて。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "はい。",
+   "kana": "はい。",
+   "ko": "자.",
+   "emotion": "shy",
+   "base": "はい。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "…これ、洗濯物の山だよね？",
+   "kana": "…これ、せんたくぶつのやまだよね？",
+   "ko": "…이거 빨래 더미지?",
+   "emotion": "tsukkomi",
+   "base": "…これ、洗濯物の山だよね？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "うわ、間違えた！消して！",
+   "kana": "うわ、まちがえた！けして！",
+   "ko": "으악, 잘못 보냈다! 지워 줘!",
+   "emotion": "flustered",
+   "base": "うわ、間違えた！消して！",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "もう保存した。",
+   "kana": "もうほぞんした。",
+   "ko": "벌써 저장했어.",
+   "emotion": "teasing",
+   "base": "もう保存した。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "なんで！？",
+   "kana": "なんで！？",
+   "ko": "왜!?",
+   "emotion": "shout",
+   "base": "なんで！？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "{name}の部屋、初めて見たから。けっこう面白い。",
+   "kana": "{name}のへや、はじめてみたから。けっこうおもしろい。",
+   "ko": "{name} 방 처음 봤으니까. 꽤 재밌어.",
+   "emotion": "amused",
+   "base": "{name}の部屋、初めて見たから。けっこう面白い。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 9,
+   "speaker": "A",
+   "ja": "こっちが本物！今日の服！",
+   "kana": "こっちがほんもの！きょうのふく！",
+   "ko": "이게 진짜! 오늘 옷!",
+   "emotion": "flustered",
+   "base": "こっちが本物！今日の服！",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 10,
+   "speaker": "B",
+   "ja": "…似合ってる。ちょっと会いたくなった。",
+   "kana": "…にあってる。ちょっとあいたくなった。",
+   "ko": "…잘 어울려. 좀 보고 싶어졌어.",
+   "emotion": "shy",
+   "dict": true,
+   "base": "…似合ってる。ちょっと会いたくなった。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 11,
+   "speaker": "A",
+   "ja": "じゃあ、今から会う？洗濯物の山も一緒に。",
+   "kana": "じゃあ、いまからあう？せんたくぶつのやまもいっしょに。",
+   "ko": "그럼 지금 만날래? 빨래 더미도 같이.",
+   "emotion": "teasing",
+   "base": "じゃあ、今から会う？洗濯物の山も一緒に。",
+   "para": [],
+   "src": "claude"
+  }
+ ],
+ "para_src": "밑글 확정(바꿔쓰기 없음)"
+}

@@ -16,6 +16,7 @@ for line in open(f'{R}/data/drafts/para_raw/run.log', encoding='utf-8'):
 rows, n = [], {'g': 0, 'gc': 0, 'd': 0, 'drop': 0}
 for p in sorted(glob.glob(f'{R}/data/drafts/para/*.json')):
     ep = json.load(open(p, encoding='utf-8'))
+    if not ep.get('para_src', '').startswith('gemma'): continue   # 밑글만 확정한 편은 학습셋에 넣지 않음(바꿔쓰기 멈춤, uk 12-03)
     for t in ep['turns']:
         para = t.get('para')
         src = SRC.get(t.get('src'), t.get('src'))

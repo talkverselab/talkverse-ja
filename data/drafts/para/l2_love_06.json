@@ -1,0 +1,203 @@
+{
+ "id": "l2_love_06",
+ "level": "L2",
+ "kind": "talk",
+ "domain": [
+  "love"
+ ],
+ "purpose": [
+  "saying_goodbye"
+ ],
+ "title": "막차 놓치면 어떡해",
+ "emoji": "🚃",
+ "scene": "첫 데이트가 끝난 밤, 역 개찰구 앞에서 막차 시간이 다가온다",
+ "speakers": {
+  "A": "{name}",
+  "B": "サクラ"
+ },
+ "register": "casual",
+ "twist": 9,
+ "twist_type": "emotion",
+ "flags": [],
+ "key": [
+  {
+   "ja": "終電",
+   "kana": "しゅうでん",
+   "ko": "막차",
+   "when": "밤늦게 귀가할 때",
+   "in_text": true
+  },
+  {
+   "ja": "あと十分しかない",
+   "kana": "あとじゅうぷんしかない",
+   "ko": "10분밖에 안 남았어",
+   "when": "시간이 없을 때",
+   "in_text": true
+  },
+  {
+   "ja": "今日楽しかった",
+   "kana": "きょうたのしかった",
+   "ko": "오늘 즐거웠어",
+   "when": "만남이 끝날 때",
+   "in_text": true
+  },
+  {
+   "ja": "帰りたくない",
+   "kana": "かえりたくない",
+   "ko": "가기 싫어",
+   "when": "더 같이 있고 싶을 때",
+   "in_text": false
+  },
+  {
+   "ja": "気をつけてね",
+   "kana": "きをつけてね",
+   "ko": "조심히 가",
+   "when": "헤어질 때 인사",
+   "in_text": true
+  },
+  {
+   "ja": "急がないと",
+   "kana": "いそがないと",
+   "ko": "서둘러야지",
+   "when": "시간에 쫓길 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "あ、終電まであと十分しかない。",
+   "kana": "あ、しゅうでんまであとじゅうぷんしかない。",
+   "ko": "아, 막차까지 10분밖에 안 남았어.",
+   "emotion": "worried",
+   "dict": true,
+   "base": "あ、終電まであと十分しかない。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "えー、もう？早すぎない？",
+   "kana": "えー、もう？はやすぎない？",
+   "ko": "에-, 벌써? 너무 빠르지 않아?",
+   "emotion": "sad",
+   "base": "えー、もう？早すぎない？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "今日楽しかった。本当に。",
+   "kana": "きょうたのしかった。ほんとうに。",
+   "ko": "오늘 즐거웠어. 진짜로.",
+   "emotion": "gentle",
+   "base": "今日楽しかった。本当に。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "私も。ラーメン、二杯も食べたね。",
+   "kana": "わたしも。らーめん、にはいもたべたね。",
+   "ko": "나도. 라멘 두 그릇이나 먹었네.",
+   "emotion": "amused",
+   "base": "私も。ラーメン、二杯も食べたね。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "それは言わないで。",
+   "kana": "それはいわないで。",
+   "ko": "그건 말하지 마.",
+   "emotion": "flustered",
+   "base": "それは言わないで。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "ふふ。ほら、急がないと。",
+   "kana": "ふふ。ほら、いそがないと。",
+   "ko": "후후. 봐, 서둘러야지.",
+   "emotion": "teasing",
+   "base": "ふふ。ほら、急がないと。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "うん…じゃあ、行くね。",
+   "kana": "うん…じゃあ、いくね。",
+   "ko": "응… 그럼 갈게.",
+   "emotion": "sad",
+   "base": "うん…じゃあ、行くね。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "気をつけてね。",
+   "kana": "きをつけてね。",
+   "ko": "조심히 가.",
+   "emotion": "gentle",
+   "base": "気をつけてね。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 9,
+   "speaker": "B",
+   "ja": "…ねえ、やっぱり、帰ってほしくないかも。",
+   "kana": "…ねえ、やっぱり、かえってほしくないかも。",
+   "ko": "…있잖아, 역시 보내기 싫은 것 같아.",
+   "emotion": "shy",
+   "base": "…ねえ、やっぱり、帰ってほしくないかも。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "ja": "え？今、なんて？",
+   "kana": "え？いま、なんて？",
+   "ko": "어? 방금 뭐라고?",
+   "emotion": "surprised",
+   "base": "え？今、なんて？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 11,
+   "speaker": "B",
+   "ja": "なんでもない！ほら、電車来たよ！",
+   "kana": "なんでもない！ほら、でんしゃきたよ！",
+   "ko": "아무것도 아냐! 봐, 전철 왔어!",
+   "emotion": "flustered",
+   "dict": true,
+   "base": "なんでもない！ほら、電車来たよ！",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 12,
+   "speaker": "A",
+   "ja": "…次の電車にしようかな。",
+   "kana": "…つぎのでんしゃにしようかな。",
+   "ko": "…다음 전철 탈까.",
+   "emotion": "shy",
+   "base": "…次の電車にしようかな。",
+   "para": [],
+   "src": "claude"
+  }
+ ],
+ "para_src": "밑글 확정(바꿔쓰기 없음)"
+}

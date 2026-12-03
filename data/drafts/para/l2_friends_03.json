@@ -1,0 +1,192 @@
+{
+ "id": "l2_friends_03",
+ "level": "L2",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "hobbies"
+ ],
+ "title": "유카의 비밀 취미",
+ "emoji": "📚",
+ "scene": "유카가 주말에 바쁘다고 하자 학습자가 이유를 캐묻는다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ユカ"
+ },
+ "register": "casual",
+ "twist": 7,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "週末ひま？",
+   "kana": "しゅうまつひま？",
+   "ko": "주말에 한가해?",
+   "when": "약속을 잡을 때",
+   "in_text": true
+  },
+  {
+   "ja": "用事がある",
+   "kana": "ようじがある",
+   "ko": "볼일이 있어",
+   "when": "거절할 때",
+   "in_text": true
+  },
+  {
+   "ja": "あやしい",
+   "kana": "あやしい",
+   "ko": "수상해",
+   "when": "뭔가 숨기는 것 같을 때",
+   "in_text": true
+  },
+  {
+   "ja": "絶対言わないで",
+   "kana": "ぜったいいわないで",
+   "ko": "절대 말하지 마",
+   "when": "비밀을 털어놓을 때",
+   "in_text": true
+  },
+  {
+   "ja": "意外",
+   "kana": "いがい",
+   "ko": "의외다",
+   "when": "생각과 다를 때",
+   "in_text": true
+  },
+  {
+   "ja": "一緒に行きたい",
+   "kana": "いっしょにいきたい",
+   "ko": "같이 가고 싶어",
+   "when": "관심을 보일 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "ユカ、週末ひま？映画でも行かない？",
+   "kana": "ゆか、しゅうまつひま？えいがでもいかない？",
+   "ko": "유카, 주말에 한가해? 영화라도 안 볼래?",
+   "emotion": "cheerful",
+   "dict": true,
+   "base": "ユカ、週末ひま？映画でも行かない？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "ごめん、めっちゃ大事な用事がある。",
+   "kana": "ごめん、めっちゃだいじなようじがある。",
+   "ko": "미안, 엄청 중요한 볼일이 있어.",
+   "emotion": "neutral",
+   "base": "ごめん、めっちゃ大事な用事がある。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "へえ、何の用事？",
+   "kana": "へえ、なんのようじ？",
+   "ko": "오, 무슨 볼일?",
+   "emotion": "cheerful",
+   "base": "へえ、何の用事？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "…それは言えない。",
+   "kana": "…それはいえない。",
+   "ko": "…그건 말 못 해.",
+   "emotion": "flustered",
+   "base": "…それは言えない。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "あやしい。もしかして、デート？",
+   "kana": "あやしい。もしかして、でーと？",
+   "ko": "수상한데. 혹시 데이트?",
+   "emotion": "teasing",
+   "base": "あやしい。もしかして、デート？",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "違う違う！絶対言わないでね。",
+   "kana": "ちがうちがう！ぜったいいわないでね。",
+   "ko": "아니야 아니야! 절대 말하지 마.",
+   "emotion": "flustered",
+   "base": "違う違う！絶対言わないでね。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "好きなアニメの店が新しくできるの。朝五時に行くの。",
+   "kana": "すきなあにめのみせがあたらしくできるの。あさごじにいくの。",
+   "ko": "좋아하는 애니 가게가 새로 생겨. 새벽 다섯 시에 가.",
+   "emotion": "shy",
+   "base": "好きなアニメの店が新しくできるの。朝五時に行くの。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "マジで？ユカが？意外！",
+   "kana": "まじで？ゆかが？いがい！",
+   "ko": "진짜? 유카가? 의외다!",
+   "emotion": "surprised",
+   "base": "マジで？ユカが？意外！",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 9,
+   "speaker": "B",
+   "ja": "笑ったら、もう話さないから。",
+   "kana": "わらったら、もうはなさないから。",
+   "ko": "웃으면 이제 말 안 할 거야.",
+   "emotion": "annoyed",
+   "base": "笑ったら、もう話さないから。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 10,
+   "speaker": "A",
+   "ja": "笑わないよ。てか、一緒に行きたい。",
+   "kana": "わらわないよ。てか、いっしょにいきたい。",
+   "ko": "안 웃어. 근데 같이 가고 싶어.",
+   "emotion": "excited",
+   "dict": true,
+   "base": "笑わないよ。てか、一緒に行きたい。",
+   "para": [],
+   "src": "claude"
+  },
+  {
+   "num": 11,
+   "speaker": "B",
+   "ja": "…五時だよ？起きられる？",
+   "kana": "…ごじだよ？おきられる？",
+   "ko": "…다섯 시야? 일어날 수 있어?",
+   "emotion": "teasing",
+   "base": "…五時だよ？起きられる？",
+   "para": [],
+   "src": "claude"
+  }
+ ],
+ "para_src": "밑글 확정(바꿔쓰기 없음)"
+}
