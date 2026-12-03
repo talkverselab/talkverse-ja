@@ -19,6 +19,7 @@
 - 열람 기록 page id `plan/<id>/<일차>` 240쪽 추가(급별 JLPT 장과 내용 겹침 — 분모에 넣을지 uk·사용자 판단).
 
 ## 0-3. 12-01 ~ 12-02 (절벽구간 다시 끊기 · L0 과정)
+- **출시국 43개국 — ~/talkverse/LAUNCH_COUNTRIES.md**(12-02 확정, uk 12-03). 첫 출시는 한국 1개국, 중국 본토 제외, 스토어 등록·설명문의 나라는 이 목록대로. ja 에 걸리는 점: 학습자가 한국어 사용자라 첫 출시(한국)가 주 시장, 목록의 일본은 「일본에 사는 한국어 사용자」 몫 — 일본 스토어 설명문도 한국어 학습자 대상으로 쓴다.
 - **CLAUDE.md 는 사용자 지시로 지움**(09c74d0, 12-02 uk 공지 「새로 만들지 않음」 — 기준은 VI_STANDARD·NOTICES·이 파일). 출처 드러내지 않기는 그대로 지킨다.
 - **서명(옛 CLAUDE.md 에서 옮김)**: 폰에 깔린 앱과 같은 키 = 디버그 키(SHA-1 `9cc4bc932638be43a3982df20b71c4750288476b`, `apksigner verify --print-certs <apk>` 로 확인). 로컬 `android/key.properties` + `android/app/signing-key.jks`(커밋 금지, .gitignore) — 없으면 Doppler `keys/prd` 의 `SIGNKEY_TALKVERSE_TR_ANDROID_APP_SIGNING_KEY_JKS`·`SIGNKEY_TALKVERSE_VI_ANDROID_KEY_PROPERTIES`(이름은 다른 언어지만 내용이 같아 하나로 묶인 것, `SIGNKEY_INDEX` 참고)를 base64 로 풀어 둔다. **새 키스토어를 만들지 말 것** — 키가 바뀌면 폰에서 지웠다 다시 깔아야 하고 학습 기록이 사라진다. iOS = App Store Connect 「일본어 유니버스」, 번들 ID `com.talkverse.japaneseUniverse`, 서명은 `tools/ios_release.sh`.
 - **절벽구간(분석, 앱 구간은 아직 옛 것)**: 모집단 = 대사 빈도 상위 5,000개(형태소·원형, 이름·사전 밖 말 3.3% 뺌). 낱말 끝 순위 L0A 41 · L0B 58 · L1 416 · L2 1,533 · L3 1,975 · L4 5,000. 한자는 상위 979자, L0A 128 · L0B 160 · L1 400 · L2 652 · L3 979, 그 뒤 JLPT 한자는 「L4 · 시험 준비」. 화면 표기만 L0A·L0B·L1·L2·L3(29d6629). 앱의 구간·단원·기록 키는 uk 가 공지할 때까지 바꾸지 않는다.
