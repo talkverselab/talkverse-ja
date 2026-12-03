@@ -1,0 +1,122 @@
+{
+ "id": "l1_friends_02",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "making_plans"
+ ],
+ "title": "5분만 더",
+ "emoji": "⏰",
+ "scene": "역 앞에서 기다리는데 늦는 켄에게 메시지를 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "今どこ？",
+   "kana": "いまどこ？",
+   "ko": "지금 어디야?",
+   "when": "기다리다가 상대 위치를 물을 때"
+  },
+  {
+   "ja": "もうすぐ着く",
+   "kana": "もうすぐつく",
+   "ko": "곧 도착해",
+   "when": "늦은 사람이 단골로 하는 말"
+  },
+  {
+   "ja": "じゃん",
+   "kana": "じゃん",
+   "ko": "~잖아",
+   "when": "상대가 한 말을 되짚어 따질 때"
+  },
+  {
+   "ja": "本当だって",
+   "kana": "ほんとうだって",
+   "ko": "진짜라니까",
+   "when": "안 믿어 주는 상대에게"
+  },
+  {
+   "ja": "うそ！",
+   "kana": "うそ！",
+   "ko": "헐! 말도 안 돼",
+   "when": "깜짝 놀랐을 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "ねえ、今どこ？",
+   "kana": "ねえ、いまどこ？",
+   "ko": "야, 지금 어디야?",
+   "emotion": "annoyed",
+   "dict": true
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "ごめん、もうすぐ着く。",
+   "kana": "ごめん、もうすぐつく。",
+   "ko": "미안, 거의 다 왔어.",
+   "emotion": "polite"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "「もうすぐ」ってどのくらい？",
+   "kana": "「もうすぐ」ってどのくらい？",
+   "ko": "\"거의\"가 얼마나인데?",
+   "emotion": "tsukkomi"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "すぐだって。",
+   "kana": "すぐだって。",
+   "ko": "금방이라니까.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "さっきもそう言ったじゃん。",
+   "kana": "さっきもそういったじゃん。",
+   "ko": "아까도 그 소리 했잖아.",
+   "emotion": "annoyed",
+   "dict": true
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "本当だって。てか、後ろ。",
+   "kana": "ほんとうだって。てか、うしろ。",
+   "ko": "진짜라니까. 근데 뒤 봐.",
+   "emotion": "teasing"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "えっ、うそ！いつからいたの？",
+   "kana": "えっ、うそ！いつからいたの？",
+   "ko": "헐, 뭐야! 언제부터 있었어?",
+   "emotion": "surprised"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "十分前から。",
+   "kana": "じゅっぷんまえから。",
+   "ko": "10분 전부터.",
+   "emotion": "amused"
+  }
+ ]
+}

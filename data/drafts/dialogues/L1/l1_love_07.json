@@ -1,0 +1,122 @@
+{
+ "id": "l1_love_07",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "love"
+ ],
+ "purpose": [
+  "flirting"
+ ],
+ "title": "좋아하는 게 있어",
+ "emoji": "💌",
+ "scene": "밤늦게 사쿠라가 할 말이 있다며 메시지를 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "サクラ"
+ },
+ "register": "casual",
+ "twist": 7,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "まだ起きてる？",
+   "kana": "まだおきてる？",
+   "ko": "아직 안 자?",
+   "when": "밤늦게 말을 걸 때"
+  },
+  {
+   "ja": "どうしたの？",
+   "kana": "どうしたの？",
+   "ko": "무슨 일이야?",
+   "when": "걱정돼서 물을 때"
+  },
+  {
+   "ja": "話したいこと",
+   "kana": "はなしたいこと",
+   "ko": "하고 싶은 말",
+   "when": "진지한 얘기를 꺼낼 때"
+  },
+  {
+   "ja": "なんか怖い",
+   "kana": "なんかこわい",
+   "ko": "왠지 무서워",
+   "when": "분위기가 심상치 않을 때"
+  },
+  {
+   "ja": "何が？",
+   "kana": "なにが？",
+   "ko": "뭐가?",
+   "when": "되물을 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "まだ起きてる？",
+   "kana": "まだおきてる？",
+   "ko": "아직 안 자?",
+   "emotion": "shy",
+   "dict": true
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "うん。どうしたの？",
+   "kana": "うん。どうしたの？",
+   "ko": "응. 무슨 일이야?",
+   "emotion": "gentle"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "ちょっと話したいことがあって。",
+   "kana": "ちょっとはなしたいことがあって。",
+   "ko": "좀 하고 싶은 말이 있어서.",
+   "emotion": "stiff"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "何？なんか怖い。",
+   "kana": "なに？なんかこわい。",
+   "ko": "뭔데? 왠지 무서워.",
+   "emotion": "worried"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "私、好きなの。",
+   "kana": "わたし、すきなの。",
+   "ko": "나, 좋아해.",
+   "emotion": "shy"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "え…何が？",
+   "kana": "え…なにが？",
+   "ko": "어… 뭘?",
+   "emotion": "flustered",
+   "dict": true
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "ラーメン。…と、{name}。",
+   "kana": "らーめん。…と、{name}。",
+   "ko": "라멘. …이랑, 너.",
+   "emotion": "shy"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "ラーメンが先なんだ。",
+   "kana": "らーめんがさきなんだ。",
+   "ko": "라멘이 먼저구나.",
+   "emotion": "tsukkomi"
+  }
+ ]
+}

@@ -19,8 +19,13 @@ for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file
             POOL.add(w.feature.lemma + '|' + (w.feature.lForm or ''))
 
 
-def words(text):
+NAMES = {'ユカ', 'サクラ', 'ケン', 'リク', 'ミオ', 'ミナト', 'アレックス', 'ステラ'}   # 고정 인물 이름은 고유명사로 뺀다
+
+
+def words(text, names=()):
     text = re.sub(r'\{\w+\}', ' ', text)
+    for n in sorted(NAMES | set(names), key=len, reverse=True):
+        text = text.replace(n, ' ')
     for w in T(text):
         f = w.feature
         if f.pos1 in SKIP_POS or f.pos2 in ('固有名詞', '数詞') or w.is_unk or not f.lemma:
@@ -35,7 +40,7 @@ def check(path):
     d = json.load(open(path, encoding='utf-8')); lv = d['level']; end = END[lv]
     tot = known = 0; out = {}
     for t in d['turns']:
-        for k, s in words(t['ja']):
+        for k, s in words(t['ja'], [v for v in d.get('speakers', {}).values() if not v.startswith('{')]):
             tot += 1; r = 0 if k in POOL else RANK.get(k, 10**6)
             if r <= end:
                 known += 1

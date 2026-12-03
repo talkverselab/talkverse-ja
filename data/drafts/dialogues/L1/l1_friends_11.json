@@ -1,0 +1,122 @@
+{
+ "id": "l1_friends_11",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "asking_favor"
+ ],
+ "title": "돈 좀 빌려줘",
+ "emoji": "💸",
+ "scene": "켄이 또 돈을 빌려 달라고 메시지를 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 7,
+ "twist_type": "emotion",
+ "flags": [],
+ "key": [
+  {
+   "ja": "頼む",
+   "kana": "たのむ",
+   "ko": "부탁해",
+   "when": "친구에게 간절히 부탁할 때"
+  },
+  {
+   "ja": "〜貸して",
+   "kana": "〜かして",
+   "ko": "~ 빌려줘",
+   "when": "물건이나 돈을 빌릴 때"
+  },
+  {
+   "ja": "明日返す",
+   "kana": "あしたかえす",
+   "ko": "내일 갚을게",
+   "when": "빌리면서 약속할 때"
+  },
+  {
+   "ja": "今度は本当",
+   "kana": "こんどはほんとう",
+   "ko": "이번엔 진짜야",
+   "when": "믿어 달라고 할 때"
+  },
+  {
+   "ja": "どうぞ",
+   "kana": "どうぞ",
+   "ko": "여기·자",
+   "when": "건넬 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "頼む。お金貸して。",
+   "kana": "たのむ。おかねかして。",
+   "ko": "부탁이야. 돈 좀 빌려줘.",
+   "emotion": "worried",
+   "dict": true
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "また？この前のは？",
+   "kana": "また？このまえのは？",
+   "ko": "또? 저번 건?",
+   "emotion": "annoyed"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "明日返す。絶対。",
+   "kana": "あしたかえす。ぜったい。",
+   "ko": "내일 갚을게. 진짜로.",
+   "emotion": "stiff"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "前もそう言ってたよ。",
+   "kana": "まえもそういってたよ。",
+   "ko": "전에도 그렇게 말했거든.",
+   "emotion": "tsukkomi"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "今度は本当。",
+   "kana": "こんどはほんとう。",
+   "ko": "이번엔 진짜.",
+   "emotion": "polite"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "何に使うの？",
+   "kana": "なににつかうの？",
+   "ko": "어디에 쓸 건데?",
+   "emotion": "neutral",
+   "dict": true
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "…お前へのプレゼント。",
+   "kana": "…おまえへのぷれぜんと。",
+   "ko": "…너 줄 선물.",
+   "emotion": "shy"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "え…じゃあ、全部あげる。",
+   "kana": "え…じゃあ、ぜんぶあげる。",
+   "ko": "헐… 그럼 다 가져가.",
+   "emotion": "gentle"
+  }
+ ]
+}

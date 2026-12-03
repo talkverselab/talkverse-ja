@@ -1,0 +1,122 @@
+{
+ "id": "l1_life_09",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "life"
+ ],
+ "purpose": [
+  "daily_life"
+ ],
+ "title": "욕실 콘서트",
+ "emoji": "🚿",
+ "scene": "샤워하면서 부른 노래를 리쿠가 다 들었다",
+ "speakers": {
+  "A": "{name}",
+  "B": "リク"
+ },
+ "register": "casual",
+ "twist": 7,
+ "twist_type": "emotion",
+ "flags": [],
+ "key": [
+  {
+   "ja": "さっき",
+   "kana": "さっき",
+   "ko": "아까",
+   "when": "조금 전 일을 말할 때"
+  },
+  {
+   "ja": "聞いてたの？",
+   "kana": "きいてたの？",
+   "ko": "듣고 있었어?",
+   "when": "민망할 때"
+  },
+  {
+   "ja": "うまかったよ",
+   "kana": "うまかったよ",
+   "ko": "잘하더라",
+   "when": "칭찬할 때"
+  },
+  {
+   "ja": "うれしい",
+   "kana": "うれしい",
+   "ko": "기뻐",
+   "when": "칭찬받았을 때"
+  },
+  {
+   "ja": "いつも同じ",
+   "kana": "いつもおなじ",
+   "ko": "맨날 똑같아",
+   "when": "반복을 놀릴 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "さっき、お風呂で歌ってた？",
+   "kana": "さっき、おふろでうたってた？",
+   "ko": "아까 욕실에서 노래했어?",
+   "emotion": "teasing"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "え…聞いてたの？",
+   "kana": "え…きいてたの？",
+   "ko": "어… 듣고 있었어?",
+   "emotion": "flustered",
+   "dict": true
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "うん。全部。",
+   "kana": "うん。ぜんぶ。",
+   "ko": "응. 전부.",
+   "emotion": "amused"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "うわ、ごめん。大丈夫だった？",
+   "kana": "うわ、ごめん。だいじょうぶだった？",
+   "ko": "으악, 미안. 괜찮았어?",
+   "emotion": "shy"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "全然。うまかったよ。",
+   "kana": "ぜんぜん。うまかったよ。",
+   "ko": "전혀. 잘하더라.",
+   "emotion": "gentle"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "本当？うれしい！",
+   "kana": "ほんとう？うれしい！",
+   "ko": "진짜? 기쁘다!",
+   "emotion": "excited",
+   "dict": true
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "でも、いつも同じ歌だよね。",
+   "kana": "でも、いつもおなじうただよね。",
+   "ko": "근데 맨날 같은 노래더라.",
+   "emotion": "teasing"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "…それしか知らないの。",
+   "kana": "…それしかしらないの。",
+   "ko": "…그거밖에 몰라.",
+   "emotion": "sad"
+  }
+ ]
+}

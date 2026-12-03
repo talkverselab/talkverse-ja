@@ -1,0 +1,122 @@
+{
+ "id": "l1_culture_03",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "culture"
+ ],
+ "purpose": [
+  "hobby"
+ ],
+ "title": "딱 한 판만",
+ "emoji": "🎮",
+ "scene": "게임 중인 켄에게 같이 하자고 메시지를 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "〜してる？",
+   "kana": "〜してる？",
+   "ko": "~하고 있어?",
+   "when": "지금 뭐 하는지 물을 때"
+  },
+  {
+   "ja": "いつまで？",
+   "kana": "いつまで？",
+   "ko": "언제까지?",
+   "when": "끝나는 시간을 물을 때"
+  },
+  {
+   "ja": "あと一回",
+   "kana": "あといっかい",
+   "ko": "한 판만 더",
+   "when": "멈추지 못할 때"
+  },
+  {
+   "ja": "もう朝だよ",
+   "kana": "もうあさだよ",
+   "ko": "벌써 아침이야",
+   "when": "밤을 새웠을 때"
+  },
+  {
+   "ja": "乙",
+   "kana": "おつ",
+   "ko": "수고",
+   "when": "짧게 인사하고 나갈 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "今、ゲームしてる？",
+   "kana": "いま、げーむしてる？",
+   "ko": "지금 게임해?",
+   "emotion": "cheerful"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "してる。来る？",
+   "kana": "してる。くる？",
+   "ko": "하는 중. 올래?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "行く！いつまでやる？",
+   "kana": "いく！いつまでやる？",
+   "ko": "갈래! 언제까지 해?",
+   "emotion": "excited"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "あと一回。",
+   "kana": "あといっかい。",
+   "ko": "한 판만 더.",
+   "emotion": "neutral",
+   "dict": true
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "ねえ、もう朝だよ。",
+   "kana": "ねえ、もうあさだよ。",
+   "ko": "야, 벌써 아침이야.",
+   "emotion": "annoyed"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "あと一回。",
+   "kana": "あといっかい。",
+   "ko": "한 판만 더.",
+   "emotion": "stiff"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "それ、十回目だよ。",
+   "kana": "それ、じゅっかいめだよ。",
+   "ko": "그거 열 번째거든.",
+   "emotion": "tsukkomi",
+   "dict": true
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "…乙。",
+   "kana": "…おつ。",
+   "ko": "…수고.",
+   "emotion": "amused"
+  }
+ ]
+}

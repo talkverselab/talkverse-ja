@@ -1,0 +1,122 @@
+{
+ "id": "l1_life_10",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "life"
+ ],
+ "purpose": [
+  "daily_life"
+ ],
+ "title": "누가 TV를 켰지?",
+ "emoji": "📺",
+ "scene": "에어컨을 켜 놓고 나간 걸 리쿠가 알려 준다",
+ "speakers": {
+  "A": "{name}",
+  "B": "リク"
+ },
+ "register": "casual",
+ "twist": 7,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "〜たまま",
+   "kana": "〜たまま",
+   "ko": "~한 채로",
+   "when": "켜 놓고 나갔을 때"
+  },
+  {
+   "ja": "ごめん！",
+   "kana": "ごめん！",
+   "ko": "미안!",
+   "when": "바로 사과할 때"
+  },
+  {
+   "ja": "いつもごめんね",
+   "kana": "いつもごめんね",
+   "ko": "맨날 미안해",
+   "when": "자꾸 신세 질 때"
+  },
+  {
+   "ja": "うそ",
+   "kana": "うそ",
+   "ko": "설마",
+   "when": "믿기지 않을 때"
+  },
+  {
+   "ja": "帰りたくない",
+   "kana": "かえりたくない",
+   "ko": "집에 가기 싫어",
+   "when": "농담처럼 투정할 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "ねえ、エアコンつけたまま出たでしょ。",
+   "kana": "ねえ、えあこんつけたままでたでしょ。",
+   "ko": "야, 에어컨 켜 놓고 나갔지.",
+   "emotion": "annoyed"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "あ、ごめん！",
+   "kana": "あ、ごめん！",
+   "ko": "앗, 미안!",
+   "emotion": "flustered",
+   "dict": true
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "もう消したよ。",
+   "kana": "もうけしたよ。",
+   "ko": "벌써 껐어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "ありがとう。いつもごめんね。",
+   "kana": "ありがとう。いつもごめんね。",
+   "ko": "고마워. 맨날 미안해.",
+   "emotion": "polite"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "いいよ。でも、テレビもついてた。",
+   "kana": "いいよ。でも、てれびもついてた。",
+   "ko": "괜찮아. 근데 TV도 켜져 있던데.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "うそ、テレビは見てないよ。",
+   "kana": "うそ、てれびはみてないよ。",
+   "ko": "설마, TV는 안 봤는데.",
+   "emotion": "surprised",
+   "dict": true
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "じゃあ、誰が見てたの？",
+   "kana": "じゃあ、だれがみてたの？",
+   "ko": "그럼 누가 보고 있었던 거야?",
+   "emotion": "worried"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "…今日、帰りたくない。",
+   "kana": "…きょう、かえりたくない。",
+   "ko": "…오늘 집에 가기 싫다.",
+   "emotion": "worried"
+  }
+ ]
+}

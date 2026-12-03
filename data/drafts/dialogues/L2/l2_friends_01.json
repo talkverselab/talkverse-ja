@@ -1,0 +1,153 @@
+{
+ "id": "l2_friends_01",
+ "level": "L2",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "hanging_out"
+ ],
+ "title": "고양이가 보낸 답장",
+ "emoji": "🎤",
+ "scene": "시험 끝난 날 밤, 유카가 단체방에서 노래방에 가자고 한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ユカ",
+  "C": "ケン"
+ },
+ "register": "casual",
+ "twist": 5,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "やっと終わった",
+   "kana": "やっとおわった",
+   "ko": "드디어 끝났다",
+   "when": "해방감을 말할 때"
+  },
+  {
+   "ja": "行こうよ",
+   "kana": "いこうよ",
+   "ko": "가자",
+   "when": "친구를 끌어들일 때"
+  },
+  {
+   "ja": "りょ",
+   "kana": "りょ",
+   "ko": "ㅇㅋ",
+   "when": "짧게 알겠다고 할 때"
+  },
+  {
+   "ja": "どういう意味？",
+   "kana": "どういういみ？",
+   "ko": "무슨 뜻이야?",
+   "when": "이해가 안 될 때"
+  },
+  {
+   "ja": "ウケる",
+   "kana": "うける",
+   "ko": "웃기다",
+   "when": "재밌을 때 맞장구"
+  },
+  {
+   "ja": "てか",
+   "kana": "てか",
+   "ko": "근데",
+   "when": "말을 돌릴 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "やっと終わった〜！今から歌いに行こうよ！",
+   "kana": "やっとおわった〜！いまからうたいにいこうよ！",
+   "ko": "드디어 끝났다~! 지금 노래 부르러 가자!",
+   "emotion": "excited",
+   "dict": true
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "いいね！行く行く。",
+   "kana": "いいね！いくいく。",
+   "ko": "좋아! 갈래 갈래.",
+   "emotion": "cheerful"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "ケンは？",
+   "kana": "けんは？",
+   "ko": "켄은?",
+   "emotion": "cheerful"
+  },
+  {
+   "num": 4,
+   "speaker": "C",
+   "ja": "りょ",
+   "kana": "りょ",
+   "ko": "ㅇㅋ",
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "C",
+   "ja": "ああああああああああ",
+   "kana": "ああああああああああ",
+   "ko": "아아아아아아아아아아",
+   "emotion": "neutral"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "え、どういう意味？",
+   "kana": "え、どういういみ？",
+   "ko": "어, 무슨 뜻이야?",
+   "emotion": "surprised"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "何それ？めっちゃ怖いんだけど。",
+   "kana": "なにそれ？めっちゃこわいんだけど。",
+   "ko": "뭐야 그거? 완전 무서운데.",
+   "emotion": "amused"
+  },
+  {
+   "num": 8,
+   "speaker": "C",
+   "ja": "ごめん、猫が乗った",
+   "kana": "ごめん、ねこがのった",
+   "ko": "미안, 고양이가 올라탐",
+   "emotion": "flustered"
+  },
+  {
+   "num": 9,
+   "speaker": "B",
+   "ja": "ウケる。猫も来る？",
+   "kana": "うける。ねこもくる？",
+   "ko": "웃겨. 고양이도 와?",
+   "emotion": "teasing"
+  },
+  {
+   "num": 10,
+   "speaker": "C",
+   "ja": "猫の方が上手",
+   "kana": "ねこのほうがじょうず",
+   "ko": "고양이가 노래 더 잘함",
+   "emotion": "neutral"
+  },
+  {
+   "num": 11,
+   "speaker": "A",
+   "ja": "てか、それ聞きたい。",
+   "kana": "てか、それききたい。",
+   "ko": "근데 그거 듣고 싶다.",
+   "emotion": "amused",
+   "dict": true
+  }
+ ]
+}

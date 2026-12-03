@@ -1,0 +1,122 @@
+{
+ "id": "l1_life_03",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "life"
+ ],
+ "purpose": [
+  "daily_life"
+ ],
+ "title": "빨래는 걷었는데",
+ "emoji": "🌧️",
+ "scene": "밖에 나와 있는데 리쿠에게서 비 온다는 메시지가 온다",
+ "speakers": {
+  "A": "{name}",
+  "B": "リク"
+ },
+ "register": "casual",
+ "twist": 5,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "〜じゃない？",
+   "kana": "〜じゃない？",
+   "ko": "~ 아니야?",
+   "when": "걱정돼서 확인할 때"
+  },
+  {
+   "ja": "入れといたよ",
+   "kana": "いれといたよ",
+   "ko": "넣어 놨어",
+   "when": "미리 해 뒀다고 할 때"
+  },
+  {
+   "ja": "助かる！",
+   "kana": "たすかる！",
+   "ko": "살았다!·고마워!",
+   "when": "도움을 받았을 때"
+  },
+  {
+   "ja": "誰の？",
+   "kana": "だれの？",
+   "ko": "누구 거?",
+   "when": "주인을 물을 때"
+  },
+  {
+   "ja": "一緒に",
+   "kana": "いっしょに",
+   "ko": "같이",
+   "when": "함께 하자고 할 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "雨だよ。服、外じゃない？",
+   "kana": "あめだよ。ふく、そとじゃない？",
+   "ko": "비 와. 빨래 밖에 있지 않아?",
+   "emotion": "worried"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "うそ！今帰れない…。",
+   "kana": "うそ！いまかえれない…。",
+   "ko": "헐! 나 지금 못 가는데….",
+   "emotion": "flustered"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "大丈夫、全部入れといたよ。",
+   "kana": "だいじょうぶ、ぜんぶいれといたよ。",
+   "ko": "괜찮아, 다 걷어 놨어.",
+   "emotion": "gentle",
+   "dict": true
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "マジで？助かる！",
+   "kana": "まじで？たすかる！",
+   "ko": "진짜? 살았다!",
+   "emotion": "excited"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "でも一つ、知らない服があった。",
+   "kana": "でもひとつ、しらないふくがあった。",
+   "ko": "근데 모르는 옷이 하나 있었어.",
+   "emotion": "surprised"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "え、誰の？",
+   "kana": "え、だれの？",
+   "ko": "어, 누구 거?",
+   "emotion": "surprised",
+   "dict": true
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "多分、上の人の。",
+   "kana": "たぶん、うえのひとの。",
+   "ko": "아마 윗집 사람 거.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "…一緒に持って行こう。",
+   "kana": "…いっしょにもっていこう。",
+   "ko": "…같이 갖다주러 가자.",
+   "emotion": "amused"
+  }
+ ]
+}

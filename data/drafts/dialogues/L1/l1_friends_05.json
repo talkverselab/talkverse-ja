@@ -1,0 +1,122 @@
+{
+ "id": "l1_friends_05",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "small_talk"
+ ],
+ "title": "읽씹 금지",
+ "emoji": "👀",
+ "scene": "메시지를 읽고 답이 없는 켄을 몰아붙인다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "既読スルー",
+   "kana": "きどくするー",
+   "ko": "읽씹",
+   "when": "읽고 답을 안 할 때"
+  },
+  {
+   "ja": "ごめん、寝てた",
+   "kana": "ごめん、ねてた",
+   "ko": "미안, 자고 있었어",
+   "when": "답이 늦은 핑계 단골"
+  },
+  {
+   "ja": "〜のに？",
+   "kana": "〜のに？",
+   "ko": "~인데?",
+   "when": "앞뒤가 안 맞는다고 따질 때"
+  },
+  {
+   "ja": "だよね",
+   "kana": "だよね",
+   "ko": "그럴 줄 알았어",
+   "when": "예상대로일 때"
+  },
+  {
+   "ja": "りょ",
+   "kana": "りょ",
+   "ko": "ㅇㅋ",
+   "when": "\"알았어\"를 줄인 채팅 말"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "ねえ、既読スルーやめて。",
+   "kana": "ねえ、きどくするーやめて。",
+   "ko": "야, 읽씹 좀 하지 마.",
+   "emotion": "annoyed",
+   "dict": true
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "ごめん、寝てた。",
+   "kana": "ごめん、ねてた。",
+   "ko": "미안, 자고 있었어.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "既読ついてるのに？",
+   "kana": "きどくついてるのに？",
+   "ko": "읽음 표시 떠 있는데?",
+   "emotion": "tsukkomi"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "…寝ながら見た。",
+   "kana": "…ねながらみた。",
+   "ko": "…자면서 봤어.",
+   "emotion": "flustered"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "うそでしょ。何してたの？",
+   "kana": "うそでしょ。なにしてたの？",
+   "ko": "거짓말. 뭐 하고 있었는데?",
+   "emotion": "teasing"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "ゲーム。",
+   "kana": "げーむ。",
+   "ko": "게임.",
+   "emotion": "shy",
+   "dict": true
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "だよね。今度一緒にやろう。",
+   "kana": "だよね。こんどいっしょにやろう。",
+   "ko": "그럴 줄 알았다. 다음에 같이 하자.",
+   "emotion": "cheerful"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "りょ。でも俺、強いよ。",
+   "kana": "りょ。でもおれ、つよいよ。",
+   "ko": "ㅇㅋ. 근데 나 세다.",
+   "emotion": "amused"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "id": "l1_love_01",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "love"
+ ],
+ "purpose": [
+  "making_friends",
+  "flirting"
+ ],
+ "title": "사진 속 강아지",
+ "emoji": "🐶",
+ "scene": "언어교류앱에서 연결된 사쿠라가 첫 메시지를 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "サクラ"
+ },
+ "register": "casual",
+ "twist": 4,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "はじめまして",
+   "kana": "はじめまして",
+   "ko": "처음 뵙겠습니다·반가워",
+   "when": "처음 인사할 때"
+  },
+  {
+   "ja": "よろしく",
+   "kana": "よろしく",
+   "ko": "잘 부탁해",
+   "when": "첫인사 끝에"
+  },
+  {
+   "ja": "かわいいね",
+   "kana": "かわいいね",
+   "ko": "귀엽다",
+   "when": "사진을 칭찬할 때"
+  },
+  {
+   "ja": "そうなの？",
+   "kana": "そうなの？",
+   "ko": "그래?",
+   "when": "의외일 때"
+  },
+  {
+   "ja": "気になる",
+   "kana": "きになる",
+   "ko": "신경 쓰여·궁금해",
+   "when": "관심이 있다고 넌지시 말할 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "はじめまして！よろしくね。",
+   "kana": "はじめまして！よろしくね。",
+   "ko": "반가워! 잘 부탁해.",
+   "emotion": "cheerful",
+   "dict": true
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "はじめまして！こちらこそ。",
+   "kana": "はじめまして！こちらこそ。",
+   "ko": "반가워! 나도 잘 부탁해.",
+   "emotion": "shy"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "写真の犬、かわいいね。",
+   "kana": "しゃしんのいぬ、かわいいね。",
+   "ko": "사진 속 강아지 귀엽다.",
+   "emotion": "excited"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "ありがとう。でも、友達のなんだ。",
+   "kana": "ありがとう。でも、ともだちのなんだ。",
+   "ko": "고마워. 근데 친구네 애야.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "え、そうなの？",
+   "kana": "え、そうなの？",
+   "ko": "어, 그래?",
+   "emotion": "surprised"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "うん。犬、好き？",
+   "kana": "うん。いぬ、すき？",
+   "ko": "응. 강아지 좋아해?",
+   "emotion": "gentle",
+   "dict": true
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "好き。でも今は、{name}のほうが気になる。",
+   "kana": "すき。でもいまは、{name}のほうがきになる。",
+   "ko": "좋아해. 근데 지금은 네가 더 궁금해.",
+   "emotion": "shy"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "…犬に勝った。",
+   "kana": "…いぬにかった。",
+   "ko": "…강아지를 이겼다.",
+   "emotion": "amused"
+  }
+ ]
+}

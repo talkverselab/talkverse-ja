@@ -1,0 +1,122 @@
+{
+ "id": "l1_life_07",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "life"
+ ],
+ "purpose": [
+  "daily_life"
+ ],
+ "title": "택배 정체",
+ "emoji": "📦",
+ "scene": "집에 온 무거운 택배를 리쿠가 대신 받아 준다",
+ "speakers": {
+  "A": "{name}",
+  "B": "リク"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "なんか来てたよ",
+   "kana": "なんかきてたよ",
+   "ko": "뭐 와 있던데",
+   "when": "택배·우편이 왔다고 알릴 때"
+  },
+  {
+   "ja": "めっちゃ",
+   "kana": "めっちゃ",
+   "ko": "엄청",
+   "when": "강조할 때"
+  },
+  {
+   "ja": "何それ？",
+   "kana": "なにそれ？",
+   "ko": "그게 뭔데?",
+   "when": "정체를 물을 때"
+  },
+  {
+   "ja": "それ、全部〜？",
+   "kana": "それ、ぜんぶ〜？",
+   "ko": "그거 다 ~?",
+   "when": "양에 놀랐을 때"
+  },
+  {
+   "ja": "多分",
+   "kana": "たぶん",
+   "ko": "아마",
+   "when": "자신 없을 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "ねえ、なんか来てたよ。",
+   "kana": "ねえ、なんかきてたよ。",
+   "ko": "야, 뭐 와 있던데.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "マジ？ありがとう！",
+   "kana": "まじ？ありがとう！",
+   "ko": "진짜? 고마워!",
+   "emotion": "excited"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "めっちゃ重かった。何それ？",
+   "kana": "めっちゃおもかった。なにそれ？",
+   "ko": "엄청 무겁던데. 그거 뭐야?",
+   "emotion": "annoyed",
+   "dict": true
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "あー…本。",
+   "kana": "あー…ほん。",
+   "ko": "아… 책.",
+   "emotion": "shy"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "え、全部本？",
+   "kana": "え、ぜんぶほん？",
+   "ko": "헐, 그게 다 책이야?",
+   "emotion": "surprised"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "うん。五十くらい。",
+   "kana": "うん。ごじゅうくらい。",
+   "ko": "응. 쉰 권쯤.",
+   "emotion": "shy"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "それ、全部読むの？",
+   "kana": "それ、ぜんぶよむの？",
+   "ko": "그거 다 읽을 거야?",
+   "emotion": "tsukkomi",
+   "dict": true
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "いつか。多分。",
+   "kana": "いつか。たぶん。",
+   "ko": "언젠가. 아마도.",
+   "emotion": "amused"
+  }
+ ]
+}

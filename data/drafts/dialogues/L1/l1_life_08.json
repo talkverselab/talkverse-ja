@@ -1,0 +1,122 @@
+{
+ "id": "l1_life_08",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "life"
+ ],
+ "purpose": [
+  "daily_life"
+ ],
+ "title": "청소 당번 가위바위보",
+ "emoji": "✊",
+ "scene": "오늘 청소 당번을 두고 리쿠와 가위바위보로 정한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "リク"
+ },
+ "register": "casual",
+ "twist": 8,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "誰？",
+   "kana": "だれ？",
+   "ko": "누구야?",
+   "when": "차례를 물을 때"
+  },
+  {
+   "ja": "昨日もやったよ",
+   "kana": "きのうもやったよ",
+   "ko": "어제도 했거든",
+   "when": "억울할 때"
+  },
+  {
+   "ja": "じゃんけんで決めよう",
+   "kana": "じゃんけんできめよう",
+   "ko": "가위바위보로 정하자",
+   "when": "공평하게 정할 때"
+  },
+  {
+   "ja": "よろしくね",
+   "kana": "よろしくね",
+   "ko": "잘 부탁해",
+   "when": "일을 넘길 때"
+  },
+  {
+   "ja": "もう一回！",
+   "kana": "もういっかい！",
+   "ko": "한 번 더!",
+   "when": "결과에 불복할 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "ねえ、今日の掃除って誰？",
+   "kana": "ねえ、きょうのそうじってだれ？",
+   "ko": "저기, 오늘 청소 누구야?",
+   "emotion": "neutral"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "お前だよ。",
+   "kana": "おまえだよ。",
+   "ko": "너야.",
+   "emotion": "teasing"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "え、昨日もやったよ。",
+   "kana": "え、きのうもやったよ。",
+   "ko": "어, 어제도 했거든.",
+   "emotion": "annoyed",
+   "dict": true
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "じゃあ、じゃんけんで決めよう。",
+   "kana": "じゃあ、じゃんけんできめよう。",
+   "ko": "그럼 가위바위보로 정하자.",
+   "emotion": "cheerful"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "オッケー。行くよ！",
+   "kana": "おっけー。いくよ！",
+   "ko": "오케이. 간다!",
+   "emotion": "excited"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "…負けた。",
+   "kana": "…まけた。",
+   "ko": "…졌다.",
+   "emotion": "sad"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "やった！じゃ、よろしくね。",
+   "kana": "やった！じゃ、よろしくね。",
+   "ko": "앗싸! 그럼 잘 부탁해.",
+   "emotion": "teasing"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "待って、もう一回！",
+   "kana": "まって、もういっかい！",
+   "ko": "잠깐, 한 번 더!",
+   "emotion": "shout",
+   "dict": true
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "id": "l1_culture_01",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "culture"
+ ],
+ "purpose": [
+  "hobby",
+  "making_plans"
+ ],
+ "title": "관객은 세 명",
+ "emoji": "🎸",
+ "scene": "밴드를 하는 켄이 토요일 공연에 오라고 한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 5,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "〜来る？",
+   "kana": "〜くる？",
+   "ko": "~ 올래?",
+   "when": "짧게 초대할 때"
+  },
+  {
+   "ja": "行く！",
+   "kana": "いく！",
+   "ko": "갈래!",
+   "when": "바로 승낙할 때"
+  },
+  {
+   "ja": "いっぱい",
+   "kana": "いっぱい",
+   "ko": "많이",
+   "when": "양이 많을 때"
+  },
+  {
+   "ja": "多分",
+   "kana": "たぶん",
+   "ko": "아마",
+   "when": "자신 없을 때"
+  },
+  {
+   "ja": "一番前で",
+   "kana": "いちばんまえで",
+   "ko": "맨 앞에서",
+   "when": "응원하겠다고 할 때"
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "土曜、ライブ来る？",
+   "kana": "どよう、らいぶくる？",
+   "ko": "토요일에 공연 올래?",
+   "emotion": "neutral",
+   "dict": true
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "行く！どこで？",
+   "kana": "いく！どこで？",
+   "ko": "갈래! 어디서?",
+   "emotion": "excited"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "駅前の店。七時。",
+   "kana": "えきまえのみせ。しちじ。",
+   "ko": "역 앞 가게. 일곱 시.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "いいね。人、いっぱい来る？",
+   "kana": "いいね。ひと、いっぱいくる？",
+   "ko": "좋다. 사람 많이 와?",
+   "emotion": "cheerful"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "多分。…三人。",
+   "kana": "たぶん。…さんにん。",
+   "ko": "아마. …세 명.",
+   "emotion": "shy"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "三人？",
+   "kana": "さんにん？",
+   "ko": "세 명?",
+   "emotion": "surprised"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "お前と、ユカと、俺の母。",
+   "kana": "おまえと、ゆかと、おれのはは。",
+   "ko": "너랑 유카랑 우리 엄마.",
+   "emotion": "neutral"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "…一番前で見るね。",
+   "kana": "…いちばんまえでみるね。",
+   "ko": "…맨 앞에서 볼게.",
+   "emotion": "gentle",
+   "dict": true
+  }
+ ]
+}
