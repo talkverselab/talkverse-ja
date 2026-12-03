@@ -14,6 +14,7 @@ import '../services/dialogue_audio.dart';
 import '../services/curriculum_plan.dart';
 import '../services/dialogue_service.dart';
 import '../services/paywall_gate.dart';
+import '../widgets/episode_lock.dart';
 import '../services/word_service.dart';
 import '../widgets/japanese_decor.dart';
 
@@ -110,7 +111,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
 
   Future<void> _exam() async {
     final c = _st.course!;
-    final ds = [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().toList();
+    final ds = [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().where(PaywallGate.dialogueOpen).toList(); // 잠긴 편은 빼고 셈(uk 12-03)
     final per = examPerDialogue(ds.length);
     final seed = DateTime.now().millisecondsSinceEpoch;
     final dq = [for (final d in ds) ...buildQuestions(d, limit: per, pool: ds, seed: seed)]..shuffle();
@@ -328,7 +329,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
       ];
     }
     if (_picking || c == null) return _picker();
-    final ds = [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().toList();
+    final ds = [for (final id in c.dialogueIds) DialogueService.instance.byId(id)].whereType<Dialogue>().where(PaywallGate.dialogueOpen).toList(); // 잠긴 편은 빼고 셈(uk 12-03)
     final lv = _st.level!;
     return [
       Row(children: [
@@ -359,9 +360,9 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
         width: double.infinity,
         child: FilledButton.icon(
           style: FilledButton.styleFrom(backgroundColor: AppColors.sumi, padding: const EdgeInsets.symmetric(vertical: 12)),
-          onPressed: c.allPracticed && ds.isNotEmpty ? _exam : null,
+          onPressed: ds.isNotEmpty && ds.every((d) => c.practiced.contains(d.id)) ? _exam : null, // 지금 열 수 있는 편을 모두 연습했을 때
           icon: const Icon(Icons.flag, size: 18),
-          label: Text(c.allPracticed ? trf('코스 시험 보기 ({0}% 이상 통과)', [_svc.passPercent]) : tr('모든 편을 연습하면 시험이 열려요')),
+          label: Text(ds.isNotEmpty && ds.every((d) => c.practiced.contains(d.id)) ? trf('코스 시험 보기 ({0}% 이상 통과)', [_svc.passPercent]) : tr('모든 편을 연습하면 시험이 열려요')),
         ),
       ),
       if (_svc.levelDone(lv) && _svc.nextLevel(lv) != null) ...[
@@ -506,7 +507,7 @@ class _CurriculumPracticeScreenState extends State<CurriculumPracticeScreen> {
   @override
   void initState() {
     super.initState();
-    UsagePages.view(UsagePages.conv(d.id));
+    if (PaywallGate.dialogueOpen(d)) UsagePages.view(UsagePages.conv(d.id)); // 잠긴 편은 열람 기록을 남기지 않음
   }
 
   @override
@@ -552,7 +553,9 @@ class _CurriculumPracticeScreenState extends State<CurriculumPracticeScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => EpisodeLock(dialogue: d, child: () => _build(context)); // 잠긴 편은 본문 대신 안내(uk 12-03)
+
+  Widget _build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(

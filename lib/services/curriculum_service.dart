@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../core/prefs.dart';
 import 'curriculum_plan.dart';
+import 'paywall_gate.dart';
 import 'dialogue_service.dart';
 
 /// 토크버스 커리큘럼 — 전 언어 공통 기준(`~/talkverse/CURRICULUM_SPEC.md`, 2026-11-22).
@@ -329,9 +330,10 @@ class CurriculumService {
 
   CurLevel? levelOf([String? key]) => plan.byKey(key ?? state.level);
 
-  /// 단계(또는 준비 급수)의 편 — 서버 목록 순서, 앱에 없는 편 id 는 건너뜀.
+  /// 단계(또는 준비 급수)의 편 — 서버 목록 순서, 앱에 없는 편 id 와 **잠긴 편**은 건너뜀(무료 사용자는 열 수 있는 편만으로 코스·추천·시험, uk 12-03 73c5ddb2).
   List<Dialogue> levelList([String? key]) => [
-        for (final id in levelOf(key)?.dialogueIds ?? const <String>[]) ?DialogueService.instance.byId(id),
+        for (final id in levelOf(key)?.dialogueIds ?? const <String>[])
+          if (DialogueService.instance.byId(id) case final d? when PaywallGate.dialogueOpen(d)) d,
       ];
 
   /// 보일 단계(편이 있는 것만).

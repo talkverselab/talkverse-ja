@@ -25,7 +25,7 @@ def lv_tier(lv, free):
 
 def pages():
     out = []
-    # 회화 — R0·R1 과 무료 단계에 든 편은 무료(isDialogueFree)
+    # 회화 — 편 파일의 free 표시가 기준(2026-12-03: L0 전부 · L1 절반 · L2~L4 다섯 편씩), 없으면 R0 과 무료 단계에 든 편(isDialogueFree)
     plan = load('curriculum_ja.json')
     free_ids = {i for s in plan['stages'] if s.get('free') for i in s.get('dialogueIds', [])}
     # 무료 준비 급수(JLPT 준비 N5·N4)에 든 편은 커리큘럼에서 이용권 없이 열린다 — 회화 메뉴에서는 잠겨 있어도 무료로 센다
@@ -34,7 +34,7 @@ def pages():
         d = json.load(open(f, encoding='utf-8'))
         if not d.get('turns'):
             continue
-        free = d.get('region') in ('R0', 'R1') or d['id'] in free_ids
+        free = d['free'] if isinstance(d.get('free'), bool) else (d.get('region') == 'R0' or d['id'] in free_ids)
         out.append((f"conv/{d['id']}", 'free' if free else 'pro', f"회화 {d.get('region', '')} · {d.get('title', '')}"))
     # 언어감각 — free 급은 늘 열림, 나머지 급은 앞에서 freeSenseLevels 개만 무료(SenseCourse.lockIndex)
     i = 0

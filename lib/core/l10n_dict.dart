@@ -4,6 +4,8 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kDictEn = {
+  '이용권 보기': 'See plans',
+  '이용권이 있으면 이 편을 볼 수 있어요': 'This episode opens with a plan',
   '5일 · 하루 40문장 · 한자 160자 · 무료': "5 days · 40 sentences a day · 160 kanji · free",
   '5일 만에 200문장과 한자 160자': "200 sentences and 160 kanji in 5 days",
   '새 문장 {0}개 · 새 한자 {1}자': "{0} new sentences · {1} new kanji",
@@ -801,6 +803,8 @@ const Map<String, String> kDictEn = {
 };
 
 const Map<String, String> kDictJa = {
+  '이용권 보기': '利用券を見る',
+  '이용권이 있으면 이 편을 볼 수 있어요': 'この話は利用券で見られます',
   '5일 · 하루 40문장 · 한자 160자 · 무료': "5日 · 1日40文 · 漢字160字 · 無料",
   '5일 만에 200문장과 한자 160자': "5日で200文と漢字160字",
   '새 문장 {0}개 · 새 한자 {1}자': "新しい文 {0} · 新しい漢字 {1}",
@@ -1436,6 +1440,8 @@ const Map<String, String> kDictJa = {
 };
 
 const Map<String, String> kDictZh = {
+  '이용권 보기': '查看会员',
+  '이용권이 있으면 이 편을 볼 수 있어요': '开通会员即可观看本篇',
   '5일 · 하루 40문장 · 한자 160자 · 무료': "5天 · 每天40句 · 汉字160个 · 免费",
   '5일 만에 200문장과 한자 160자': "5天学会200句和160个汉字",
   '새 문장 {0}개 · 새 한자 {1}자': "新句子 {0} · 新汉字 {1}",

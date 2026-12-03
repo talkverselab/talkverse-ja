@@ -13,6 +13,7 @@ import '../services/dialogue_service.dart';
 import '../services/paywall_gate.dart';
 import '../services/learner_prefs.dart';
 import '../services/dialogue_audio.dart';
+import '../widgets/episode_lock.dart';
 import '../widgets/episode_play_pane.dart';
 import '../widgets/japanese_decor.dart';
 import '../widgets/selectable_ja_text.dart';
@@ -237,14 +238,21 @@ class DialogueListScreen extends StatelessWidget {
 
 /// 편 화면 — 시안 02 만화책 읽기형. 아이패드: 왼쪽 대화 스크립트 + 오른쪽 큰 장면 컷(같은 패널, ▶ 로 순차 재생).
 /// 폰: 버블 목록 + 맨 위 「▶ 모든 문장 듣기」(전체 화면 재생).
-class DialogueScreen extends StatefulWidget {
+class DialogueScreen extends StatelessWidget {
   final Dialogue dialogue;
   const DialogueScreen({super.key, required this.dialogue});
   @override
-  State<DialogueScreen> createState() => _DialogueScreenState();
+  Widget build(BuildContext context) => EpisodeLock(dialogue: dialogue, child: () => _DialogueOpen(dialogue: dialogue));
 }
 
-class _DialogueScreenState extends State<DialogueScreen> {
+class _DialogueOpen extends StatefulWidget {
+  final Dialogue dialogue;
+  const _DialogueOpen({required this.dialogue});
+  @override
+  State<_DialogueOpen> createState() => _DialogueScreenState();
+}
+
+class _DialogueScreenState extends State<_DialogueOpen> {
   Dialogue get d => widget.dialogue;
 
   @override
