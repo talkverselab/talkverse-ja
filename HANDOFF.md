@@ -2,6 +2,13 @@
 
 > 새 세션은 **`CLAUDE.md`(이 리포) → 이 파일** 순서로 읽고 바로 이어간다. 규칙 배경은 CLAUDE.md 절(§1 서명 · §2 배포 · §2-1 Zealot · §2-2 TestFlight · §2-3 톤·두 화면 · §4 공개 저장소 · §5 표시 언어 · §6 공용 인터페이스). 기기·계정은 `~/.claude/CLAUDE.md`. 다른 언어앱 공통 프롬프터 = `/Users/talkverse/talkverse/LANG_APP_REPLICATE_PROMPT.md`(uk 관리).
 
+**멈춘 지점(2026-12-04, 사용자 「지금 에이전트만 마무리하고 추가 작업은 중지.... 토큰 없음」 — uk 경유). 사용자가 말할 때까지 새 에이전트·번역 묶음·빌드를 시작하지 않는다.**
+- 화면 문구: 공용 번역표(`~/talkverse/_shared/menu`)를 20개 언어에 반영(`tools/i18n/apply_menu.py --write` → `pack_ui.py`). 뺀 공용 값은 이전 번역으로 되돌림, 요일 칸은 `lib/widgets/weekday_labels.dart`(키 「요일@월」~). 마지막 2a75354, 테스트 134 통과. 아래 12-03 의 「메뉴 다시 옮기기」·「일요일(줄임)」 설명은 이것으로 대체됨(표 방식) — Fable 다시 옮기기를 할지는 사용자에게 확인.
+- 뜻풀이 번역(NOTICES 12-04 ②): en 25,999 전부(새 회화 1,618 포함) · id 회화 6,604 전부 + 낱말 324 · vi 회화 6,365/6,604(남은 것 = 묶음 a020·a021) · 나머지 17개 언어 0. 묶음 `data/i18n/content_chunks/a000~a086`(전부)·지침 `TRANSLATE_CONTENT_BRIEF.md`·합치기 `merge_content.py`. 회화 = a000~a021. Sonnet 하위 에이전트 동시 2개, 회화 10묶음에 약 30만 토큰·9분.
+- 아직 안 한 것: 서버 올리기(`pack_content.py --upload`, `script_publish.py --publish`), 빌드·Zealot, `TR_DONE.tsv`. 새 화면 문구도 빌드·서버에 없음(마지막 빌드 = 안드 165 · iOS 2612032011).
+- 원고에서 확인할 것(번역 담당 보고): 대사와 안 맞는 해설(「落ちました = 떨어졌어요」 류, 묶음 a004·a005·a007·a008·a013·a017·a019), 한국어 오타(괜찬아·읽겟습니다·뵙겝습니다), 작업 메모가 섞인 뜻풀이 1건(a008 #300).
+- 뒤에서 도는 것: 없음.
+
 **12-03 밤 — 새 회화 114편을 앱에 넣고 빌드(사용자 「회화만 쓰고 마무리하라고 해」, uk 경유).**
 - `tools/drafts/to_app.py` 가 `data/drafts/para/` → `assets/data/dialogues/R1~R3/<주제>/l?_*.json`(L1→R1 44 · L2→R2 30 · L3→R3 40, 주제 shop 은 life). rd·lemmas 는 만들고 note·tags·new 는 빈 값. 무료 표시는 편 파일이 원본(다시 돌려도 유지) — R1 은 주제마다 절반 규칙으로 새 편 23편 무료.
 - 단계 목록 `assets/curriculum_ja.json` rev 8(1·2·3단계와 N5·N4·N3 끝에 새 편). 서버 값은 rev 4 라 묶음이 이김 — uk 가 서버를 올릴 때는 8 보다 커야 하고 새 편 id 를 넣어야 함.
