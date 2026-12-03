@@ -20,11 +20,11 @@ hira = lambda s: ''.join(chr(ord(c) - 0x60) if 'ァ' <= c <= 'ヶ' else c for c 
 
 def kana(text):
     """읽기(히라가나). 자주 틀리는 낱말은 KFIX 로 먼저 바꾼 뒤 unidic 읽기. 검토 때 한 번 더 본다."""
-    t = re.sub(r'\{name\}', '\x00', text)
-    for a, b in KFIX:
-        t = t.replace(a, b)
-    out = [w.surface if w.feature.pos1 in ('補助記号', '空白') or not w.feature.kana else w.feature.kana for w in LC.T(t)]
-    return hira(''.join(out)).replace('\x00', '{name}')
+    def one(t):
+        for a, b in KFIX:
+            t = t.replace(a, b)
+        return hira(''.join(w.surface if w.feature.pos1 in ('補助記号', '空白') or not w.feature.kana else w.feature.kana for w in LC.T(t))) if t else ''
+    return '{name}'.join(one(x) for x in text.split('{name}'))   # {name} 에서 잘라 따로 읽는다(NUL 자리표시는 형태소 분석이 거기서 끊김)
 
 
 norm = lambda s: re.sub(r'[\s、。！？!?…〜~ー]', '', s)
@@ -50,6 +50,8 @@ def judge(orig, p, end):
 
 FIXF = f'{R}/data/drafts/fixes.json'
 FIX = json.load(open(FIXF, encoding='utf-8')) if os.path.exists(FIXF) else {}
+DROPF = f'{R}/data/drafts/drops.json'   # 검수에서 버린 변형 {편id:{턴:{변형:이유}}} — 뜻이 바뀌었거나 비문
+DROP = json.load(open(DROPF, encoding='utf-8')) if os.path.exists(DROPF) else {}
 
 
 def run(eid):
@@ -60,7 +62,7 @@ def run(eid):
     for t in ep['turns']:
         t['para'] = []
         for p in (got.get(t['num']) or [])[:2]:
-            why = judge(t['ja'], p, end); t['para'].append({'ja': p, 'ok': not why, 'why': why})
+            why = DROP.get(eid, {}).get(str(t['num']), {}).get(p) or judge(t['ja'], p, end); t['para'].append({'ja': p, 'ok': not why, 'why': why})
             ok += not why; bad += bool(why)
         keys = [norm(k['ja']) for k in ep.get('key', []) if norm(k['ja']) and norm(k['ja']) in norm(t['base'] if t.get('base') else t['ja'])]
         bw = {k for k, _ in LC.words(t['base'] if t.get('base') else t['ja']) if LC.RANK.get(k, 10**6) <= end}   # 밑글의 구간 낱말(uk 12-03 3f9a82f5: 구간 낱말이 남은 변형을 고름)
