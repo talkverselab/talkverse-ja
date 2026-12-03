@@ -2,6 +2,15 @@
 
 > 새 세션은 **`CLAUDE.md`(이 리포) → 이 파일** 순서로 읽고 바로 이어간다. 규칙 배경은 CLAUDE.md 절(§1 서명 · §2 배포 · §2-1 Zealot · §2-2 TestFlight · §2-3 톤·두 화면 · §4 공개 저장소 · §5 표시 언어 · §6 공용 인터페이스). 기기·계정은 `~/.claude/CLAUDE.md`. 다른 언어앱 공통 프롬프터 = `/Users/talkverse/talkverse/LANG_APP_REPLICATE_PROMPT.md`(uk 관리).
 
+**12-03 밤 — 새 회화 114편을 앱에 넣고 빌드(사용자 「회화만 쓰고 마무리하라고 해」, uk 경유).**
+- `tools/drafts/to_app.py` 가 `data/drafts/para/` → `assets/data/dialogues/R1~R3/<주제>/l?_*.json`(L1→R1 44 · L2→R2 30 · L3→R3 40, 주제 shop 은 life). rd·lemmas 는 만들고 note·tags·new 는 빈 값. 무료 표시는 편 파일이 원본(다시 돌려도 유지) — R1 은 주제마다 절반 규칙으로 새 편 23편 무료.
+- 단계 목록 `assets/curriculum_ja.json` rev 8(1·2·3단계와 N5·N4·N3 끝에 새 편). 서버 값은 rev 4 라 묶음이 이김 — uk 가 서버를 올릴 때는 8 보다 커야 하고 새 편 id 를 넣어야 함.
+- 옛 검사기 `check_dialogues.py` 는 새 편에 옛 규칙 오류(채팅 표현 없음 등)를 냄 — 새 편 기준은 `tools/drafts/level_check.py`.
+- 빌드: 안드 **165** https://apps.talkverse.uk/Ultzu/950 · iOS **2612032011**. (Zealot 164 는 CI 를 기다리지 않고 올라간 옛 APK — `zealot_push.sh --ci` 는 CI 끝을 기다리지 않는다, `gh run list` 로 끝난 것을 보고 올릴 것.)
+- 서버 원고 올리기(`script_publish.py --publish`, 새 114편 + 화면 문구)는 20:10 에 시작했으나 여러 세션이 한꺼번에 올려 느림 — 끝났는지 `python3 tools/script_publish.py`(바뀜 0 이면 끝)로 확인.
+- 음성: 새 114편 1,298턴 × 남녀 = 2,596줄을 `~/talkverse/train/moss_pending/ja.tsv` 에 표시(만들지 않음, 앱은 기기 음성). 옛 103줄은 아직 이 목록에 없음 — 넣을 것.
+- 기록: `~/talkverse/CONV_DONE.tsv`·`BUILD_DONE.tsv` 에 ja 한 줄씩. 사용자 알림(PushNotification)은 이제 보내지 않음(uk 53757f4b), 진행률 페이지 「지금 상태」 두 줄을 고친다.
+
 **멈춘 지점(2026-12-03 밤, 사용자 「언어세션에 지금 하던 작업 다 멈추고」 — uk 경유). 다음 지시가 올 때까지 새 작업·에이전트·빌드·올리기를 시작하지 않는다.**
 - 화면 문구(메뉴) Fable 다시 옮기기(사용자 「메뉴전부다시」): **멈춤.** 지금까지 한 것은 「Fable 이 전 문구를 읽고 틀린 것만 고친」 옛 방식 10개 언어(en·zh-Hant·es·pt·de·fr·it·nl·vi·id, `data/i18n/tr/` 와 `assets/data/i18n/` 에 반영·커밋). 「전부 새로 옮기기」 방식은 ms 를 막 시작했다가 Fable 한도(12-08 09:00 풀림)로 끊김 — 결과 파일 없음. th 검수도 같은 이유로 끊김(결과 없음). 이어서 하려면: 20개 언어 전부를 scratchpad 가 아니라 새로 쓴 지시문(요일·한 글자 문구 뜻 포함, 아래)으로 2개씩 → `python3 tools/i18n/apply_fix.py <코드> <답.json>` → `pack_ui.py` → `script_publish.py --publish` → uk 에 「메뉴 다시 옮김 — n문구 × 20」. 한 글자 문구 뜻: 월화수목금토 = 요일, 일요일(줄임) = 일요일, 일 = 주제 「일(직업)」, 고·중·저 = 모음표 높이, 끔 = 꺼짐, 끝 = 마침, 남·여 = 성별, 나 = 나, 뜻 = 뜻, 졸 = 졸업, 어·자 = 숫자 뒤 단위(낱말·한자), 아이에오와니지히시 = 소리(로마자). id 등 옛 방식 언어는 요일·한 글자 문구 일부가 비어 있음.
 - 서버 원고는 rev 20 그대로 — 12-03 저녁에 고친 화면 문구는 아직 서버·빌드에 없음(마지막 빌드 = 안드 163 · iOS 2612031756).
