@@ -52,7 +52,9 @@ def run(eid):
             why = judge(t['ja'], p, end); t['para'].append({'ja': p, 'ok': not why, 'why': why})
             ok += not why; bad += bool(why)
         keys = [norm(k['ja']) for k in ep.get('key', []) if norm(k['ja']) and norm(k['ja']) in norm(t['base'] if t.get('base') else t['ja'])]
-        good = sorted([x['ja'] for x in t['para'] if x['ok']], key=lambda x: -sum(k in norm(x) for k in keys))  # 밑글의 핵심 표현을 많이 남긴 변형 먼저
+        bw = {k for k, _ in LC.words(t['base'] if t.get('base') else t['ja']) if LC.RANK.get(k, 10**6) <= end}   # 밑글의 구간 낱말(uk 12-03 3f9a82f5: 구간 낱말이 남은 변형을 고름)
+        score = lambda x: (sum(k in norm(x) for k in keys), len(bw & {k for k, _ in LC.words(x)}))
+        good = sorted([x['ja'] for x in t['para'] if x['ok']], key=lambda x: score(x), reverse=True)  # 핵심 표현 → 구간 낱말을 많이 남긴 변형 먼저(같으면 젬마 순서)
         t['base'] = t.get('base') or t['ja']
         if good:
             t['ja'] = good[0]; t['kana'] = kana(good[0]); t['src'] = 'gemma'

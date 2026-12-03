@@ -1,0 +1,12 @@
+{"id":"l1_cover_01","level":"L1","kind":"chat","domain":["friends"],"purpose":["making_friends"],
+ "title":"초대한 사람은 누구?","emoji":"📩","scene":"유카가 파티에 누구를 불렀는지 묻는 메시지","speakers":{"A":"{name}","B":"ユカ"},"register":"casual","twist":7,"twist_type":"reveal","flags":[],
+ "key":[{"ja":"〜はず","kana":"はず","ko":"~일 텐데","when":"그럴 거라고 믿고 말할 때"},{"ja":"誘う","kana":"さそう","ko":"부르다·권하다","when":"같이 가자고 할 때"},{"ja":"超","kana":"ちょう","ko":"엄청","when":"친구끼리 강조할 때"},{"ja":"そして","kana":"そして","ko":"그리고","when":"이야기를 이어 갈 때"},{"ja":"終わり","kana":"おわり","ko":"끝","when":"말을 끝맺을 때"}],
+ "turns":[
+  {"num":1,"speaker":"B","ja":"ねえ、土曜のパーティー、誰を誘ったの？","kana":"ねえ、どようのぱーてぃー、だれをさそったの？","ko":"있잖아, 토요일 파티에 누구 불렀어?","emotion":"cheerful"},
+  {"num":2,"speaker":"A","ja":"ケンと、ケンの友だち。","kana":"けんと、けんのともだち。","ko":"켄이랑 켄 친구.","emotion":"neutral"},
+  {"num":3,"speaker":"B","ja":"その友だち、どんな人？","kana":"そのともだち、どんなひと？","ko":"그 친구 어떤 사람인데?","emotion":"excited"},
+  {"num":4,"speaker":"A","ja":"超いい人のはず。会ったことないけど。","kana":"ちょういいひとのはず。あったことないけど。","ko":"엄청 좋은 사람일 거야. 만난 적은 없지만.","emotion":"amused","dict":true},
+  {"num":5,"speaker":"B","ja":"え、知らない相手を誘ったの？","kana":"え、しらないあいてをさそったの？","ko":"뭐, 모르는 사람을 불렀어?","emotion":"surprised"},
+  {"num":6,"speaker":"A","ja":"うん。そして、その人もユカを知ってるって。","kana":"うん。そして、そのひともゆかをしってるって。","ko":"응. 그리고 그 사람도 너를 안대.","emotion":"teasing"},
+  {"num":7,"speaker":"B","ja":"ちょっと待って。それ、私の兄じゃない？","kana":"ちょっとまって。それ、わたしのあにじゃない？","ko":"잠깐만. 그거 우리 오빠 아니야?","emotion":"flustered","dict":true},
+  {"num":8,"speaker":"A","ja":"…パーティー、終わりかも。","kana":"…ぱーてぃー、おわりかも。","ko":"…파티, 끝났을지도.","emotion":"worried"}]}
