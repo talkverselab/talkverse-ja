@@ -1,0 +1,240 @@
+{
+ "id": "l1_culture_02",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "culture"
+ ],
+ "purpose": [
+  "hobby"
+ ],
+ "title": "아직 끝까지 안 봤어!",
+ "emoji": "🤖",
+ "scene": "유카가 애니메이션 보냐고 묻다가 신이 난다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ユカ"
+ },
+ "register": "casual",
+ "twist": 7,
+ "twist_type": "slip",
+ "flags": [],
+ "key": [
+  {
+   "ja": "〜って見る？",
+   "kana": "〜ってみる？",
+   "ko": "~ 봐?",
+   "when": "취미를 물을 때",
+   "in_text": false
+  },
+  {
+   "ja": "めっちゃ",
+   "kana": "めっちゃ",
+   "ko": "엄청",
+   "when": "강조할 때",
+   "in_text": true
+  },
+  {
+   "ja": "どんなの？",
+   "kana": "どんなの？",
+   "ko": "어떤 거?",
+   "when": "종류를 물을 때",
+   "in_text": true
+  },
+  {
+   "ja": "分かる！",
+   "kana": "わかる！",
+   "ko": "알지!·공감!",
+   "when": "맞장구칠 때",
+   "in_text": true
+  },
+  {
+   "ja": "待って",
+   "kana": "まって",
+   "ko": "잠깐",
+   "when": "말을 막을 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "ねえ、アニメ見る？",
+   "kana": "ねえ、あにめみる？",
+   "ko": "있잖아, 애니 봐?",
+   "emotion": "cheerful",
+   "para": [
+    {
+     "ja": "ねえ、アニメ見る？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ねえ、アニメ好き？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ねえ、アニメって見る？",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "うん、めっちゃ見るよ。",
+   "kana": "うん、めっちゃみるよ。",
+   "ko": "응, 엄청 봐.",
+   "emotion": "cheerful",
+   "dict": true,
+   "para": [
+    {
+     "ja": "うん、よく見るよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "うん、大好きだよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "うん、めっちゃ見るよ。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "マジで？どんなの？",
+   "kana": "まじで？どんなの？",
+   "ko": "진짜? 어떤 거?",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "本当？どんなのアニメ？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "マジで？何見てるの？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "マジで？どんなの？",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "今は、ロボットのやつ。",
+   "kana": "いまは、ろぼっとのやつ。",
+   "ko": "요즘은 로봇 나오는 거.",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "今は、ロボットのアニメ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "今は、ロボットのやつ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "今は、ロボットのやつ。",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "私もそれ好き！誰が好きなの？",
+   "kana": "わたしもそれすき！だれがすきなの？",
+   "ko": "나도 그거 좋아! 누구 좋아해?",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "私もそれ好き！誰が好きなの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "私もそれ好き！誰が好き？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "私もそれ好き！誰が好き？",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "えっと…悪い人のほう。",
+   "kana": "えっと…わるいひとのほう。",
+   "ko": "어… 나쁜 사람 쪽.",
+   "emotion": "shy",
+   "para": [
+    {
+     "ja": "えーっと…悪役の人。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "えっと…悪い人。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "えっと…悪い人のほう。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "分かる！あの人、本当はいい人だよね。",
+   "kana": "わかる！あのひと、ほんとうはいいひとだよね。",
+   "ko": "알지! 그 사람 사실 착한 사람이잖아.",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "分かる！あの人、本当はいい人だよね。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "分かる！あの人、実はいい人だよね。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "分かる！あの人、本当はいい人だよね。",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "待って、まだ最後まで見てない！",
+   "kana": "まって、まださいごまでみてない！",
+   "ko": "잠깐, 나 아직 끝까지 안 봤어!",
+   "emotion": "shout",
+   "dict": true,
+   "para": [
+    {
+     "ja": "待って、まだ全部見てない！",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "待って、まだ最後まで見てない！",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "待って、まだ最後まで見てない！",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}

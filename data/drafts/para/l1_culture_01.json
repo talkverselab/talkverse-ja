@@ -1,0 +1,241 @@
+{
+ "id": "l1_culture_01",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "culture"
+ ],
+ "purpose": [
+  "hobby",
+  "making_plans"
+ ],
+ "title": "관객은 세 명",
+ "emoji": "🎸",
+ "scene": "밴드를 하는 켄이 토요일 공연에 오라고 한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 5,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "〜来る？",
+   "kana": "〜くる？",
+   "ko": "~ 올래?",
+   "when": "짧게 초대할 때",
+   "in_text": true
+  },
+  {
+   "ja": "行く！",
+   "kana": "いく！",
+   "ko": "갈래!",
+   "when": "바로 승낙할 때",
+   "in_text": true
+  },
+  {
+   "ja": "いっぱい",
+   "kana": "いっぱい",
+   "ko": "많이",
+   "when": "양이 많을 때",
+   "in_text": false
+  },
+  {
+   "ja": "多分",
+   "kana": "たぶん",
+   "ko": "아마",
+   "when": "자신 없을 때",
+   "in_text": false
+  },
+  {
+   "ja": "一番前で",
+   "kana": "いちばんまえで",
+   "ko": "맨 앞에서",
+   "when": "응원하겠다고 할 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "土曜日のライブ、来る？",
+   "kana": "どようびのらいぶ、くる？",
+   "ko": "토요일에 공연 올래?",
+   "emotion": "neutral",
+   "dict": true,
+   "para": [
+    {
+     "ja": "土曜日のライブ、来る？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "土曜、ライブ見に来る？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "土曜、ライブ来る？",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "行く！どこでやるの？",
+   "kana": "いく！どこでやるの？",
+   "ko": "갈래! 어디서?",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "行く！どこでやるの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "行くよ！どこ？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "行く！どこで？",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "駅前の店だよ。七時に。",
+   "kana": "えきまえのみせだよ。しちじに。",
+   "ko": "역 앞 가게. 일곱 시.",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "駅前の店だよ。七時に。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "駅前の店。七時ね。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "駅前の店。七時。",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "いいね。たくさん人が来る？",
+   "kana": "いいね。たくさんひとがくる？",
+   "ko": "좋다. 사람 많이 와?",
+   "emotion": "cheerful",
+   "para": [
+    {
+     "ja": "いいね。たくさん人が来る？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "いいじゃん。人、たくさん来る？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "いいね。人、いっぱい来る？",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "たぶん。…三人かな。",
+   "kana": "たぶん。…さんにんかな。",
+   "ko": "아마. …세 명.",
+   "emotion": "shy",
+   "para": [
+    {
+     "ja": "たぶん。…三人かな。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "たぶん。…三人だけ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "多分。…三人。",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "三人だけ？",
+   "kana": "さんにんだけ？",
+   "ko": "세 명?",
+   "emotion": "surprised",
+   "para": [
+    {
+     "ja": "三人だけ？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "三人なの？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "三人？",
+   "src": "gemma"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "お前と、ユカと、俺の母さん。",
+   "kana": "おまえと、ゆかと、おれのかあさん。",
+   "ko": "너랑 유카랑 우리 엄마.",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "お前と、ユカと、うちのお母さん。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "お前と、ユカと、俺の母さん。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "お前と、ユカと、俺の母。",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "…一番前で見るね。",
+   "kana": "…いちばんまえでみるね。",
+   "ko": "…맨 앞에서 볼게.",
+   "emotion": "gentle",
+   "dict": true,
+   "para": [
+    {
+     "ja": "…一番前で見るよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "…一番前で見るね。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "…一番前で見るね。",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}
