@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import '../services/script_sync.dart';
+import 'package:http/http.dart' as http;
 import 'package:video_player/video_player.dart';
 
 import '../core/l10n.dart';
@@ -482,7 +483,20 @@ class _LessonVideoState extends State<LessonVideo> {
   void initState() {
     super.initState();
     if (widget.url.isEmpty) return;
-    final c = VideoPlayerController.networkUrl(Uri.parse(widget.url));
+    _start();
+  }
+
+  /// 서버가 영상을 오래 캐시하므로, 물어볼 때는 시각을 붙여 캐시를 피하고 재생 주소에는 파일 지문(etag)을 붙인다
+  /// — 서버에서 같은 이름으로 영상을 바꿔 올려도 옛 영상이 남지 않는다(vi c6d3623, 2026-12-03). 못 물어보면 원래 주소.
+  Future<void> _start() async {
+    var url = widget.url;
+    try {
+      final r = await http.head(Uri.parse('$url${url.contains('?') ? '&' : '?'}t=${DateTime.now().millisecondsSinceEpoch ~/ 60000}')).timeout(const Duration(seconds: 6));
+      final tag = (r.headers['etag'] ?? r.headers['content-length'] ?? '').replaceAll(RegExp(r'[^A-Za-z0-9]'), '');
+      if (r.statusCode == 200 && tag.isNotEmpty && !url.contains('?')) url = '$url?v=${tag.length > 12 ? tag.substring(0, 12) : tag}';
+    } catch (_) {}
+    if (!mounted) return;
+    final c = VideoPlayerController.networkUrl(Uri.parse(url));
     _c = c;
     c.initialize().then((_) {
       if (mounted) setState(() {});
