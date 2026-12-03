@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""새 회화(편 JSON) 검사기 — 설계 docs/DIALOGUE_DESIGN_JA.md §3 (2026-11-02).
+"""새 회화(편 JSON) 검사기 — 규칙 docs/DIALOGUE_PROMPT_JA.md (2026-12-03 섀도잉 기준으로 새로 씀).
 
   python tools/check_dialogues.py [--fix-rd] [assets/data/dialogues/R1/**.json ...]
 

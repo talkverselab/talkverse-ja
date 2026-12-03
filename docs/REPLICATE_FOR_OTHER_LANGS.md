@@ -31,7 +31,7 @@
 - 파일: `assets/data/dialogues/R<레벨>/<주제>/<편id>.json`. 구조·필드는 `assets/data/dialogues/README.md`(id·region·island·kind·title·emoji·scene·speakers·register·twist·expressions·turns[num·speaker·ja(목표어)·kana(읽기)·rd(학습자 독음)·ko(학습자 언어)·note·tags·new·ui·at·stamp·art]).
 - 레벨 = 말뭉치 빈도 절벽(2026-11-03 v2 — 자국 제작 영화·드라마 자막, 형태소 단위·조사·조동사 각 토큰·용언 기본형, 구간 = 누적 55/60/70/80% 에 처음 닿는 순위(절대 기준, 80% 밖 = R5); 일본어 R1 ≤62 · R2 ≤96 · R3 ≤251 · R4 ≤778, 산출 `tools/corpus/`)(언어마다 자기 절벽 CSV `assets/data/freq/lang_<xx>_with_regions.csv`). **R0 왕초보 = 전부 복사가 아니라 R1 중 턴당 평균 글자(음절) 수가 짧은 편만 분리해 R1 에서 뺀다**(일본어 ≤8자 → 26/77편; 주제별 편수가 고르지 않아도 됨).
 - 편 수: R1 = 서바이벌 3 + 주제 5 × 16(짧은 a1~a6·긴 b1~b6·채팅 c1~c4), R2 = 7 주제 × 8, R3 = 6 주제 × 6, R4 샘플. 턴 수 R1 6~8 · R2 8~12 · R3 12~16, 턴 1~2문장.
-- 톤 규칙(`docs/DIALOGUE_WORKFLOW_JA.md` §1): 암기하고 싶은 한 줄, 킥(웃음·놀람) 코믹하게 편마다 1회, 연애는 설렘·여백, 교과서체·번역투·설명 대사 금지, 다짐·감사로 끝내지 않기, 그 언어 사람이 실제로 많이 쓰는 짧은 표현 최우선(표현 풀 `data/expressions/top_expressions.csv`). 고정 인물표·성격 한 줄·콜백(`tags: callback:<편id>`) = §5-2. 화자 A = 학습자(`{name}`·`{country}`·`{city}` 변수, 앱이 프로필 이름·성별로 채움).
+- 톤 규칙(`docs/DIALOGUE_PROMPT_JA.md` §2): 암기하고 싶은 한 줄, 킥(웃음·놀람) 코믹하게 편마다 1회, 연애는 설렘·여백, 교과서체·번역투·설명 대사 금지, 다짐·감사로 끝내지 않기, 그 언어 사람이 실제로 많이 쓰는 짧은 표현 최우선(표현 풀 `data/expressions/top_expressions.csv`). 고정 인물표·성격 한 줄·콜백(`tags: callback:<편id>`) = §5. 화자 A = 학습자(`{name}`·`{country}`·`{city}` 변수, 앱이 프로필 이름·성별로 채움).
 - **연애 주제 범위(사용자 지시 2026-11-02 저녁)**: 이미 연인이 된 상황뿐 아니라 **연애 시작 직전·썸·플러팅**까지 전부. 플러팅 장소는 **카페·클럽 등 제한 없음**(클럽도 넣는다) — "교육용보다 플러팅 다이얼로그가 솔직히 인기 있을 것". **여성 쪽이 먼저 다가가는 편을 더 많이**(남자만 플러팅하면 문제, 성별 균형). 클리셰(드라마 '뻔한 장면')는 **일부 편에만**, 나머지는 일상.
 - **반전 비율(사용자 지시 2026-11-03, 모든 언어앱 공통)**: 편마다 `twist_type` = chaos(일이 걷잡을 수 없이 커짐) · slip(말실수·오해) · reveal(의외 사실) · emotion(심쿵·감정) · ignore(읽씹) 중 하나를 적고 묶음마다 비율 확인. **chaos 는 전체 30% 이상**(예: 「네」만 했더니 봉투·영수증·적립·1+1까지 / 「아무거나」에 메뉴 전부 / 하트 세 개를 단톡방에 / 셀카에 행인·강아지까지 / 깜짝 파티가 다 망했는데 제일 좋은 생일). **심쿵**(마음을 들키는 말·말끝 흐리기·여운)은 연애·플러팅 편마다 한 줄, 다른 주제에도 자주(웃음 킥과 다른 턴). 기존 편은 반전 부근 2~5턴만 고쳐 카오스·심쿵으로 바꾸고, 바뀐 A·B 쌍의 컷만 다시 그린다. 참고 = 한국어앱 커밋 a2e8eb9, 일본어앱 `tools/prompts/boost_grok.md`·`chaos_grok.md`·`simkung_grok.md`.
 - **그림 단위 = A·B 대화 한 쌍에 그림 1장**(8턴 → 4컷). 문장은 언제든 바뀌므로 **그림에 말풍선·글자를 넣지 않고** 말풍선·대사는 앱이 얹는다(`SceneCut` 의 말풍선 오버레이). 요청은 품질이 확인된 UXUI 방에서(한 요청에 컷 4장까지).
@@ -41,7 +41,7 @@
 
 ## 4. 제작 파이프라인(편 1개 = 한 바퀴)
 
-초안(JSON, `tools/prompts/dialogue_r1.md`) → 검사기 `tools/check_dialogues.py --fix-rd`(턴 수·단어 수·새 단어 ≤3/턴·표현 풀 ≥2·반전·독음 자동) → **Grok 재작성**(`tools/prompts/rewrite_grok.md`, 한 요청 = 편 1개, 결과 `data/review/<편id>_grok_rewrite.md`, 반영 `tools/apply_rewrite.py`; **반드시 그 나라 구어체로 "새로 써 달라"** — 판정형 금지, 초안 문장 「유지」 금지: 한국어앱 1회차는 유지가 많아 버리고 2회차로 받음, 틀 = talkverse-ko `tools/prompts/rewrite_grok.md` ⑨항) → 최소 수정(검사기 통과용) → 리뷰 페이지(`tools/review_html.py` → talkverse.uk 세션에 "REVIEW_<xx> 갱신" → `https://talkverse.uk/talkverse/review/<xx>/`, 턴·편 입력칸 + 저장 API `https://talkverse.uk/api/review/<xx>`) → 사용자 리뷰 반영(통과 편 `approved`). 채팅 보고는 턴마다 세 줄(목표어 / 독음 / 학습자 언어). 독음 변환기는 언어별로 새로(`tools/rd_ja.py`·`docs/RD_RULES_JA.md` 참고).
+초안(JSON, `tools/prompts/dialogue_episode.md`) → 검사기 `tools/check_dialogues.py --fix-rd`(턴 수·단어 수·새 단어 ≤3/턴·표현 풀 ≥2·반전·독음 자동) → **Grok 재작성**(`tools/prompts/rewrite_grok.md`, 한 요청 = 편 1개, 결과 `data/review/<편id>_grok_rewrite.md`, 반영 `tools/apply_rewrite.py`; **반드시 그 나라 구어체로 "새로 써 달라"** — 판정형 금지, 초안 문장 「유지」 금지: 한국어앱 1회차는 유지가 많아 버리고 2회차로 받음, 틀 = talkverse-ko `tools/prompts/rewrite_grok.md` ⑨항) → 최소 수정(검사기 통과용) → 리뷰 페이지(`tools/review_html.py` → talkverse.uk 세션에 "REVIEW_<xx> 갱신" → `https://talkverse.uk/talkverse/review/<xx>/`, 턴·편 입력칸 + 저장 API `https://talkverse.uk/api/review/<xx>`) → 사용자 리뷰 반영(통과 편 `approved`). 채팅 보고는 턴마다 세 줄(목표어 / 독음 / 학습자 언어). 독음 변환기는 언어별로 새로(`tools/rd_ja.py`·`docs/RD_RULES_JA.md` 참고).
 
 ## 5. 앱 구조(코드 복제 대상)
 
@@ -67,8 +67,8 @@ CI(푸시마다 APK + latest.json) · Zealot `tools/zealot_push.sh --ci "변경 
 
 ## 7. 참고 파일(일본어앱 저장소 경로 — 복제할 때 열어 볼 것)
 
-- 규칙: `CLAUDE.md`, `docs/DIALOGUE_WORKFLOW_JA.md`, `docs/DIALOGUE_DESIGN_JA.md`, `docs/DIALOGUE_RULES.md`, `docs/TWO_PANE_UX.md`, `docs/CUSTOM_SCRIPT_API.md`, `assets/data/dialogues/README.md`, `HANDOFF.md`(현재 상태).
+- 규칙: `docs/DIALOGUE_PROMPT_JA.md`, `tools/prompts/dialogue_episode.md`, `docs/TWO_PANE_UX.md`, `docs/CUSTOM_SCRIPT_API.md`, `assets/data/dialogues/README.md`, `HANDOFF.md`(현재 상태).
 - 톤·UX: `data/review/uxui/sian_02.md|jpg`(채택), `sian_01.md|jpg`, `sian_01_clay.jpg`(점토 톤 기준), `data/review/wire/wire_01_desk.svg`·`wire_02_achievement.svg`·`wire_03_custom.svg`(Claude 가 그린 와이어프레임, 생성기 `tools/wireframes.py`), 요청문 `data/review/uxui_request_04.md`·`_05.md`·`_06.md`(점토 그림 첨부 요청), `~/talkverse/branding/TONE.md`.
 - 콘텐츠 예: `assets/data/dialogues/R1/survival/r1_survival_s1.json`(서바이벌), `R1/love/r1_love_a1.json`(연애), `R1/friends/r1_friends_c3.json`(채팅), `R2/love/r2_love_b1.json`, `R3/love/r3_love_b1.json`, `R0/*`(길이 분리된 왕초보). 표현 풀 `data/expressions/top_expressions.csv`, 그림 단어 목록 `docs/grok_ja_words_all.csv`·`docs/grok_ja_food50.csv`.
 - 도구: `tools/check_dialogues.py`, `tools/rd_ja.py`, `tools/apply_rewrite.py`, `tools/review_html.py`, `tools/review_sheet.py`, `tools/grok_send.py`(`--attach`)·`grok_fetch.py`·`grok_wait.py`(`GROK_CDP_PORT`), `tools/custom_script_worker.py`, `tools/launchd/*.plist`, `tools/pane_shots.py`, `tools/ios_release.sh`, `tools/zealot_push.sh`.
-- 프롬프트: `tools/prompts/dialogue_r1.md`, `rewrite_grok.md`, `custom_script.md`, `review_grok.md`(판정형, 참고만), `review_gemini.md`(소수언어만).
+- 프롬프트: `tools/prompts/dialogue_episode.md`, `rewrite_grok.md`, `custom_script.md`, `review_grok.md`(판정형, 참고만), `review_gemini.md`(소수언어만).

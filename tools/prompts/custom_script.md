@@ -1,7 +1,7 @@
 # 맞춤 회화 초안 프롬프트 — 코드 서버(claude-lab -p)용, 2026-11-02
 
 `tools/custom_script_worker.py` 가 아래 틀에 요청 값을 채워 `~/bin/claude-lab -p` 에 넘긴다. 답은 **JSON 한 덩어리만**(설명·코드펜스 없이).
-규칙 원본: `docs/DIALOGUE_WORKFLOW_JA.md`(톤 §5, 인물표 §5-2), `tools/prompts/dialogue_r1.md`(쓰기 규칙 1~10). 공개 저장소 규칙(출처·작품명·브랜드 없음, 전부 자체 작문)은 그대로.
+규칙 원본: `docs/DIALOGUE_PROMPT_JA.md`(대화의 결 §2, 인물표 §5), `tools/prompts/dialogue_episode.md`(쓰기 체크리스트). 공개 저장소 규칙(출처·작품명·브랜드 없음, 전부 자체 작문)은 그대로.
 
 ---
 

@@ -74,5 +74,5 @@ CREATE TABLE IF NOT EXISTS paid_devices (device TEXT PRIMARY KEY, note TEXT, cre
 ## 5. 코드 서버(맥미니, 이 폴더)
 
 - `tools/custom_script_worker.py` — launchd `com.talkverse.ja.custom-script`(5분, `~/Library/LaunchAgents`, 아직 올리지 않음 — Worker 끝나고 사용자 확인 뒤). 흐름은 §1 ③~⑧. 키는 환경변수 `TALKVERSE_SCRIPT_KEY`(launchd 는 `doppler run -p keys -c prd --` 로 감싼다).
-- 초안: `~/bin/claude-lab -p` 에 `tools/prompts/custom_script.md`(도메인·상황·레벨·인물표·톤 규칙 `docs/DIALOGUE_WORKFLOW_JA.md` §5 요약)를 넣어 JSON 만 받는다. (재작성 단계 없음 — Claude 초안이 최종.) 독음은 `tools/rd_ja.py`, 검사는 `tools/check_dialogues.py --file`.
+- 초안: `~/bin/claude-lab -p` 에 `tools/prompts/custom_script.md`(도메인·상황·레벨·인물표·톤 규칙 `docs/DIALOGUE_PROMPT_JA.md` §2 요약)를 넣어 JSON 만 받는다. (재작성 단계 없음 — Claude 초안이 최종.) 독음은 `tools/rd_ja.py`, 검사는 `tools/check_dialogues.py --file`.
 - 한 번에 1편, 편당 5~15분. 실패 3회면 failed.
