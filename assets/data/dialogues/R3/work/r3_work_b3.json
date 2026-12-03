@@ -1,6 +1,7 @@
 {
  "id": "r3_work_b3",
  "region": "R3",
+ "free": false,
  "island": "work",
  "kind": "long",
  "draft": true,

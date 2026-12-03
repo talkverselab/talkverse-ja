@@ -39,7 +39,7 @@ class AboutScreen extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottomInset(context)),
         children: [
-          _Lead(text: tr('일본 영화·드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 62개 단어가 대사의 55%를 차지하고, 778개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 절벽이 끝나는 자리마다 구간(L0A~L3)을 나눕니다.')),
+          _Lead(text: tr('일본 영화·드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 62개 단어가 대사의 55%를 차지하고, 778개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 절벽이 끝나는 자리마다 구간(L0~L3)을 나눕니다.')),
           const SizedBox(height: 18),
           _H(tr('1. 단어 기준')),
           _CliffTable(
@@ -62,11 +62,11 @@ class AboutScreen extends StatelessWidget {
           _H(tr('3. 산출 방식')),
           _Para(tr('말뭉치 — 일본에서 제작한 영화·드라마의 대사 자막 200편(작품당 1판, 95만 토큰). 소리 설명·기호·숫자는 뺐습니다.')),
           _Para(tr('빈도 — 각 단어(또는 한자)의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음.')),
-          _Para(tr('구간 — 빈도순으로 누적해 55%·60%·70%·80%에 처음 닿는 순위가 L0A·L0B·L1·L2 의 끝. 80% 밖은 L3. 이 네 비율은 Talkverse 19개 언어 공통 기준입니다(2026-11-03).')),
+          _Para(tr('구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝(L0 안의 55% 경계는 화면에서 합침). 80% 밖은 L3. 이 비율은 Talkverse 19개 언어 공통 기준입니다(2026-11-03).')),
           const SizedBox(height: 18),
           _H(tr('4. 앱에서 쓰는 곳')),
-          _Para(tr('절벽 단어 — L0A→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화 215편에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
-          _Para(tr('한자 배우기 — 회화 빈도순으로 20자씩. 각 단계에 그 한자가 속한 구간(L0A~L3)이 표시됩니다.')),
+          _Para(tr('절벽 단어 — L0→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화 215편에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
+          _Para(tr('한자 배우기 — 회화 빈도순으로 20자씩. 각 단계에 그 한자가 속한 구간(L0~L3)이 표시됩니다.')),
           _Para(tr('성과 — 내가 기억하는 단어가 대사의 몇 %를 덮는지, 다음 절벽까지 몇 단어 남았는지 보여 줍니다.')),
           const SizedBox(height: 24),
           const BrushDivider(),
@@ -134,6 +134,7 @@ class _CliffTable extends StatelessWidget {
     var prev = 0;
     for (var i = 0; i < 4; i++) {
       final end = cliffs[i];
+      if (i == 0) continue; // 옛 L0 를 L0 한 줄로(사용자 2026-12-03)
       rows.add((kCliffNames[i], '${prev + 1}-$end', '${end - prev}$unit', '${_pct[i]}%'));
       prev = end;
     }

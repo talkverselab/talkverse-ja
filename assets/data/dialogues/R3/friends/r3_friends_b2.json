@@ -1,5 +1,6 @@
 {
  "region": "R3",
+ "free": false,
  "island": "friends",
  "draft": true,
  "flags": [],

@@ -1,6 +1,7 @@
 {
  "id": "r0_culture_c5",
  "region": "R0",
+ "free": true,
  "island": "culture",
  "kind": "chat",
  "draft": true,

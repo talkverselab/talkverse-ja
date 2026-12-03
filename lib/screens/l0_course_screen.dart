@@ -2,14 +2,13 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 
-import '../core/embed_env.dart';
 import '../core/l10n.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
 import '../core/prefs.dart';
 import '../core/theme.dart';
+import '../services/script_sync.dart';
 import '../services/learner_prefs.dart';
 import '../services/ko_reading.dart';
 import '../services/dialogue_audio.dart';
@@ -49,8 +48,8 @@ class L0Data {
       ];
   static const asset = 'assets/data/sentences/ja_l0_sentences.json';
   static Future<List<L0Item>>? _f;
-  static Future<List<L0Item>> load() => _f ??= rootBundle.load(assetPath(asset)).then((b) {
-        final raw = utf8.decode(b.buffer.asUint8List(b.offsetInBytes, b.lengthInBytes));
+  /// 서버 원고(ScriptSync)에 새 판이 있으면 그것, 없으면 앱 안 자료(2026-12-03 vi 체크리스트 1-3 — 문장을 빌드 없이 고칠 수 있게).
+  static Future<List<L0Item>> load() => _f ??= ScriptSync.instance.load(asset.substring('assets/data/'.length)).then((raw) {
         kanji = parseKanji(raw);
         return parse(raw);
       });

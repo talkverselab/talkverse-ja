@@ -211,9 +211,10 @@ class CurriculumPlanStore {
   }
 }
 
-/// 회화 편이 무료인가 — 무료 단계에 든 편, 또는 회화 1단계(R0·R1). 그 밖(R2~)은 이용권(PAYWALL_SPEC §2).
+/// 회화 편이 무료인가(편 파일에 `free` 표시가 없을 때의 기본) — L0(R0) 전부, 그 밖은 무료 단계에 든 편만.
+/// 무료 범위의 기준은 편 파일의 `free`(2026-12-03: L0 전부 · L1 주제마다 절반 · L2~L4 다섯 편씩 — `tools/set_free_flags.py`).
 bool isDialogueFree(String id, String region, CurriculumPlan? plan) {
-  if (region == 'R0' || region == 'R1') return true;
+  if (region == 'R0') return true;
   if (plan == null) return false;
   return plan.stages.any((s) => s.free && s.dialogueIds.contains(id));
 }

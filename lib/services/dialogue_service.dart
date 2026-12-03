@@ -105,6 +105,8 @@ class Dialogue {
   final List<DialogueTurn> turns;
   final String? approved;
   final String? art; // 편 대표 장면 그림 URL(나중에 채움)
+  /// 무료 표시 — 편 파일의 `free`(서버 원고로 바꿀 수 있음, 2026-12-03 vi 와 같은 무료 범위). 없으면 [isDialogueFree] 기본 규칙.
+  final bool? free;
   const Dialogue({
     required this.id,
     required this.region,
@@ -120,6 +122,7 @@ class Dialogue {
     required this.turns,
     this.approved,
     this.art,
+    this.free,
   });
   factory Dialogue.fromJson(Map<String, dynamic> j) => Dialogue(
         id: j['id'] as String,
@@ -136,6 +139,7 @@ class Dialogue {
         turns: ((j['turns'] as List?) ?? const []).map((t) => DialogueTurn.fromJson(t as Map<String, dynamic>)).toList(),
         approved: j['approved'] as String?,
         art: j['art'] as String?,
+        free: j['free'] is bool ? j['free'] as bool : null,
       );
   bool get isChat => kind == 'chat';
   /// 화면에 보일 턴: 생성 음성이 있으면 그 음성이 읽는 본문(학습자 성별판, 이름이 들어간 글) — 듣는 말과 글이 같아야 한다(2026-11-06).

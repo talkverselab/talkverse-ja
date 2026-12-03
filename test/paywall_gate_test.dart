@@ -42,12 +42,27 @@ void main() {
     expect(p.byKey('jlpt:N5')!.free, isFalse);
   });
 
-  test('회화 편 — R0·R1 과 무료 단계 편은 열림, R2 이상은 잠김', () {
+  test('회화 편 기본 규칙(편 파일에 free 가 없을 때) — R0 은 열림, R1 이상은 무료 단계 편만', () {
     expect(isDialogueFree('r0_x', 'R0', plan), isTrue);
-    expect(isDialogueFree('r1_x', 'R1', null), isTrue);
+    expect(isDialogueFree('r1_x', 'R1', null), isFalse);
     final r2 = plan.stages[1].dialogueIds.first;
     expect(isDialogueFree(r2, 'R2', plan), isFalse);
     expect(isDialogueFree(r2, 'R2', null), isFalse);
+  });
+
+  test('무료 범위(편 파일 free, 2026-12-03) — L0 전부 · L1 주제마다 절반 · L2~L4 다섯 편씩', () {
+    final byReg = <String, List<bool>>{};
+    for (final f in Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.json'))) {
+      final j = jsonDecode(f.readAsStringSync());
+      if (j is! Map || j['free'] is! bool) continue;
+      byReg.putIfAbsent(j['region'] as String, () => []).add(j['free'] as bool);
+    }
+    int n(String r) => byReg[r]!.where((x) => x).length;
+    expect(byReg['R0']!.every((x) => x), isTrue);
+    expect(n('R1'), inInclusiveRange(byReg['R1']!.length ~/ 2, byReg['R1']!.length ~/ 2 + 6)); // 주제마다 절반(올림)
+    for (final r in ['R2', 'R3', 'R4']) {
+      expect(n(r), 5, reason: r);
+    }
   });
 
   test('이용권 — 그 언어 상품이나 종합이 유효하면 열림, 다른 언어·끝난 구독은 아님', () async {

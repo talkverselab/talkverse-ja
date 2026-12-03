@@ -29,7 +29,7 @@ class PaywallGate {
   static CurriculumPlan? get _plan => CurriculumPlanStore.instance.plan;
   static Future<void> ensure() async => CurriculumPlanStore.instance.load();
 
-  static bool dialogueFree(Dialogue d) => isDialogueFree(d.id, d.region, _plan);
+  static bool dialogueFree(Dialogue d) => d.free ?? isDialogueFree(d.id, d.region, _plan);
   static bool dialogueOpen(Dialogue d) => premium || dialogueFree(d);
 
   /// 언어감각 급(0부터) 이 무료인가.

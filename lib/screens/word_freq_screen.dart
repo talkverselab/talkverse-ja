@@ -40,8 +40,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
 
   static Map<String, _Region> get _regions => {
     'ALL': _Region(tr('전체'), AppColors.sumi, 0, kWordCap),
-    'R1': _Region('L0A · 1-62', AppColors.beni, 1, 62),
-    'R2': _Region('L0B · 63-96', AppColors.beniLight, 63, 96),
+    'R1': _Region('L0 · 1-96', AppColors.beni, 1, 96),
     'R3': _Region('L1 · 97-251', AppColors.kin, 97, 251),
     'R4': _Region('L2 · 252-778', AppColors.matcha, 252, 778),
     'R5': _Region('L3 · 779-2000', AppColors.muted, 779, kWordCap),
@@ -72,7 +71,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
       if (row.length < 5) continue;
       final rank = int.tryParse('${row[0]}') ?? 0;
       if (rank < 1 || rank > kWordCap) continue;
-      entries.add(WordEntry(rank: rank, word: '${row[1]}', cumPct: double.tryParse('${row[3]}') ?? 0, region: '${row[4]}'.trim()));
+      entries.add(WordEntry(rank: rank, word: '${row[1]}', cumPct: double.tryParse('${row[3]}') ?? 0, region: cliffMerged('${row[4]}'.trim())));
     }
     // 뜻·읽기는 단어 DB 에서(표면형 일치 — 없으면 단어만)
     final found = await WordService.instance.byLemmas(entries.map((e) => e.word));

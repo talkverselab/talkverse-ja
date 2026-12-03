@@ -1,6 +1,7 @@
 {
  "id": "r0_friends_c4",
  "region": "R0",
+ "free": true,
  "island": "friends",
  "kind": "chat",
  "draft": true,

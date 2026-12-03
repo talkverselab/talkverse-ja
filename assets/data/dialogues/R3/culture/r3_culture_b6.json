@@ -1,6 +1,7 @@
 {
  "id": "r3_culture_b6",
  "region": "R3",
+ "free": false,
  "island": "culture",
  "kind": "long",
  "draft": true,

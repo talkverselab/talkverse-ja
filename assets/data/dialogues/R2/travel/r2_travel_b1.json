@@ -1,5 +1,6 @@
 {
  "region": "R2",
+ "free": true,
  "island": "travel",
  "draft": true,
  "flags": [],

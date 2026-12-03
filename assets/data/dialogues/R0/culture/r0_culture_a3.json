@@ -1,6 +1,7 @@
 {
  "id": "r0_culture_a3",
  "region": "R0",
+ "free": true,
  "island": "culture",
  "kind": "short",
  "draft": true,

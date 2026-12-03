@@ -99,7 +99,7 @@ void main() {
     final d = json.decode(raw) as Map<String, dynamic>;
     expect((d['levels'] as List).map((l) => l['id']), [for (var i = 0; i <= 10; i++) 'L$i']);
     expect(SenseCourse.levels(d).length, 11); // 한국어 화면 — L0 은 한국어 설명판 회차만(11-26)
-    expect(File('tools/script_publish.py').readAsStringSync(), contains('grammar/sense_course.json'));
+    expect(File('tools/script_publish.py').readAsStringSync(), contains("'grammar/**/*.json'"));
   });
 
   testWidgets('영상 회차 — 영상과 안내만, 이용권 없이 열리고 넘침 없음', (t) async {

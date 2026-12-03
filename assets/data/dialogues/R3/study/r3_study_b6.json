@@ -1,6 +1,7 @@
 {
  "id": "r3_study_b6",
  "region": "R3",
+ "free": false,
  "island": "study",
  "kind": "long",
  "draft": true,

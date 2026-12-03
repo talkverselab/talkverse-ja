@@ -10,8 +10,11 @@ String dialogueLevelLabel(String region) {
   return m == null ? region : 'L${m.group(1)}';
 }
 
-/// 절벽 구간: R1~R5 → L0A·L0B·L1·L2·L3(사용자 2026-12-01 — 「L0 자주 쓰는 문장」 과정이 앞 두 구간을 덮어 둘을 L0A·L0B 로 묶고 그다음부터 L1).
-const kCliffNames = ['L0A', 'L0B', 'L1', 'L2', 'L3'];
+/// 절벽 구간: R1~R5 → L0·L0·L1·L2·L3. 앞 두 구간(옛 L0)은 화면에서 L0 하나로 합친다(사용자 2026-12-03, 전 언어 L0~L4 표기 — 내부 키 R1·R2 는 그대로).
+const kCliffNames = ['L0', 'L0', 'L1', 'L2', 'L3'];
+
+/// 화면에서 한 구간으로 보이게 R2 를 R1 로 합친다(필터·묶음용).
+String cliffMerged(String region) => region == 'R2' ? 'R1' : region;
 String cliffLabel(String region) {
   final m = _r.firstMatch(region);
   if (m == null) return region;

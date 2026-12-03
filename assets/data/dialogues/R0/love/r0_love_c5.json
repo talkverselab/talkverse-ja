@@ -1,6 +1,7 @@
 {
  "id": "r0_love_c5",
  "region": "R0",
+ "free": true,
  "island": "love",
  "kind": "chat",
  "draft": true,

@@ -32,7 +32,7 @@ class _Root {
       {required this.root, required this.on, this.ko, required this.members, required this.bestRank});
 
   /// 절벽구간 (회화 빈도 기준)
-  String get region => KanjiIndexService.regionOf(bestRank);
+  String get region => cliffMerged(KanjiIndexService.regionOf(bestRank));
 }
 
 const Map<String, Color> _regionColors = {
@@ -191,7 +191,7 @@ class _PhoneticRootsScreenState extends State<PhoneticRootsScreen> {
                     height: 34,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
-                      children: ['ALL', 'R1', 'R2', 'R3', 'R4', 'R5'].map((k) {
+                      children: ['ALL', 'R1', 'R3', 'R4', 'R5'].map((k) {
                         final selected = _region == k;
                         final c = _regionColors[k] ?? AppColors.sumi;
                         final label = k == 'ALL'

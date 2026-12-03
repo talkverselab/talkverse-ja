@@ -1,6 +1,7 @@
 {
  "id": "r0_travel_a3",
  "region": "R0",
+ "free": true,
  "island": "travel",
  "kind": "short",
  "draft": true,

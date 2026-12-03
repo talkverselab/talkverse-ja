@@ -1,5 +1,6 @@
 {
  "region": "R0",
+ "free": true,
  "island": "culture",
  "draft": true,
  "flags": [],
