@@ -8,7 +8,7 @@
 - 옛 검사기 `check_dialogues.py` 는 새 편에 옛 규칙 오류(채팅 표현 없음 등)를 냄 — 새 편 기준은 `tools/drafts/level_check.py`.
 - 빌드: 안드 **165** https://apps.talkverse.uk/Ultzu/950 · iOS **2612032011**. (Zealot 164 는 CI 를 기다리지 않고 올라간 옛 APK — `zealot_push.sh --ci` 는 CI 끝을 기다리지 않는다, `gh run list` 로 끝난 것을 보고 올릴 것.)
 - 서버 원고 올리기(`script_publish.py --publish`, 새 114편 + 화면 문구)는 20:10 에 시작했으나 여러 세션이 한꺼번에 올려 느림 — 끝났는지 `python3 tools/script_publish.py`(바뀜 0 이면 끝)로 확인.
-- 음성: 새 114편 1,298턴 × 남녀 = 2,596줄을 `~/talkverse/train/moss_pending/ja.tsv` 에 표시(만들지 않음, 앱은 기기 음성). 옛 103줄은 아직 이 목록에 없음 — 넣을 것.
+- 음성: 새 114편 1,298턴 × 남녀 = 2,596줄을 `~/talkverse/train/moss_pending/ja.tsv` 에 표시(만들지 않음, 앱은 기기 음성). 옛 회화에서 녹음이 없는 233줄(130턴: 남 125 · 여 108, 서버 음성 목록과 대조)도 넣음(까닭 칸은 모두 low 로 적음 — new·redo 구분은 안 함). 목록 합계 2,829줄.
 - 기록: `~/talkverse/CONV_DONE.tsv`·`BUILD_DONE.tsv` 에 ja 한 줄씩. 사용자 알림(PushNotification)은 이제 보내지 않음(uk 53757f4b), 진행률 페이지 「지금 상태」 두 줄을 고친다.
 
 **멈춘 지점(2026-12-03 밤, 사용자 「언어세션에 지금 하던 작업 다 멈추고」 — uk 경유). 다음 지시가 올 때까지 새 작업·에이전트·빌드·올리기를 시작하지 않는다.**
