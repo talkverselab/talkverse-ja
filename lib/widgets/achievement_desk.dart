@@ -215,7 +215,7 @@ class _WeekDots extends StatelessWidget {
                   margin: const EdgeInsets.symmetric(horizontal: 3),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: n > 0 ? AppColors.beni.withValues(alpha: 0.14) : AppColors.washi, border: Border.all(color: n > 0 ? AppColors.beni : AppColors.line), borderRadius: BorderRadius.circular(8)),
-                  child: Text(tr(names[DateTime.parse(d).weekday - 1]), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                  child: Text(DateTime.parse(d).weekday == 7 && !AppLangPrefs.isKo ? tr('일요일(줄임)') : tr(names[DateTime.parse(d).weekday - 1]), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                 ),
                 const SizedBox(height: 3),
                 Text(n > 0 ? trf('{0}편', [n]) : ' ', style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: AppColors.beni)),

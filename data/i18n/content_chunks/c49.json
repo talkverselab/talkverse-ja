@@ -1,0 +1,1602 @@
+[
+{
+"ko": "판목 판",
+"area": "kanji"
+},
+{
+"ko": "뿔 각",
+"area": "kanji"
+},
+{
+"ko": "덜다덜 손",
+"area": "kanji"
+},
+{
+"ko": "모을 모",
+"area": "kanji"
+},
+{
+"ko": "부처 불",
+"area": "kanji"
+},
+{
+"ko": "길쌈할 적",
+"area": "kanji"
+},
+{
+"ko": "쌓을 축",
+"area": "kanji"
+},
+{
+"ko": "섞을 혼",
+"area": "kanji"
+},
+{
+"ko": "오를 승",
+"area": "kanji"
+},
+{
+"ko": "따뜻할 온",
+"area": "kanji"
+},
+{
+"ko": "곳집 고",
+"area": "kanji"
+},
+{
+"ko": "새길 간",
+"area": "kanji"
+},
+{
+"ko": "베 포",
+"area": "kanji"
+},
+{
+"ko": "집 우",
+"area": "kanji"
+},
+{
+"ko": "클 거",
+"area": "kanji"
+},
+{
+"ko": "우레 진",
+"area": "kanji"
+},
+{
+"ko": "낱 매",
+"area": "kanji"
+},
+{
+"ko": "겹칠 복",
+"area": "kanji"
+},
+{
+"ko": "우편/역참 우",
+"area": "kanji"
+},
+{
+"ko": "영화로울 영",
+"area": "kanji"
+},
+{
+"ko": "패 찰",
+"area": "kanji"
+},
+{
+"ko": "뼈 골",
+"area": "kanji"
+},
+{
+"ko": "기울 경",
+"area": "kanji"
+},
+{
+"ko": "머무를 주",
+"area": "kanji"
+},
+{
+"ko": "글 장",
+"area": "kanji"
+},
+{
+"ko": "법 률",
+"area": "kanji"
+},
+{
+"ko": "줄 증",
+"area": "kanji"
+},
+{
+"ko": "엷을 박",
+"area": "kanji"
+},
+{
+"ko": "무리 군",
+"area": "kanji"
+},
+{
+"ko": "두 쌍",
+"area": "kanji"
+},
+{
+"ko": "순수할 순",
+"area": "kanji"
+},
+{
+"ko": "다음날 익",
+"area": "kanji"
+},
+{
+"ko": "쾌할 쾌",
+"area": "kanji"
+},
+{
+"ko": "조각 편",
+"area": "kanji"
+},
+{
+"ko": "공경할 경",
+"area": "kanji"
+},
+{
+"ko": "고기 잡을 어",
+"area": "kanji"
+},
+{
+"ko": "거칠 황",
+"area": "kanji"
+},
+{
+"ko": "쌓을 저",
+"area": "kanji"
+},
+{
+"ko": "굳을 경",
+"area": "kanji"
+},
+{
+"ko": "기둥 주",
+"area": "kanji"
+},
+{
+"ko": "제사 제",
+"area": "kanji"
+},
+{
+"ko": "자루 대",
+"area": "kanji"
+},
+{
+"ko": "붓 필",
+"area": "kanji"
+},
+{
+"ko": "목욕할 욕",
+"area": "kanji"
+},
+{
+"ko": "봉할 봉",
+"area": "kanji"
+},
+{
+"ko": "모래 사",
+"area": "kanji"
+},
+{
+"ko": "소금 염",
+"area": "kanji"
+},
+{
+"ko": "어질 현",
+"area": "kanji"
+},
+{
+"ko": "조 조",
+"area": "kanji"
+},
+{
+"ko": "털 모",
+"area": "kanji"
+},
+{
+"ko": "높을 존",
+"area": "kanji"
+},
+{
+"ko": "빌 축",
+"area": "kanji"
+},
+{
+"ko": "부드러울 유",
+"area": "kanji"
+},
+{
+"ko": "옷 의",
+"area": "kanji"
+},
+{
+"ko": "어깨 견",
+"area": "kanji"
+},
+{
+"ko": "어릴 유",
+"area": "kanji"
+},
+{
+"ko": "신하 신",
+"area": "kanji"
+},
+{
+"ko": "얕을 천",
+"area": "kanji"
+},
+{
+"ko": "구름 운",
+"area": "kanji"
+},
+{
+"ko": "팔 굴",
+"area": "kanji"
+},
+{
+"ko": "가라앉을 침",
+"area": "kanji"
+},
+{
+"ko": "얼 동",
+"area": "kanji"
+},
+{
+"ko": "젖 유",
+"area": "kanji"
+},
+{
+"ko": "붉을 홍",
+"area": "kanji"
+},
+{
+"ko": "들 교",
+"area": "kanji"
+},
+{
+"ko": "허리 요",
+"area": "kanji"
+},
+{
+"ko": "책 책",
+"area": "kanji"
+},
+{
+"ko": "기계 계",
+"area": "kanji"
+},
+{
+"ko": "호수 호",
+"area": "kanji"
+},
+{
+"ko": "먹을 끽",
+"area": "kanji"
+},
+{
+"ko": "방패 간",
+"area": "kanji"
+},
+{
+"ko": "벌레 충",
+"area": "kanji"
+},
+{
+"ko": "인쇄할 쇄",
+"area": "kanji"
+},
+{
+"ko": "끓일 탕",
+"area": "kanji"
+},
+{
+"ko": "쇳돌 광",
+"area": "kanji"
+},
+{
+"ko": "짝 필",
+"area": "kanji"
+},
+{
+"ko": "날카로울 예",
+"area": "kanji"
+},
+{
+"ko": "가지 지",
+"area": "kanji"
+},
+{
+"ko": "집 헌",
+"area": "kanji"
+},
+{
+"ko": "부르짖을 규",
+"area": "kanji"
+},
+{
+"ko": "절 배",
+"area": "kanji"
+},
+{
+"ko": "얼음 빙",
+"area": "kanji"
+},
+{
+"ko": "빌 기",
+"area": "kanji"
+},
+{
+"ko": "가루 분",
+"area": "kanji"
+},
+{
+"ko": "솜 면",
+"area": "kanji"
+},
+{
+"ko": "땀 한",
+"area": "kanji"
+},
+{
+"ko": "젖을/축축할 습",
+"area": "kanji"
+},
+{
+"ko": "부를 소",
+"area": "kanji"
+},
+{
+"ko": "두레박 관",
+"area": "kanji"
+},
+{
+"ko": "외짝 척",
+"area": "kanji"
+},
+{
+"ko": "기름 지",
+"area": "kanji"
+},
+{
+"ko": "찔 증",
+"area": "kanji"
+},
+{
+"ko": "살 기",
+"area": "kanji"
+},
+{
+"ko": "밭 갈 경",
+"area": "kanji"
+},
+{
+"ko": "무딜 둔",
+"area": "kanji"
+},
+{
+"ko": "모퉁이 우",
+"area": "kanji"
+},
+{
+"ko": "등 등",
+"area": "kanji"
+},
+{
+"ko": "갈 마",
+"area": "kanji"
+},
+{
+"ko": "보리 맥",
+"area": "kanji"
+},
+{
+"ko": "성 성",
+"area": "kanji"
+},
+{
+"ko": "대통 통",
+"area": "kanji"
+},
+{
+"ko": "낟알 립",
+"area": "kanji"
+},
+{
+"ko": "위장 위",
+"area": "kanji"
+},
+{
+"ko": "거듭 첩",
+"area": "kanji"
+},
+{
+"ko": "책상 궤",
+"area": "kanji"
+},
+{
+"ko": "살갗 부",
+"area": "kanji"
+},
+{
+"ko": "씻을 탁",
+"area": "kanji"
+},
+{
+"ko": "탑 탑",
+"area": "kanji"
+},
+{
+"ko": "끓을 비",
+"area": "kanji"
+},
+{
+"ko": "과자 과",
+"area": "kanji"
+},
+{
+"ko": "모자 모",
+"area": "kanji"
+},
+{
+"ko": "마를 고",
+"area": "kanji"
+},
+{
+"ko": "서늘할 량",
+"area": "kanji"
+},
+{
+"ko": "배 주",
+"area": "kanji"
+},
+{
+"ko": "조개 패",
+"area": "kanji"
+},
+{
+"ko": "부호 부",
+"area": "kanji"
+},
+{
+"ko": "미울 증",
+"area": "kanji"
+},
+{
+"ko": "그릇 명",
+"area": "kanji"
+},
+{
+"ko": "즐길 긍",
+"area": "kanji"
+},
+{
+"ko": "마를 조",
+"area": "kanji"
+},
+{
+"ko": "가축 축",
+"area": "kanji"
+},
+{
+"ko": "낄 협",
+"area": "kanji"
+},
+{
+"ko": "흐릴 담",
+"area": "kanji"
+},
+{
+"ko": "물방울 적",
+"area": "kanji"
+},
+{
+"ko": "싫어하다",
+"area": "kanji"
+},
+{
+"ko": "쇠 불릴 주",
+"area": "kanji"
+},
+{
+"ko": "주조하다",
+"area": "kanji"
+},
+{
+"ko": "종·하인",
+"area": "kanji"
+},
+{
+"ko": "나 (남성 1인칭)",
+"area": "kanji"
+},
+{
+"ko": "자루·손잡이",
+"area": "kanji"
+},
+{
+"ko": "무늬·성품",
+"area": "kanji"
+},
+{
+"ko": "특히 (殊に)",
+"area": "kanji"
+},
+{
+"ko": "스치다",
+"area": "kanji"
+},
+{
+"ko": "맺다·묶다",
+"area": "kanji"
+},
+{
+"ko": "(머리를) 묶다",
+"area": "kanji"
+},
+{
+"ko": "펴다·붙이다",
+"area": "kanji"
+},
+{
+"ko": "나의·우리의",
+"area": "kanji"
+},
+{
+"ko": "벌일 라",
+"area": "kanji"
+},
+{
+"ko": "솟다·샘솟다",
+"area": "kanji"
+},
+{
+"ko": "취하다",
+"area": "kanji"
+},
+{
+"ko": "사슴",
+"area": "kanji"
+},
+{
+"ko": "등나무 등",
+"area": "kanji"
+},
+{
+"ko": "등나무",
+"area": "kanji"
+},
+{
+"ko": "둥지",
+"area": "kanji"
+},
+{
+"ko": "사내 랑",
+"area": "kanji"
+},
+{
+"ko": "면하다",
+"area": "kanji"
+},
+{
+"ko": "하다 (겸양)",
+"area": "kanji"
+},
+{
+"ko": "이유/까닭",
+"area": "kanji"
+},
+{
+"ko": "운 운",
+"area": "kanji"
+},
+{
+"ko": "성씨/가문",
+"area": "kanji"
+},
+{
+"ko": "곁들이다",
+"area": "kanji"
+},
+{
+"ko": "관여하다",
+"area": "kanji"
+},
+{
+"ko": "맡다/받다",
+"area": "kanji"
+},
+{
+"ko": "상처",
+"area": "kanji"
+},
+{
+"ko": "아프다/상하다",
+"area": "kanji"
+},
+{
+"ko": "거리/시가",
+"area": "kanji"
+},
+{
+"ko": "부응하다",
+"area": "kanji"
+},
+{
+"ko": "우물 정",
+"area": "kanji"
+},
+{
+"ko": "숨다",
+"area": "kanji"
+},
+{
+"ko": "도울 호",
+"area": "kanji"
+},
+{
+"ko": "도울 좌",
+"area": "kanji"
+},
+{
+"ko": "이웃·옆",
+"area": "kanji"
+},
+{
+"ko": "칼",
+"area": "kanji"
+},
+{
+"ko": "대포 포",
+"area": "kanji"
+},
+{
+"ko": "(사진) 찍다",
+"area": "kanji"
+},
+{
+"ko": "구하다",
+"area": "kanji"
+},
+{
+"ko": "입 다물다",
+"area": "kanji"
+},
+{
+"ko": "벚꽃",
+"area": "kanji"
+},
+{
+"ko": "간사함",
+"area": "kanji"
+},
+{
+"ko": "내려주다",
+"area": "kanji"
+},
+{
+"ko": "이르다",
+"area": "kanji"
+},
+{
+"ko": "마디 촌",
+"area": "kanji"
+},
+{
+"ko": "그리워하다·따르다",
+"area": "kanji"
+},
+{
+"ko": "분별할 변",
+"area": "kanji"
+},
+{
+"ko": "어리석음",
+"area": "kanji"
+},
+{
+"ko": "수상하다",
+"area": "kanji"
+},
+{
+"ko": "귀하다",
+"area": "kanji"
+},
+{
+"ko": "권유하다",
+"area": "kanji"
+},
+{
+"ko": "쏘다·치다",
+"area": "kanji"
+},
+{
+"ko": "뱀 사",
+"area": "kanji"
+},
+{
+"ko": "뱀띠",
+"area": "kanji"
+},
+{
+"ko": "갈피 못 잡다",
+"area": "kanji"
+},
+{
+"ko": "위함·때문",
+"area": "kanji"
+},
+{
+"ko": "겪다·당하다",
+"area": "kanji"
+},
+{
+"ko": "강 강",
+"area": "kanji"
+},
+{
+"ko": "후미·강",
+"area": "kanji"
+},
+{
+"ko": "낚다",
+"area": "kanji"
+},
+{
+"ko": "날 상",
+"area": "kanji"
+},
+{
+"ko": "날아오르다",
+"area": "kanji"
+},
+{
+"ko": "~의 (고어)",
+"area": "kanji"
+},
+{
+"ko": "맑을 아",
+"area": "kanji"
+},
+{
+"ko": "후회하다",
+"area": "kanji"
+},
+{
+"ko": "분하다",
+"area": "kanji"
+},
+{
+"ko": "빼어나다",
+"area": "kanji"
+},
+{
+"ko": "매 응",
+"area": "kanji"
+},
+{
+"ko": "빼앗다",
+"area": "kanji"
+},
+{
+"ko": "깔다",
+"area": "kanji"
+},
+{
+"ko": "슬퍼할 도",
+"area": "kanji"
+},
+{
+"ko": "애도하다",
+"area": "kanji"
+},
+{
+"ko": "장사지내다",
+"area": "kanji"
+},
+{
+"ko": "깨닫다",
+"area": "kanji"
+},
+{
+"ko": "그리다",
+"area": "kanji"
+},
+{
+"ko": "꿰뚫다",
+"area": "kanji"
+},
+{
+"ko": "몸짓·~하는 척",
+"area": "kanji"
+},
+{
+"ko": "부서지다",
+"area": "kanji"
+},
+{
+"ko": "떠들다",
+"area": "kanji"
+},
+{
+"ko": "질리다",
+"area": "kanji"
+},
+{
+"ko": "배 리",
+"area": "kanji"
+},
+{
+"ko": "배(과일)",
+"area": "kanji"
+},
+{
+"ko": "그림자",
+"area": "kanji"
+},
+{
+"ko": "깜빡이다",
+"area": "kanji"
+},
+{
+"ko": "부드러울 손",
+"area": "kanji"
+},
+{
+"ko": "팔괘의 하나",
+"area": "kanji"
+},
+{
+"ko": "쓸쓸하다",
+"area": "kanji"
+},
+{
+"ko": "자세하다",
+"area": "kanji"
+},
+{
+"ko": "때리다",
+"area": "kanji"
+},
+{
+"ko": "말 두",
+"area": "kanji"
+},
+{
+"ko": "삼(식물)",
+"area": "kanji"
+},
+{
+"ko": "그릇",
+"area": "kanji"
+},
+{
+"ko": "새기다",
+"area": "kanji"
+},
+{
+"ko": "뜻·포부",
+"area": "kanji"
+},
+{
+"ko": "뜻을 두다",
+"area": "kanji"
+},
+{
+"ko": "복숭아 도",
+"area": "kanji"
+},
+{
+"ko": "신령 령",
+"area": "kanji"
+},
+{
+"ko": "영혼",
+"area": "kanji"
+},
+{
+"ko": "본뜰 모",
+"area": "kanji"
+},
+{
+"ko": "옥소리 령",
+"area": "kanji"
+},
+{
+"ko": "짬·한가함",
+"area": "kanji"
+},
+{
+"ko": "집 저",
+"area": "kanji"
+},
+{
+"ko": "끝·가장자리",
+"area": "kanji"
+},
+{
+"ko": "담장",
+"area": "kanji"
+},
+{
+"ko": "녹나무 남",
+"area": "kanji"
+},
+{
+"ko": "녹나무",
+"area": "kanji"
+},
+{
+"ko": "엄하다",
+"area": "kanji"
+},
+{
+"ko": "덮치다",
+"area": "kanji"
+},
+{
+"ko": "진심",
+"area": "kanji"
+},
+{
+"ko": "거문고·고토",
+"area": "kanji"
+},
+{
+"ko": "북",
+"area": "kanji"
+},
+{
+"ko": "아름다울 가",
+"area": "kanji"
+},
+{
+"ko": "언약하다",
+"area": "kanji"
+},
+{
+"ko": "불쌍함·애처로움",
+"area": "kanji"
+},
+{
+"ko": "납부하다",
+"area": "kanji"
+},
+{
+"ko": "튼튼함",
+"area": "kanji"
+},
+{
+"ko": "베옷 갈",
+"area": "kanji"
+},
+{
+"ko": "모실 배",
+"area": "kanji"
+},
+{
+"ko": "밟을 리",
+"area": "kanji"
+},
+{
+"ko": "신다",
+"area": "kanji"
+},
+{
+"ko": "일어나다",
+"area": "kanji"
+},
+{
+"ko": "무늬 문",
+"area": "kanji"
+},
+{
+"ko": "무덤 총",
+"area": "kanji"
+},
+{
+"ko": "무덤·둔덕",
+"area": "kanji"
+},
+{
+"ko": "一厘 (단위)",
+"area": "kanji"
+},
+{
+"ko": "정탐할 정",
+"area": "kanji"
+},
+{
+"ko": "치다·무찌르다",
+"area": "kanji"
+},
+{
+"ko": "향풀 훈",
+"area": "kanji"
+},
+{
+"ko": "호소하다·고소하다",
+"area": "kanji"
+},
+{
+"ko": "그늘·뒤",
+"area": "kanji"
+},
+{
+"ko": "갈 지",
+"area": "kanji"
+},
+{
+"ko": "어조사 (이름에 사용)",
+"area": "kanji"
+},
+{
+"ko": "맡다·관장하다",
+"area": "kanji"
+},
+{
+"ko": "돈을 벌다",
+"area": "kanji"
+},
+{
+"ko": "사나울 맹",
+"area": "kanji"
+},
+{
+"ko": "신부·며느리",
+"area": "kanji"
+},
+{
+"ko": "시집가다",
+"area": "kanji"
+},
+{
+"ko": "우산",
+"area": "kanji"
+},
+{
+"ko": "귤 귤",
+"area": "kanji"
+},
+{
+"ko": "홍귤나무",
+"area": "kanji"
+},
+{
+"ko": "따르다",
+"area": "kanji"
+},
+{
+"ko": "난초 란",
+"area": "kanji"
+},
+{
+"ko": "(악기를) 치다·연주하다",
+"area": "kanji"
+},
+{
+"ko": "튀다",
+"area": "kanji"
+},
+{
+"ko": "총알",
+"area": "kanji"
+},
+{
+"ko": "재판하다",
+"area": "kanji"
+},
+{
+"ko": "(옷감을) 마르다",
+"area": "kanji"
+},
+{
+"ko": "거칠다",
+"area": "kanji"
+},
+{
+"ko": "순박할 순",
+"area": "kanji"
+},
+{
+"ko": "견디다",
+"area": "kanji"
+},
+{
+"ko": "다루다·취급하다",
+"area": "kanji"
+},
+{
+"ko": "어조사 야",
+"area": "kanji"
+},
+{
+"ko": "인륜 륜",
+"area": "kanji"
+},
+{
+"ko": "언덕 아",
+"area": "kanji"
+},
+{
+"ko": "미치다·이르다",
+"area": "kanji"
+},
+{
+"ko": "삶다·조리다",
+"area": "kanji"
+},
+{
+"ko": "품",
+"area": "kanji"
+},
+{
+"ko": "도깨비·귀신",
+"area": "kanji"
+},
+{
+"ko": "검",
+"area": "kanji"
+},
+{
+"ko": "버들 류",
+"area": "kanji"
+},
+{
+"ko": "버드나무",
+"area": "kanji"
+},
+{
+"ko": "이 시",
+"area": "kanji"
+},
+{
+"ko": "차라리",
+"area": "kanji"
+},
+{
+"ko": "위협하다",
+"area": "kanji"
+},
+{
+"ko": "잇다·계승하다",
+"area": "kanji"
+},
+{
+"ko": "모종",
+"area": "kanji"
+},
+{
+"ko": "기이할 기",
+"area": "kanji"
+},
+{
+"ko": "정취·취지",
+"area": "kanji"
+},
+{
+"ko": "송이",
+"area": "kanji"
+},
+{
+"ko": "어질 인",
+"area": "kanji"
+},
+{
+"ko": "무리 조",
+"area": "kanji"
+},
+{
+"ko": "아침해 욱",
+"area": "kanji"
+},
+{
+"ko": "아침 해",
+"area": "kanji"
+},
+{
+"ko": "버릇",
+"area": "kanji"
+},
+{
+"ko": "감다·되풀이하다",
+"area": "kanji"
+},
+{
+"ko": "권할 유",
+"area": "kanji"
+},
+{
+"ko": "인명에 사용",
+"area": "kanji"
+},
+{
+"ko": "어조사 재",
+"area": "kanji"
+},
+{
+"ko": "미륵 미",
+"area": "kanji"
+},
+{
+"ko": "쥐다",
+"area": "kanji"
+},
+{
+"ko": "몰다",
+"area": "kanji"
+},
+{
+"ko": "공격하다",
+"area": "kanji"
+},
+{
+"ko": "유지하다",
+"area": "kanji"
+},
+{
+"ko": "미치다",
+"area": "kanji"
+},
+{
+"ko": "아득하다",
+"area": "kanji"
+},
+{
+"ko": "달아날 일",
+"area": "kanji"
+},
+{
+"ko": "베풀다",
+"area": "kanji"
+},
+{
+"ko": "아이밸 신",
+"area": "kanji"
+},
+{
+"ko": "놈·녀석",
+"area": "kanji"
+},
+{
+"ko": "타다·눋다",
+"area": "kanji"
+},
+{
+"ko": "초조해하다",
+"area": "kanji"
+},
+{
+"ko": "자기 자신",
+"area": "kanji"
+},
+{
+"ko": "후릴 괴",
+"area": "kanji"
+},
+{
+"ko": "집중시키다",
+"area": "kanji"
+},
+{
+"ko": "보라색",
+"area": "kanji"
+},
+{
+"ko": "박달나무 단",
+"area": "kanji"
+},
+{
+"ko": "조종하다",
+"area": "kanji"
+},
+{
+"ko": "지조",
+"area": "kanji"
+},
+{
+"ko": "찢어지다",
+"area": "kanji"
+},
+{
+"ko": "넋·영혼",
+"area": "kanji"
+},
+{
+"ko": "동경하다",
+"area": "kanji"
+},
+{
+"ko": "자랑하다",
+"area": "kanji"
+},
+{
+"ko": "서옥 규",
+"area": "kanji"
+},
+{
+"ko": "공손할 공",
+"area": "kanji"
+},
+{
+"ko": "공손하다",
+"area": "kanji"
+},
+{
+"ko": "취임하다·오르다",
+"area": "kanji"
+},
+{
+"ko": "상거할 거",
+"area": "kanji"
+},
+{
+"ko": "가래나무 재",
+"area": "kanji"
+},
+{
+"ko": "가래나무",
+"area": "kanji"
+},
+{
+"ko": "문짝",
+"area": "kanji"
+},
+{
+"ko": "토하다·내뱉다",
+"area": "kanji"
+},
+{
+"ko": "어찌 내",
+"area": "kanji"
+},
+{
+"ko": "아끼다",
+"area": "kanji"
+},
+{
+"ko": "거느릴 통",
+"area": "kanji"
+},
+{
+"ko": "꾀 책",
+"area": "kanji"
+},
+{
+"ko": "터 기",
+"area": "kanji"
+},
+{
+"ko": "끌 제",
+"area": "kanji"
+},
+{
+"ko": "들 거",
+"area": "kanji"
+},
+{
+"ko": "못 택",
+"area": "kanji"
+},
+{
+"ko": "펼 전",
+"area": "kanji"
+},
+{
+"ko": "고울 선",
+"area": "kanji"
+},
+{
+"ko": "줄기 간",
+"area": "kanji"
+},
+{
+"ko": "홀로 독",
+"area": "kanji"
+},
+{
+"ko": "집 궁",
+"area": "kanji"
+},
+{
+"ko": "헤아릴 률",
+"area": "kanji"
+},
+{
+"ko": "지킬 위",
+"area": "kanji"
+},
+{
+"ko": "고리 환",
+"area": "kanji"
+},
+{
+"ko": "살필 심",
+"area": "kanji"
+},
+{
+"ko": "그루 주",
+"area": "kanji"
+},
+{
+"ko": "누각 각",
+"area": "kanji"
+},
+{
+"ko": "무리 중",
+"area": "kanji"
+},
+{
+"ko": "평할 평",
+"area": "kanji"
+},
+{
+"ko": "소나무 송",
+"area": "kanji"
+},
+{
+"ko": "씨 핵",
+"area": "kanji"
+},
+{
+"ko": "가지런할 정",
+"area": "kanji"
+},
+{
+"ko": "녹을 융",
+"area": "kanji"
+},
+{
+"ko": "지을 제",
+"area": "kanji"
+},
+{
+"ko": "표 표",
+"area": "kanji"
+},
+{
+"ko": "밀 추",
+"area": "kanji"
+},
+{
+"ko": "험할 기",
+"area": "kanji"
+},
+{
+"ko": "재촉할 최",
+"area": "kanji"
+},
+{
+"ko": "법 헌",
+"area": "kanji"
+},
+{
+"ko": "격할 격",
+"area": "kanji"
+},
+{
+"ko": "딸 적",
+"area": "kanji"
+},
+{
+"ko": "비평할 비",
+"area": "kanji"
+},
+{
+"ko": "맹세 맹",
+"area": "kanji"
+},
+{
+"ko": "닦을 수",
+"area": "kanji"
+},
+{
+"ko": "무리 대",
+"area": "kanji"
+},
+{
+"ko": "넓힐 확",
+"area": "kanji"
+},
+{
+"ko": "드릴/바칠 헌",
+"area": "kanji"
+},
+{
+"ko": "벼리 유",
+"area": "kanji"
+},
+{
+"ko": "물가 빈",
+"area": "kanji"
+},
+{
+"ko": "보루 루",
+"area": "kanji"
+},
+{
+"ko": "겨룰 항",
+"area": "kanji"
+},
+{
+"ko": "더할 익",
+"area": "kanji"
+},
+{
+"ko": "나타낼 표",
+"area": "kanji"
+},
+{
+"ko": "베풀 선",
+"area": "kanji"
+},
+{
+"ko": "밝을 소",
+"area": "kanji"
+},
+{
+"ko": "버릴/폐할 폐",
+"area": "kanji"
+},
+{
+"ko": "저 이",
+"area": "kanji"
+},
+{
+"ko": "벗 료",
+"area": "kanji"
+},
+{
+"ko": "성할 성",
+"area": "kanji"
+},
+{
+"ko": "임금 황",
+"area": "kanji"
+},
+{
+"ko": "임할 림",
+"area": "kanji"
+},
+{
+"ko": "밟을 답",
+"area": "kanji"
+},
+{
+"ko": "빚 채",
+"area": "kanji"
+},
+{
+"ko": "비롯할 창",
+"area": "kanji"
+},
+{
+"ko": "막을 장",
+"area": "kanji"
+},
+{
+"ko": "싸울 투",
+"area": "kanji"
+},
+{
+"ko": "편안할 강",
+"area": "kanji"
+},
+{
+"ko": "착할 선",
+"area": "kanji"
+},
+{
+"ko": "핍박할/닥칠 박",
+"area": "kanji"
+},
+{
+"ko": "무너질 붕",
+"area": "kanji"
+}
+]
