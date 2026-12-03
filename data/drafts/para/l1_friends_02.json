@@ -1,0 +1,240 @@
+{
+ "id": "l1_friends_02",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "making_plans"
+ ],
+ "title": "5분만 더",
+ "emoji": "⏰",
+ "scene": "역 앞에서 기다리는데 늦는 켄에게 메시지를 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "今どこ？",
+   "kana": "いまどこ？",
+   "ko": "지금 어디야?",
+   "when": "기다리다가 상대 위치를 물을 때",
+   "in_text": true
+  },
+  {
+   "ja": "もうすぐ着く",
+   "kana": "もうすぐつく",
+   "ko": "곧 도착해",
+   "when": "늦은 사람이 단골로 하는 말",
+   "in_text": true
+  },
+  {
+   "ja": "じゃん",
+   "kana": "じゃん",
+   "ko": "~잖아",
+   "when": "상대가 한 말을 되짚어 따질 때",
+   "in_text": true
+  },
+  {
+   "ja": "本当だって",
+   "kana": "ほんとうだって",
+   "ko": "진짜라니까",
+   "when": "안 믿어 주는 상대에게",
+   "in_text": true
+  },
+  {
+   "ja": "うそ！",
+   "kana": "うそ！",
+   "ko": "헐! 말도 안 돼",
+   "when": "깜짝 놀랐을 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "ねえ、今どこにいるの？",
+   "kana": "ねえ、いまどこにいるの？",
+   "ko": "야, 지금 어디야?",
+   "emotion": "annoyed",
+   "dict": true,
+   "para": [
+    {
+     "ja": "ねえ、いまどこにいるの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ねえ、いまどこ？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ねえ、今どこ？",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "ごめん、もうすぐ着くよ。",
+   "kana": "ごめん、もうすぐつくよ。",
+   "ko": "미안, 거의 다 왔어.",
+   "emotion": "polite",
+   "para": [
+    {
+     "ja": "ごめん、もうすぐ着くよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ごめん、もうすぐ行くね。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ごめん、もうすぐ着く。",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "「もうすぐ」って、あとどのくらい？",
+   "kana": "「もうすぐ」って、あとどのくらい？",
+   "ko": "\"거의\"가 얼마나인데?",
+   "emotion": "tsukkomi",
+   "para": [
+    {
+     "ja": "「もうすぐ」って、あとどのくらい？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "「もうすぐ」って、あと何分？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "「もうすぐ」ってどのくらい？",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "ほんとにすぐだって。",
+   "kana": "ほんとにすぐだって。",
+   "ko": "금방이라니까.",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "ほんとにすぐだって。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "もうすぐ着くから。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "すぐだって。",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "さっきもそう言ったじゃん。",
+   "kana": "さっきもそういったじゃん。",
+   "ko": "아까도 그 소리 했잖아.",
+   "emotion": "annoyed",
+   "dict": true,
+   "para": [
+    {
+     "ja": "さっきも同じこと言ったよね。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "さっきもそう言ったでしょ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "さっきもそう言ったじゃん。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "本当だって。てか、後ろにいるよ。",
+   "kana": "ほんとうだって。てか、うしろにいるよ。",
+   "ko": "진짜라니까. 근데 뒤 봐.",
+   "emotion": "teasing",
+   "para": [
+    {
+     "ja": "ほんとうだよ。あ、後ろ見て。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ほんとうだって。てか、後ろにいるよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "本当だって。てか、後ろ。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "えっ、うそ！いつ来たの？",
+   "kana": "えっ、うそ！いつきたの？",
+   "ko": "헐, 뭐야! 언제부터 있었어?",
+   "emotion": "surprised",
+   "para": [
+    {
+     "ja": "えっ、うそ！いつ来たの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "えっ、びっくりした！いつからいたの？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "えっ、うそ！いつからいたの？",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "10分前からいたよ。",
+   "kana": "10ぷんまえからいたよ。",
+   "ko": "10분 전부터.",
+   "emotion": "amused",
+   "para": [
+    {
+     "ja": "10分前からいたよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "10分前には着いてたよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "十分前から。",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}

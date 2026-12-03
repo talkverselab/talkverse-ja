@@ -54,6 +54,8 @@ if __name__ == '__main__':
     while True:
         todo = [p for p in paths(args) if not os.path.exists(f"{OUT}/{os.path.basename(p)}")]
         for p in todo:
+            if os.path.exists(f'{OUT}/STOP'):   # 차례 기다리기(uk 12-03): 보내 놓은 편만 받고 멈춤
+                break
             one(p)
         if '--watch' not in sys.argv or os.path.exists(f'{OUT}/STOP'):
             break

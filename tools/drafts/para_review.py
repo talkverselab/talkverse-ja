@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """젬마 변형 1차 자동 검토 → data/drafts/para/<편id>.json (원문 + 턴마다 변형과 판정).
   ~/.venvs/ja-corpus/bin/python tools/drafts/para_review.py [편id...]   (없으면 받은 것 전부)
-버리는 조건: 한글·로마자 섞임, {name} 빠짐/추가, 원문과 같은 문장, 말투 바뀜(です・ます 유무), 레벨 밖 낱말이 원문보다 2개 넘게 늘어남, 빈 문장.
+버리는 조건: 한글·로마자 섞임, {name} 빠짐/추가, 말투 바뀜(です・ます 유무), 레벨 밖 낱말이 원문보다 2개 넘게 늘어남, 빈 문장.
 본문 = 젬마 문장(uk 12-03 정정 5821c62c): 통과한 첫 변형을 턴 `ja` 로 쓰고 Claude 밑글은 `base` 에 둔다. 통과한 변형이 없는 줄만 밑글 그대로 + `src: "claude"`.
+레벨 밖 낱말을 썼거나 핵심 표현·구간 낱말이 빠진 변형은 Claude 가 젬마 문장 틀을 남기고 고쳐 data/drafts/fixes.json({편id:{턴:문장}})에 적으면 그것이 본문(src gemma+claude).
 `kana` 는 새 본문에서 다시 만든다(unidic 읽기, 히라가나). Claude 가 이 결과를 읽고 뜻·문법을 보고 조금 고치거나 버린다."""
 import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -10,12 +11,20 @@ import level_check as LC
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW, OUT = f'{R}/data/drafts/para_raw', f'{R}/data/drafts/para'; os.makedirs(OUT, exist_ok=True)
 POL = re.compile(r'(です|ます|でした|ました|ません|ましょう|ください|でしょう)')
+KFIX = [('日本語', 'にほんご'), ('誕生日', 'たんじょうび'), ('何時', 'なんじ'), ('何か', 'なにか'), ('何も', 'なにも'), ('何が', 'なにが'), ('何を', 'なにを'),
+        ('何し', 'なにし'), ('何て', 'なんて'), ('何で', 'なんで'), ('何の', 'なんの'), ('何人', 'なんにん'), ('私', 'わたし'), ('明日', 'あした'), ('今日', 'きょう'),
+        ('昨日', 'きのう'), ('一人', 'ひとり'), ('二人', 'ふたり'), ('上手', 'じょうず'), ('下手', 'へた'), ('大人', 'おとな'), ('七時', 'しちじ'), ('十分', 'じゅっぷん'),
+        ('一日', 'いちにち'), ('お母さん', 'おかあさん'), ('お父さん', 'おとうさん'), ('お兄さん', 'おにいさん'), ('お姉さん', 'おねえさん'), ('辛い', 'からい'), ('本当', 'ほんとう')]
+hira = lambda s: ''.join(chr(ord(c) - 0x60) if 'ァ' <= c <= 'ヶ' else c for c in s)
+
+
 def kana(text):
-    out = []
-    for w in LC.T(re.sub(r'\{name\}', '\x00', text)):
-        k = 'あした' if w.surface == '明日' else w.feature.kana if w.feature.kana and w.feature.pos1 not in ('補助記号', '空白') and not re.fullmatch(r'[ァ-ヶー]+', w.surface) else w.surface
-        out.append(''.join(chr(ord(c) - 0x60) if 'ァ' <= c <= 'ヶ' and not re.fullmatch(r'[ァ-ヶー]+', w.surface) else c for c in k))
-    return ''.join(out).replace('\x00', '{name}')
+    """읽기(히라가나). 자주 틀리는 낱말은 KFIX 로 먼저 바꾼 뒤 unidic 읽기. 검토 때 한 번 더 본다."""
+    t = re.sub(r'\{name\}', '\x00', text)
+    for a, b in KFIX:
+        t = t.replace(a, b)
+    out = [w.surface if w.feature.pos1 in ('補助記号', '空白') or not w.feature.kana else w.feature.kana for w in LC.T(t)]
+    return hira(''.join(out)).replace('\x00', '{name}')
 
 
 norm = lambda s: re.sub(r'[\s、。！？!?…〜~ー]', '', s)
@@ -32,13 +41,15 @@ def judge(orig, p, end):
         return '다른 글자'
     if ('{name}' in orig) != ('{name}' in p):
         return '{name} 바뀜'
-    if norm(p) == norm(orig):
-        return '원문과 같음'
     if bool(POL.search(orig)) != bool(POL.search(p)):
         return '말투 바뀜'
     if len(outside(p, end) - outside(orig, end)) > 2:
         return '레벨 밖 낱말 늘어남'
     return ''
+
+
+FIXF = f'{R}/data/drafts/fixes.json'
+FIX = json.load(open(FIXF, encoding='utf-8')) if os.path.exists(FIXF) else {}
 
 
 def run(eid):
@@ -56,7 +67,10 @@ def run(eid):
         score = lambda x: (sum(k in norm(x) for k in keys), len(bw & {k for k, _ in LC.words(x)}))
         good = sorted([x['ja'] for x in t['para'] if x['ok']], key=lambda x: score(x), reverse=True)  # 핵심 표현 → 구간 낱말을 많이 남긴 변형 먼저(같으면 젬마 순서)
         t['base'] = t.get('base') or t['ja']
-        if good:
+        fx = FIX.get(eid, {}).get(str(t['num']))
+        if fx:   # 젬마 문장을 바탕으로 Claude 가 고친 것(uk 12-03 0428ae1a B) — 다시 젬마에 보내지 않음
+            t['ja'] = fx; t['kana'] = kana(fx); t['src'] = 'gemma+claude'
+        elif good:
             t['ja'] = good[0]; t['kana'] = kana(good[0]); t['src'] = 'gemma'
         else:
             t['src'] = 'claude'

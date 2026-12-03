@@ -1,0 +1,240 @@
+{
+ "id": "l1_friends_08",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "small_talk"
+ ],
+ "title": "역 앞의 고양이 귀",
+ "emoji": "🐱",
+ "scene": "역 앞에서 본 사람이 유카 같아서 물어본다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ユカ"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "さっき",
+   "kana": "さっき",
+   "ko": "아까",
+   "when": "조금 전 일을 말할 때",
+   "in_text": true
+  },
+  {
+   "ja": "人違いじゃない？",
+   "kana": "ひとちがいじゃない？",
+   "ko": "사람 잘못 본 거 아냐?",
+   "when": "시치미 뗄 때",
+   "in_text": true
+  },
+  {
+   "ja": "絶対",
+   "kana": "ぜったい",
+   "ko": "무조건·분명",
+   "when": "확신할 때",
+   "in_text": true
+  },
+  {
+   "ja": "やっぱり！",
+   "kana": "やっぱり！",
+   "ko": "역시!",
+   "when": "짐작이 맞았을 때",
+   "in_text": true
+  },
+  {
+   "ja": "誰にも言わないで",
+   "kana": "だれにもいわないで",
+   "ko": "아무한테도 말하지 마",
+   "when": "비밀로 해 달라고 할 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "ユカ、さっき駅前にいた？",
+   "kana": "ゆか、さっきえきまえにいた？",
+   "ko": "유카, 아까 역 앞에 있었어?",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "ユカ、さっき駅前にいた？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ユカ、さっき駅の前にいた？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ユカ、さっき駅前にいた？",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "え、いないよ。人違いじゃない？",
+   "kana": "え、いないよ。ひとちがいじゃない？",
+   "ko": "어? 없었는데. 사람 잘못 본 거 아냐?",
+   "emotion": "flustered",
+   "para": [
+    {
+     "ja": "え、いないよ。人違いじゃない？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "え、いなかったよ。別人じゃない？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "え、いないよ。人違いじゃない？",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "絶対ユカだったけどな。",
+   "kana": "ぜったいゆかだったけどな。",
+   "ko": "분명 유카였는데.",
+   "emotion": "teasing",
+   "para": [
+    {
+     "ja": "絶対ユカだったけどな。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "絶対ユカだと思ったけどな。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "絶対ユカだったけどな。",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "どんな人？",
+   "kana": "どんなひと？",
+   "ko": "어떤 사람인데?",
+   "emotion": "worried",
+   "dict": true,
+   "para": [
+    {
+     "ja": "どんな人？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "どんな格好してた？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "どんな人？",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "猫の耳つけて、走ってた。",
+   "kana": "ねこのみみつけて、はしってた。",
+   "ko": "고양이 귀 달고 뛰어가던데.",
+   "emotion": "amused",
+   "para": [
+    {
+     "ja": "猫の耳つけて、走ってた。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "猫耳をつけて、走ってたよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "猫の耳つけて、走ってた。",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "…それ、私。",
+   "kana": "…それ、わたし。",
+   "ko": "…그거 나야.",
+   "emotion": "shy",
+   "para": [
+    {
+     "ja": "…それ、私。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "…それ、私だよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "…それ、私。",
+   "src": "gemma"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "やっぱり！何してたの？",
+   "kana": "やっぱり！なにしてたの？",
+   "ko": "역시! 뭐 하고 있었어?",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "やっぱり！何してたの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "やっぱり！何をしていたの？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "やっぱり！何してたの？",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "お願い、誰にも言わないで。",
+   "kana": "おねがい、だれにもいわないで。",
+   "ko": "제발 아무한테도 말하지 마.",
+   "emotion": "flustered",
+   "dict": true,
+   "para": [
+    {
+     "ja": "お願い、誰にも言わないで。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "お願い、秘密にしてね。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "お願い、誰にも言わないで。",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}

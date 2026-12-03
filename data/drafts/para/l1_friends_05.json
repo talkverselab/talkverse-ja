@@ -1,0 +1,240 @@
+{
+ "id": "l1_friends_05",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "small_talk"
+ ],
+ "title": "읽씹 금지",
+ "emoji": "👀",
+ "scene": "메시지를 읽고 답이 없는 켄을 몰아붙인다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "既読スルー",
+   "kana": "きどくするー",
+   "ko": "읽씹",
+   "when": "읽고 답을 안 할 때",
+   "in_text": true
+  },
+  {
+   "ja": "ごめん、寝てた",
+   "kana": "ごめん、ねてた",
+   "ko": "미안, 자고 있었어",
+   "when": "답이 늦은 핑계 단골",
+   "in_text": true
+  },
+  {
+   "ja": "〜のに？",
+   "kana": "〜のに？",
+   "ko": "~인데?",
+   "when": "앞뒤가 안 맞는다고 따질 때",
+   "in_text": true
+  },
+  {
+   "ja": "だよね",
+   "kana": "だよね",
+   "ko": "그럴 줄 알았어",
+   "when": "예상대로일 때",
+   "in_text": true
+  },
+  {
+   "ja": "りょ",
+   "kana": "りょ",
+   "ko": "ㅇㅋ",
+   "when": "\"알았어\"를 줄인 채팅 말",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "ねえ、既読スルーしないでよ。",
+   "kana": "ねえ、きどくするーしないでよ。",
+   "ko": "야, 읽씹 좀 하지 마.",
+   "emotion": "annoyed",
+   "dict": true,
+   "para": [
+    {
+     "ja": "ねえ、返事してよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ねえ、無視しないで。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ねえ、既読スルーやめて。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "ごめん、寝てた。",
+   "kana": "ごめん、ねてた。",
+   "ko": "미안, 자고 있었어.",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "ごめん、寝てた。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ごめん、寝てたよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ごめん、寝てた。",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "読んだのに？",
+   "kana": "よんだのに？",
+   "ko": "읽음 표시 떠 있는데?",
+   "emotion": "tsukkomi",
+   "para": [
+    {
+     "ja": "読んだのに？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "既読だったのに？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "既読ついてるのに？",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "寝ながら見た。",
+   "kana": "ねながらみた。",
+   "ko": "…자면서 봤어.",
+   "emotion": "flustered",
+   "para": [
+    {
+     "ja": "寝ながら見た。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "寝ながら読んだ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "…寝ながら見た。",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "うそだ。何してたの？",
+   "kana": "うそだ。なにしてたの？",
+   "ko": "거짓말. 뭐 하고 있었는데?",
+   "emotion": "teasing",
+   "para": [
+    {
+     "ja": "うそだ。何してたの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ありえない。何してたの？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "うそでしょ。何してたの？",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "ゲーム。",
+   "kana": "げーむ。",
+   "ko": "게임.",
+   "emotion": "shy",
+   "dict": true,
+   "para": [
+    {
+     "ja": "ゲーム。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ゲームしてた。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ゲーム。",
+   "src": "gemma"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "だよね。今度一緒にやろうよ。",
+   "kana": "だよね。こんどいっしょにやろうよ。",
+   "ko": "그럴 줄 알았다. 다음에 같이 하자.",
+   "emotion": "cheerful",
+   "para": [
+    {
+     "ja": "そうだと思った。今度一緒にやろう。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "やっぱりね。今度一緒にやろうよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "だよね。今度一緒にやろう。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "りょ。でも俺、強いよ。",
+   "kana": "りょ。でもおれ、つよいよ。",
+   "ko": "ㅇㅋ. 근데 나 세다.",
+   "emotion": "amused",
+   "para": [
+    {
+     "ja": "りょ。でも俺、強いよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "いいよ。でも俺、強いからね。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "りょ。でも俺、強いよ。",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}

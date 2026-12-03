@@ -1,0 +1,240 @@
+{
+ "id": "l1_friends_04",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "making_plans"
+ ],
+ "title": "노래방 가는 진짜 이유",
+ "emoji": "🎤",
+ "scene": "유카가 노래방에 가자고 조르는데 이유가 수상하다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ユカ"
+ },
+ "register": "casual",
+ "twist": 5,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "〜行かない？",
+   "kana": "〜いかない？",
+   "ko": "~ 안 갈래?",
+   "when": "친구를 가볍게 꼬실 때",
+   "in_text": true
+  },
+  {
+   "ja": "ダメなんだよね",
+   "kana": "だめなんだよね",
+   "ko": "잘 못하거든",
+   "when": "못하는 걸 부드럽게 털어놓을 때",
+   "in_text": true
+  },
+  {
+   "ja": "私もだよ",
+   "kana": "わたしもだよ",
+   "ko": "나도 그래",
+   "when": "같은 처지라고 맞장구칠 때",
+   "in_text": true
+  },
+  {
+   "ja": "関係ないじゃん",
+   "kana": "かんけいないじゃん",
+   "ko": "상관없잖아",
+   "when": "엉뚱한 소리에 딴지 걸 때",
+   "in_text": true
+  },
+  {
+   "ja": "それな",
+   "kana": "それな",
+   "ko": "그니까",
+   "when": "맞는 말에 바로 동의할 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "明日カラオケ行かない？",
+   "kana": "あしたからおけいかない？",
+   "ko": "내일 노래방 안 갈래?",
+   "emotion": "cheerful",
+   "dict": true,
+   "para": [
+    {
+     "ja": "明日カラオケ行こうよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "明日カラオケ行かない？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "明日カラオケ行かない？",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "えー、歌はダメなんだよね。",
+   "kana": "えー、うたはだめなんだよね。",
+   "ko": "에이, 나 노래 잘 못하거든.",
+   "emotion": "shy",
+   "para": [
+    {
+     "ja": "えー、歌 못ないし。",
+     "ok": false,
+     "why": "다른 글자"
+    },
+    {
+     "ja": "えー、歌下手なんだよね。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "えー、歌うのダメなんだよね。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "大丈夫、私もだよ。",
+   "kana": "だいじょうぶ、わたしもだよ。",
+   "ko": "괜찮아, 나도 그래.",
+   "emotion": "gentle",
+   "para": [
+    {
+     "ja": "大丈夫、私も下手だよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "いいよ、私もダメだから。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "大丈夫、私もだよ。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "じゃあ、なんで行くの？",
+   "kana": "じゃあ、なんでいくの？",
+   "ko": "그럼 왜 가는데?",
+   "emotion": "surprised",
+   "para": [
+    {
+     "ja": "じゃあ、どうして行くの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "じゃあ、なんで行くの？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "じゃあ、なんで行くの？",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "ポテトがすごくおいしいんだよ。",
+   "kana": "ぽてとがすごくおいしいんだよ。",
+   "ko": "감자튀김이 완전 맛있거든.",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "ポテトがすごくおいしいんだよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ポテトがめっちゃおいしいから。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ポテトがめっちゃおいしいの。",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "それ、全然関係ないじゃん。",
+   "kana": "それ、ぜんぜんかんけいないじゃん。",
+   "ko": "그거 노래랑 전혀 상관없잖아.",
+   "emotion": "tsukkomi",
+   "dict": true,
+   "para": [
+    {
+     "ja": "それ、全然関係ないよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "それ、意味ないじゃん。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "それ、全然関係ないじゃん。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "それな。でも行くでしょ？",
+   "kana": "それな。でもいくでしょ？",
+   "ko": "그니까. 근데 갈 거지?",
+   "emotion": "teasing",
+   "para": [
+    {
+     "ja": "そうだね。でも行くよね？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "本当だね。でも行くでしょ？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "それな。でも行くでしょ？",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "…ポテトがあるなら行く。",
+   "kana": "…ぽてとがあるならいく。",
+   "ko": "…감자튀김이면 가지.",
+   "emotion": "amused",
+   "para": [
+    {
+     "ja": "…ポテトがあるなら行く。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "…ポテトならいいよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "…ポテトなら行く。",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}

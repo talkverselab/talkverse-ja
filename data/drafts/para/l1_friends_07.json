@@ -1,0 +1,240 @@
+{
+ "id": "l1_friends_07",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "friends"
+ ],
+ "purpose": [
+  "school"
+ ],
+ "title": "내일 시험이라고?",
+ "emoji": "📝",
+ "scene": "시험 전날 밤, 켄에게 공부했냐고 묻는다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "emotion",
+ "flags": [],
+ "key": [
+  {
+   "ja": "大丈夫？",
+   "kana": "だいじょうぶ？",
+   "ko": "괜찮아?",
+   "when": "준비됐는지 걱정스레 물을 때",
+   "in_text": true
+  },
+  {
+   "ja": "マジ？",
+   "kana": "まじ？",
+   "ko": "진짜?",
+   "when": "믿기지 않을 때",
+   "in_text": true
+  },
+  {
+   "ja": "終わった",
+   "kana": "おわった",
+   "ko": "망했다",
+   "when": "큰일 났을 때 농담처럼",
+   "in_text": true
+  },
+  {
+   "ja": "今から頑張ろう",
+   "kana": "いまからがんばろう",
+   "ko": "지금부터 힘내자",
+   "when": "늦었어도 기운 북돋울 때",
+   "in_text": true
+  },
+  {
+   "ja": "見せて",
+   "kana": "みせて",
+   "ko": "보여 줘",
+   "when": "물건을 보여 달라고 할 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "明日のテスト、大丈夫そう？",
+   "kana": "あしたのてすと、だいじょうぶそう？",
+   "ko": "내일 시험 괜찮아?",
+   "emotion": "worried",
+   "para": [
+    {
+     "ja": "明日のテスト、準備できた？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "明日のテスト、大丈夫そう？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "明日のテスト、大丈夫？",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "え、明日だったっけ？",
+   "kana": "え、あしただったっけ？",
+   "ko": "어, 내일?",
+   "emotion": "surprised",
+   "para": [
+    {
+     "ja": "え、明日だったっけ？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "え、明日なの？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "え、明日？",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "先生がずっと言ってたよね。",
+   "kana": "せんせいがずっといってたよね。",
+   "ko": "선생님이 계속 말했잖아.",
+   "emotion": "tsukkomi",
+   "para": [
+    {
+     "ja": "先生が何度も言ってたよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "先生がずっと言ってたよね。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "先生がずっと言ってたじゃん。",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "…マジ？何時から？",
+   "kana": "…まじ？なんじから？",
+   "ko": "…진짜? 몇 시부터?",
+   "emotion": "worried",
+   "para": [
+    {
+     "ja": "…本当に？何時から？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "…うそ？何時から？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "…マジ？何時から？",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "九時からだよ。三時間ね。",
+   "kana": "きゅうじからだよ。さんじかんね。",
+   "ko": "아홉 시부터. 세 시간.",
+   "emotion": "neutral",
+   "dict": true,
+   "para": [
+    {
+     "ja": "九時からだよ。三時間ね。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "九時から。三時間あるよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "九時から。三時間。",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "終わったな。",
+   "kana": "おわったな。",
+   "ko": "망했다.",
+   "emotion": "sad",
+   "dict": true,
+   "para": [
+    {
+     "ja": "もう無理だ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "終わったな。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "終わった。",
+   "src": "gemma"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "まだ終わってないよ。今から頑張ろう。",
+   "kana": "まだおわってないよ。いまからがんばろう。",
+   "ko": "아직 안 망했어. 지금부터 하자.",
+   "emotion": "gentle",
+   "para": [
+    {
+     "ja": "まだ大丈夫だよ。今からやろう。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "まだ終わってないよ。今から頑張って。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "まだ終わってないよ。今から頑張ろう。",
+   "src": "gemma+claude"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "ねえ、ノート見せて。",
+   "kana": "ねえ、のーとみせて。",
+   "ko": "그럼 노트 보여 줘.",
+   "emotion": "amused",
+   "para": [
+    {
+     "ja": "じゃあ、ノート貸して。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ねえ、ノート見せて。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "じゃ、ノート見せて。",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}
