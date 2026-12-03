@@ -1,0 +1,240 @@
+{
+ "id": "l1_culture_03",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "culture"
+ ],
+ "purpose": [
+  "hobby"
+ ],
+ "title": "딱 한 판만",
+ "emoji": "🎮",
+ "scene": "게임 중인 켄에게 같이 하자고 메시지를 보낸다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "〜してる？",
+   "kana": "〜してる？",
+   "ko": "~하고 있어?",
+   "when": "지금 뭐 하는지 물을 때",
+   "in_text": true
+  },
+  {
+   "ja": "いつまで？",
+   "kana": "いつまで？",
+   "ko": "언제까지?",
+   "when": "끝나는 시간을 물을 때",
+   "in_text": true
+  },
+  {
+   "ja": "あと一回",
+   "kana": "あといっかい",
+   "ko": "한 판만 더",
+   "when": "멈추지 못할 때",
+   "in_text": true
+  },
+  {
+   "ja": "もう朝だよ",
+   "kana": "もうあさだよ",
+   "ko": "벌써 아침이야",
+   "when": "밤을 새웠을 때",
+   "in_text": true
+  },
+  {
+   "ja": "乙",
+   "kana": "おつ",
+   "ko": "수고",
+   "when": "짧게 인사하고 나갈 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "今、ゲームやってる？",
+   "kana": "いま、げーむやってる？",
+   "ko": "지금 게임해?",
+   "emotion": "cheerful",
+   "para": [
+    {
+     "ja": "今、ゲーム中？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "今、ゲームやってる？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "今、ゲームしてる？",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "してるよ。入る？",
+   "kana": "してるよ。はいる？",
+   "ko": "하는 중. 올래?",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "やってるよ。来る？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "してるよ。入る？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "してる。来る？",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "行く！いつまでやるの？",
+   "kana": "いく！いつまでやるの？",
+   "ko": "갈래! 언제까지 해?",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "行く！いつまでやるの？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "行く！何時までやる？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "行く！いつまでやる？",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "あと一回だけ。",
+   "kana": "あといちかいだけ。",
+   "ko": "한 판만 더.",
+   "emotion": "neutral",
+   "dict": true,
+   "para": [
+    {
+     "ja": "もう一回だけ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "あと一回だけ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "あと一回。",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "ねえ、もう朝だよ。",
+   "kana": "ねえ、もうあさだよ。",
+   "ko": "야, 벌써 아침이야.",
+   "emotion": "annoyed",
+   "para": [
+    {
+     "ja": "ねえ、もう朝だよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ちょっと、もう朝だよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ねえ、もう朝だよ。",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "あと一回だけ。",
+   "kana": "あといちかいだけ。",
+   "ko": "한 판만 더.",
+   "emotion": "stiff",
+   "para": [
+    {
+     "ja": "あと一回だけ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "もう一回だけ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "あと一回。",
+   "src": "gemma"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "それ、もう十回目だよ。",
+   "kana": "それ、もうじゅうかいめだよ。",
+   "ko": "그거 열 번째거든.",
+   "emotion": "tsukkomi",
+   "dict": true,
+   "para": [
+    {
+     "ja": "それ、もう十回目だよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "もう十回は言ってるよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "それ、十回目だよ。",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "…乙。",
+   "kana": "…おつ。",
+   "ko": "…수고.",
+   "emotion": "amused",
+   "para": [
+    {
+     "ja": "…お疲れ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "...おつ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "…乙。",
+   "src": "gemma+claude"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}

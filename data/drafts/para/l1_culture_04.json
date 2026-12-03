@@ -1,0 +1,241 @@
+{
+ "id": "l1_culture_04",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "culture"
+ ],
+ "purpose": [
+  "hobby",
+  "making_plans"
+ ],
+ "title": "유카타 입혀 줘",
+ "emoji": "👘",
+ "scene": "유카와 축제에 가기로 하고 유카타 이야기를 한다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ユカ"
+ },
+ "register": "casual",
+ "twist": 7,
+ "twist_type": "reveal",
+ "flags": [],
+ "key": [
+  {
+   "ja": "〜よね？",
+   "kana": "〜よね？",
+   "ko": "~하지?",
+   "when": "당연히 그렇다고 확인할 때",
+   "in_text": true
+  },
+  {
+   "ja": "〜てみたい",
+   "kana": "〜てみたい",
+   "ko": "~해 보고 싶어",
+   "when": "해 보고 싶은 걸 말할 때",
+   "in_text": true
+  },
+  {
+   "ja": "〜があるよ",
+   "kana": "〜があるよ",
+   "ko": "~ 있어",
+   "when": "갖고 있다고 할 때",
+   "in_text": true
+  },
+  {
+   "ja": "無理だよ",
+   "kana": "むりだよ",
+   "ko": "못 해",
+   "when": "못 하겠다고 할 때",
+   "in_text": true
+  },
+  {
+   "ja": "神",
+   "kana": "かみ",
+   "ko": "신·최고",
+   "when": "고마운 사람을 치켜세울 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "B",
+   "ja": "お祭り、一緒に行くよね？",
+   "kana": "おまつり、いっしょにいくよね？",
+   "ko": "축제 같이 가는 거지?",
+   "emotion": "cheerful",
+   "para": [
+    {
+     "ja": "お祭り、一緒に行くよね？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "お祭り、一緒に行くでしょ？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "お祭り、一緒に行くよね？",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "A",
+   "ja": "うん！浴衣、着てみたい。",
+   "kana": "うん！ゆかた、きてみたい。",
+   "ko": "응! 유카타 입어 보고 싶어.",
+   "emotion": "excited",
+   "dict": true,
+   "para": [
+    {
+     "ja": "うん！浴衣、着てみたい。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "うん！浴衣を着てみたい。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "うん！浴衣、着てみたい。",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "B",
+   "ja": "いいね！私のがあるよ。",
+   "kana": "いいね！わたしのがあるよ。",
+   "ko": "좋다! 내 거 있어.",
+   "emotion": "gentle",
+   "para": [
+    {
+     "ja": "いいね！私のがあるよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "いいじゃん！私のを貸してあげるよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "いいね！私のがあるよ。",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "A",
+   "ja": "本当？ありがとう！",
+   "kana": "ほんとう？ありがとう！",
+   "ko": "진짜? 고마워!",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "本当？ありがとう！",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "本当？助かる！",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "本当？ありがとう！",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "B",
+   "ja": "でも、一人で頑張ってね。",
+   "kana": "でも、ひとりでがんばってね。",
+   "ko": "근데 입는 건 혼자 해 봐.",
+   "emotion": "teasing",
+   "para": [
+    {
+     "ja": "でも、一人で頑張ってね。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "でも、自分でやってね。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "でも、一人で頑張ってね。",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "A",
+   "ja": "え、一人で？無理だよ。",
+   "kana": "え、ひとりで？むりだよ。",
+   "ko": "어, 혼자? 못 해.",
+   "emotion": "worried",
+   "dict": true,
+   "para": [
+    {
+     "ja": "え、一人で？無理だよ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "え、一人で？できないよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "え、一人で？無理だよ。",
+   "src": "gemma"
+  },
+  {
+   "num": 7,
+   "speaker": "B",
+   "ja": "うそ。全部やってあげる。",
+   "kana": "うそ。ぜんぶやってあげる。",
+   "ko": "뻥이야. 다 해 줄게.",
+   "emotion": "amused",
+   "para": [
+    {
+     "ja": "うそ。全部やってあげる。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "冗談だよ。全部手伝ってあげる。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "うそ。全部やってあげる。",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "A",
+   "ja": "ユカ、神！",
+   "kana": "ゆか、かみ！",
+   "ko": "유카 신이야!",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "ユカ、神！",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ユカ、最高！",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ユカ、神！",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}

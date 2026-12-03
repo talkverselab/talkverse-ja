@@ -1,0 +1,240 @@
+{
+ "id": "l1_culture_05",
+ "level": "L1",
+ "kind": "chat",
+ "domain": [
+  "culture"
+ ],
+ "purpose": [
+  "hobby"
+ ],
+ "title": "스포 금지",
+ "emoji": "📚",
+ "scene": "켄에게 만화 새 권을 읽었는지 묻는다",
+ "speakers": {
+  "A": "{name}",
+  "B": "ケン"
+ },
+ "register": "casual",
+ "twist": 6,
+ "twist_type": "chaos",
+ "flags": [],
+ "key": [
+  {
+   "ja": "もう〜た？",
+   "kana": "もう〜た？",
+   "ko": "벌써 ~했어?",
+   "when": "먼저 했는지 물을 때",
+   "in_text": false
+  },
+  {
+   "ja": "どうだった？",
+   "kana": "どうだった？",
+   "ko": "어땠어?",
+   "when": "감상을 물을 때",
+   "in_text": true
+  },
+  {
+   "ja": "教えて！",
+   "kana": "おしえて！",
+   "ko": "알려 줘!",
+   "when": "조를 때",
+   "in_text": true
+  },
+  {
+   "ja": "ちょっとだけ",
+   "kana": "ちょっとだけ",
+   "ko": "조금만",
+   "when": "양보를 구할 때",
+   "in_text": true
+  },
+  {
+   "ja": "うそでしょ",
+   "kana": "うそでしょ",
+   "ko": "말도 안 돼",
+   "when": "충격받았을 때",
+   "in_text": true
+  }
+ ],
+ "turns": [
+  {
+   "num": 1,
+   "speaker": "A",
+   "ja": "あのマンガ、もう読んだ？",
+   "kana": "あのまんが、もうよんだ？",
+   "ko": "그 만화 벌써 읽었어?",
+   "emotion": "excited",
+   "para": [
+    {
+     "ja": "あのマンガ、もう読んだ？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "あのマンガ、もう見た？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "あのマンガ、もう読んだ？",
+   "src": "gemma"
+  },
+  {
+   "num": 2,
+   "speaker": "B",
+   "ja": "うん。",
+   "kana": "うん。",
+   "ko": "응.",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "うん。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "読んだよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "うん。",
+   "src": "gemma"
+  },
+  {
+   "num": 3,
+   "speaker": "A",
+   "ja": "どうだった？教えて！",
+   "kana": "どうだった？おしえて！",
+   "ko": "어땠어? 알려 줘!",
+   "emotion": "excited",
+   "dict": true,
+   "para": [
+    {
+     "ja": "どうだった？教えて！",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "どうだった？教えてよ！",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "どうだった？教えて！",
+   "src": "gemma"
+  },
+  {
+   "num": 4,
+   "speaker": "B",
+   "ja": "ダメ。それは言えない。",
+   "kana": "だめ。それはいえない。",
+   "ko": "안 돼. 그건 말 못 해.",
+   "emotion": "stiff",
+   "para": [
+    {
+     "ja": "ダメ。それは言えない。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ダメ。教えない。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ダメ。それは言えない。",
+   "src": "gemma"
+  },
+  {
+   "num": 5,
+   "speaker": "A",
+   "ja": "ちょっとだけ！お願い！",
+   "kana": "ちょっとだけ！おねがい！",
+   "ko": "쪼끔만! 제발!",
+   "emotion": "polite",
+   "para": [
+    {
+     "ja": "ちょっとだけ！お願い！",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "少しだけ！お願い！",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "ちょっとだけ！お願い！",
+   "src": "gemma"
+  },
+  {
+   "num": 6,
+   "speaker": "B",
+   "ja": "…最後、あいつが死ぬ。",
+   "kana": "…さいご、あいつがしぬ。",
+   "ko": "…마지막에 걔 죽어.",
+   "emotion": "neutral",
+   "para": [
+    {
+     "ja": "…最後、あいつが死ぬ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "…最後、あの人が死ぬ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "…最後、あいつが死ぬ。",
+   "src": "gemma"
+  },
+  {
+   "num": 7,
+   "speaker": "A",
+   "ja": "うそでしょ！？",
+   "kana": "うそでしょ！？",
+   "ko": "말도 안 돼!?",
+   "emotion": "shout",
+   "dict": true,
+   "para": [
+    {
+     "ja": "うそでしょ！？",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "ほんとう！？",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "うそでしょ！？",
+   "src": "gemma"
+  },
+  {
+   "num": 8,
+   "speaker": "B",
+   "ja": "うそ。",
+   "kana": "うそ。",
+   "ko": "뻥이야.",
+   "emotion": "teasing",
+   "para": [
+    {
+     "ja": "うそ。",
+     "ok": true,
+     "why": ""
+    },
+    {
+     "ja": "うそだよ。",
+     "ok": true,
+     "why": ""
+    }
+   ],
+   "base": "うそ。",
+   "src": "gemma"
+  }
+ ],
+ "para_src": "gemma4:31b-it-qat (GB10), 1차 자동 검토"
+}

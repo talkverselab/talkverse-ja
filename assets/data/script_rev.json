@@ -222,7 +222,27 @@
 "dialogues/R4/travel/r4_travel_b1.json": "03db7b8c294e",
 "dialogues/R4/work/r4_work_b1.json": "5fc75c5b4a0e",
 "grammar/sense_course.json": "a7eb723748f6",
+"i18n/de.json": "eda7b6241915",
+"i18n/en.json": "b5e3e511cb47",
+"i18n/es.json": "169dd430d67b",
+"i18n/fil.json": "6a281763b348",
+"i18n/fr.json": "84131ee0d242",
+"i18n/hi.json": "7d8afc8c895d",
+"i18n/id.json": "0f8d4adacc5f",
+"i18n/it.json": "7a5a71ac9b83",
+"i18n/kk.json": "8f022ef5c808",
+"i18n/km.json": "e4394762ff17",
+"i18n/lo.json": "50f7a4dd38db",
+"i18n/mn.json": "753534af9a96",
+"i18n/ms.json": "61db98edf2fe",
+"i18n/my.json": "debe44b59529",
+"i18n/nl.json": "82167f121f3c",
+"i18n/pt.json": "957e9ad42b78",
+"i18n/th.json": "4854ae7e0af2",
+"i18n/uz.json": "d0084dc8016f",
+"i18n/vi.json": "a291d709ccc3",
+"i18n/zh-Hant.json": "6bb89ca6c053",
 "sentences/ja_l0_sentences.json": "6670e05d7f83"
 },
-"rev": 19
+"rev": 20
 }
