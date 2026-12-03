@@ -6,6 +6,7 @@ import '../services/kanji_index_service.dart';
 import '../widgets/japanese_decor.dart';
 import '../core/l10n.dart';
 import '../core/tr_text.dart';
+import '../widgets/weekday_labels.dart';
 
 /// 학습 진행 — Turns/UserProgress 실데이터 기반.
 class ProgressScreen extends StatefulWidget {
@@ -386,7 +387,7 @@ class _WeeklyRow extends StatelessWidget {
   final List<bool> active;
   const _WeeklyRow({required this.active});
 
-  static List<String> get _days => [tr('월'), tr('화'), tr('수'), tr('목'), tr('금'), tr('토'), AppLangPrefs.isKo ? '일' : tr('일요일(줄임)')];
+  static List<String> get _days => weekdayLabels();
 
   @override
   Widget build(BuildContext context) {
