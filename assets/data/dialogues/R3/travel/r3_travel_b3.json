@@ -214,7 +214,7 @@
    "ja": "「{lang_slowly}」。ゆっくりお願いします、の{lang}。大丈夫。",
    "kana": "「{lang_slowly}」。ゆっくりおねがいします、の{lang}。だいじょうぶ。",
    "rd": "\" {lang_slowly}\". 윳쿠리 오네가이 시마스, 노 {lang}. 다이조오부.",
-   "ko": "「{lang_slowly}」. 「천천히 부탁드려요」의 {lang}. 괜찬아.",
+   "ko": "「{lang_slowly}」. 「천천히 부탁드려요」의 {lang}. 괜찮아.",
    "note": "변수: 학습자 언어의 생존 표현",
    "tags": [
     "expr:ゆっくりお願いします",
