@@ -1098,7 +1098,12 @@
   "요일@월": "Mo",
   "요일@일": "So",
   "요일@토": "Sa",
-  "요일@화": "Di"
+  "요일@화": "Di",
+  "프로필": "Profil",
+  "문장 카드": "Satzkarten",
+  "새 표현 {0} / {1}": "Neue Ausdrücke {0} / {1}",
+  "언어감각 익히기 6단계부터": "Sprachgefühl ab Stufe 6",
+  "오늘도 시작해요": "Los geht's, auch heute wird gelernt"
  },
  "t": {
   "{0}단계": "Schritt {0}",

@@ -1098,7 +1098,12 @@
   "요일@월": "lun.",
   "요일@일": "dim.",
   "요일@토": "sam.",
-  "요일@화": "mar."
+  "요일@화": "mar.",
+  "프로필": "Profil",
+  "문장 카드": "Cartes de phrases",
+  "새 표현 {0} / {1}": "Nouvelles expressions {0} / {1}",
+  "언어감각 익히기 6단계부터": "Sens de la langue à partir de l’étape 6",
+  "오늘도 시작해요": "C'est parti pour une nouvelle journée d'étude"
  },
  "t": {
   "{0}단계": "Étape {0}",

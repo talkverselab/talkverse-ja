@@ -35,7 +35,7 @@ final _pairRe = RegExp(r'^(.+?)\s*=\s*(.+)$');
 /// 턴 note 의 「표현 = 뜻」 쌍(차례대로).
 List<(String, String)> _notePairs(String note) {
   final out = <(String, String)>[];
-  for (final part in LearnerPrefs.fill(note).split(RegExp(r'\s*·\s*'))) {
+  for (final part in LearnerPrefs.fill(tr(note)).split(RegExp(r'\s*·\s*'))) {
     final m = _pairRe.firstMatch(part.trim());
     if (m == null) continue;
     final term = m.group(1)!.trim();
@@ -286,7 +286,7 @@ class _WordIntroState extends State<_WordIntro> {
       Padding(
         padding: const EdgeInsets.fromLTRB(18, 10, 8, 0),
         child: Row(children: [
-          Text(trf('새 단어 {0} / {1}', [_i + 1, words.length]),
+          Text(trf(words[_i].entry == null ? '새 표현 {0} / {1}' : '새 단어 {0} / {1}', [_i + 1, words.length]),
               key: const ValueKey('word-intro-count'), style: const TextStyle(color: AppColors.sumi, fontSize: 14, fontWeight: FontWeight.w800)),
           const Spacer(),
           IconButton(
@@ -326,7 +326,7 @@ class _WordIntroState extends State<_WordIntro> {
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   SizedBox(
                     width: 280,
-                    height: 340,
+                    height: w.entry == null ? 190 : 340, // 낱말 DB 에 없는 표현·문장은 그림이 없다 — 빈 그림 칸을 접는다
                     child: ValueListenableBuilder<bool>(
                       valueListenable: LearnerPrefs.furigana,
                       builder: (context, furi, _) => WordCard(

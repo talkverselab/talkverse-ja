@@ -93,15 +93,15 @@ class Purchase {
     }
   }
 
-  /// 상품 목록을 스토어에서 받는다(10초 안에 못 받으면 failed).
+  /// 상품 목록을 스토어에서 받는다(4초+6초 안에 못 받으면 failed).
   static Future<void> loadProducts() async {
     loadState.value = 'loading';
     try {
-      if (!await InAppPurchase.instance.isAvailable().timeout(const Duration(seconds: 10))) {
+      if (!await InAppPurchase.instance.isAvailable().timeout(const Duration(seconds: 4))) {
         loadState.value = 'failed';
         return;
       }
-      final r = await InAppPurchase.instance.queryProductDetails({for (final x in plans) x.id}).timeout(const Duration(seconds: 10));
+      final r = await InAppPurchase.instance.queryProductDetails({for (final x in plans) x.id}).timeout(const Duration(seconds: 6));
       products.value = {for (final d in r.productDetails) d.id: d};
       loadState.value = products.value.isEmpty ? 'failed' : 'ok';
     } catch (_) {

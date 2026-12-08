@@ -82,11 +82,20 @@ Future<void> embedInit({bool standalone = false}) async {
   // 단어 그림을 급별로 골라 받을 수 있게 표기 → JLPT 급을 넘긴다(2026-11-10)
   final jlpt = <String, int>{};
   try {
-    for (final r in await appDb.customSelect('SELECT surface, MAX(jlpt) j FROM jlpt_words WHERE jlpt IS NOT NULL GROUP BY surface').get()) {
+    for (final r
+        in await appDb
+            .customSelect(
+              'SELECT surface, MAX(jlpt) j FROM jlpt_words WHERE jlpt IS NOT NULL GROUP BY surface',
+            )
+            .get()) {
       jlpt[r.data['surface'] as String] = r.data['j'] as int;
     }
   } catch (_) {}
-  _syncFirst = await ContentSync.instance.init(large: wide, female: LearnerPrefs.isFemale, jlpt: jlpt);
+  _syncFirst = await ContentSync.instance.init(
+    large: wide,
+    female: LearnerPrefs.isFemale,
+    jlpt: jlpt,
+  );
 }
 
 /// 앱이 뒤로 가면 모아 둔 열람 기록을 보낸다.
@@ -99,44 +108,63 @@ class _UsageFlush with WidgetsBindingObserver {
 
 /// runApp 에 넘기는 위젯(통합 앱은 이 언어 화면으로). [onSwitchLanguage] 가 있으면 설정 및 프로필에 「다른 언어 배우기」.
 /// [onOrientation] = 단독 앱이 화면 방향을 다시 계산할 때(통합 앱은 넘기지 않는다).
-Widget embedApp({VoidCallback? onSwitchLanguage, void Function(double shortest)? onOrientation}) {
+Widget embedApp({
+  VoidCallback? onSwitchLanguage,
+  void Function(double shortest)? onOrientation,
+}) {
   switchLanguage = onSwitchLanguage;
-  return JapaneseUniverseApp(syncFirst: _syncFirst, onOrientation: onOrientation);
+  return JapaneseUniverseApp(
+    syncFirst: _syncFirst,
+    onOrientation: onOrientation,
+  );
 }
 
 class JapaneseUniverseApp extends StatelessWidget {
   final bool syncFirst;
   final void Function(double shortest)? onOrientation;
-  const JapaneseUniverseApp({super.key, this.syncFirst = false, this.onOrientation});
+  const JapaneseUniverseApp({
+    super.key,
+    this.syncFirst = false,
+    this.onOrientation,
+  });
 
   @override
   Widget build(BuildContext context) {
     // 표시 언어가 바뀌면 key 가 바뀌어 앱 전체가 새로 그려진다 (홈으로 돌아감).
     return ValueListenableBuilder<String>(
       valueListenable: AppLangPrefs.lang,
-      builder: (context, lang, _) => MaterialApp(
-        key: ValueKey(lang),
-        title: tr('일본어유니버스'),
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light(),
-        darkTheme: AppTheme.dark(),
-        themeMode: ThemeMode.light,
-        // 첫 실행 차례 = 내려받기 → 화면 언어 고르기 → 홈(전 언어 공통, 2026-12-08)
-        home: syncFirst ? const SyncScreen(next: _FirstLang(child: MainScreen())) : const _FirstLang(child: MainScreen()),
-        // 아이폰 Dynamic Type·갤럭시 글자 크기 설정이 커도 타일이 깨지지 않게 1.2배까지만
-        builder: (context, child) {
-          final mq = MediaQuery.of(context);
-          if (onOrientation != null) WidgetsBinding.instance.addPostFrameCallback((_) => onOrientation!(mq.size.shortestSide));
-          return MediaQuery(
-            data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-            child: child ?? const SizedBox.shrink(),
-          );
-        },
+      builder: (context, lang, _) => ValueListenableBuilder<int>(
+        valueListenable: UiLang.contentRev,
+        builder: (context, rev, _) => MaterialApp(
+          key: ValueKey('$lang#$rev'),
+          title: tr('일본어유니버스'),
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: ThemeMode.light,
+          // 첫 실행 차례 = 내려받기 → 화면 언어 고르기 → 홈(전 언어 공통, 2026-12-08)
+          home: syncFirst
+              ? const SyncScreen(next: _FirstLang(child: MainScreen()))
+              : const _FirstLang(child: MainScreen()),
+          // 아이폰 Dynamic Type·갤럭시 글자 크기 설정이 커도 타일이 깨지지 않게 1.2배까지만
+          builder: (context, child) {
+            final mq = MediaQuery.of(context);
+            if (onOrientation != null)
+              WidgetsBinding.instance.addPostFrameCallback(
+                (_) => onOrientation!(mq.size.shortestSide),
+              );
+            return MediaQuery(
+              data: mq.copyWith(
+                textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2),
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
+        ),
       ),
     );
   }
 }
-
 
 /// 처음 실행이면 홈 앞에서 화면 언어를 고른다(21개, 내려받기 뒤). 통합 앱 안에서는 묻지 않는다.
 class _FirstLang extends StatefulWidget {
@@ -149,5 +177,7 @@ class _FirstLang extends StatefulWidget {
 class _FirstLangState extends State<_FirstLang> {
   late bool _ask = !embedded && !UiLang.chosen;
   @override
-  Widget build(BuildContext context) => _ask ? UiLangSelectScreen(onDone: () => setState(() => _ask = false)) : widget.child;
+  Widget build(BuildContext context) => _ask
+      ? UiLangSelectScreen(onDone: () => setState(() => _ask = false))
+      : widget.child;
 }

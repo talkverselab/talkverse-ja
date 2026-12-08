@@ -1098,7 +1098,12 @@
   "요일@월": "Du",
   "요일@일": "Ya",
   "요일@토": "Sh",
-  "요일@화": "Se"
+  "요일@화": "Se",
+  "프로필": "Profil",
+  "문장 카드": "Gap kartalari",
+  "새 표현 {0} / {1}": "Yangi iboralar {0} / {1}",
+  "언어감각 익히기 6단계부터": "Til sezgisi 6-bosqichdan",
+  "오늘도 시작해요": "Bugun ham boshlaymiz"
  },
  "t": {
   "{0}단계": "{0}-bosqich",

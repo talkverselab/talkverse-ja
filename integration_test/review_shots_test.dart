@@ -66,6 +66,11 @@ void main() {
       final nav = t.state<NavigatorState>(find.byType(Navigator).last);
       PaywallScreen.show(nav.context).ignore();
       await shot(t, 'paywall_top');
+      // 상품을 못 받으면 10초 안에 「다시 시도·닫기」로 넘어가야 한다(uk 리뷰 12-09) — 그 안내가 뜬 뒤 한 장 더
+      for (var i = 0; i < 14 && find.text(tr('다시 시도')).evaluate().isEmpty; i++) {
+        await wait(t, 1000);
+      }
+      await shot(t, find.text(tr('다시 시도')).evaluate().isEmpty ? 'paywall_loaded' : 'paywall_failed');
       final sc = find.descendant(of: find.byType(PaywallScreen), matching: find.byType(Scrollable));
       if (sc.evaluate().isNotEmpty) {
         await t.drag(sc.first, const Offset(0, -1400));
@@ -211,7 +216,7 @@ void main() {
     if (lockedEp != null) await push(t, DialogueScreen(dialogue: lockedEp), 'locked_episode');
 
     // ⑪ 화면 언어 고르기 ⑫ 이용권 ⑬ 로그인
-    await tab(t, '설정 및 프로필');
+    await tab(t, '프로필');
     await push(t, const UiLangSelectScreen(), 'ui_language');
     await paywall(t);
     await push(t, const LoginScreen(), 'login');

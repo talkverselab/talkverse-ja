@@ -35,6 +35,13 @@ class PaywallScreen extends StatefulWidget {
 class _PaywallScreenState extends State<PaywallScreen> {
   String? _sel; // 미리 고르지 않는다
 
+  @override
+  void initState() {
+    super.initState();
+    // 상품이 없으면 열 때 다시 받는다 — 시작 때 받기가 걸려 있어도 10초 안에 「다시 시도·닫기」로 넘어간다(uk 리뷰 12-09)
+    if (Purchase.products.value.isEmpty) Purchase.loadProducts();
+  }
+
   String _title(Plan p) => p.exam ? '${tr('프로+JLPT')} ${_base(p)} · ${tr('JLPT N1·N2 포함')}' : (p.lifetime && !p.bundle ? '${_base(p)} · ${tr('JLPT N1·N2 포함')}' : _base(p));
 
   String _base(Plan p) => switch ((p.bundle, p.months)) {
@@ -48,7 +55,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   String _terms(Plan p) => p.lifetime
       ? tr('한 번 결제 · 자동 갱신 없음')
-      : trf('{0}마다 자동 갱신 · 언제든 해지', [p.months == 12 ? tr('1년') : trf('{0}개월', [p.months])]);
+      : trf('{0}마다 자동 갱신 · 언제든 해지', [p.months == 12 ? tr('1년') : p.months == 1 ? tr('1개월') : p.months == 3 ? tr('3개월') : trf('{0}개월', [p.months])]);
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +85,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계 이상')),
                   _row(Icons.check_circle, tr('회화 2단계(L2) 이상 모든 편')),
                   _row(Icons.check_circle, tr('JLPT 준비 (N5~)')),
-                  _row(Icons.check_circle, tr('언어감각 익히기 S6 이상')),
+                  _row(Icons.check_circle, tr('언어감각 익히기 6단계부터')),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기 무제한 (주제·상황·레벨을 골라 나만의 회화)')),
                   _row(Icons.check_circle, tr('로그인하면 다른 기기에서도')),
                   _row(Icons.check_circle_outline, tr('회화 L0 전부·L1 절반·L2~L4 다섯 편씩, 글자·발음·단어 기본은 무료'), muted: true),

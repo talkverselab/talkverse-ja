@@ -56,6 +56,20 @@ def main():
         (dst / f'{a}.json').write_text(json.dumps(rows, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
         print(f'{a}: {len(rows)}문장 · {sum(len(r["ko"]) for r in rows):,}글자 · 일본어 짝 {sum("ja" in r for r in rows)}')
 
+    freq(seen | ui, dst)
+
+
+def freq(seen, dst):
+    """절벽 단어의 조사·조동사 뜻(freq/cliff_notes_ja.json — 낱말이 열쇠라 walk 로는 일본어 짝을 못 잡는다). 12-09 빠져 있던 것을 넣음."""
+    notes = json.loads((DATA / 'freq/cliff_notes_ja.json').read_text(encoding='utf-8'))['words']
+    rows, got = [], set(seen)
+    for w, v in notes.items():
+        ko = v.get('ko') or ''
+        if not ko or ko in got or not HAN.search(ko): continue
+        got.add(ko); rows.append({'ko': ko, 'ja': w})
+    (dst / 'freq.json').write_text(json.dumps(rows, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
+    print(f'freq: {len(rows)}문장')
+
 
 if __name__ == '__main__':
     main()

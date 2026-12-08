@@ -375,6 +375,18 @@ class _WordCardGridState extends State<WordCardGrid> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        // 첫 카드가 그림 없는 낱말(조사·조동사)이면 그 줄을 위로 — 단원이 #1 부터 차례로 보이게(uk 리뷰 12-09)
+        if (plain.isNotEmpty && plain.first == 0) ...[
+          GridView.builder(
+            shrinkWrap: true,
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: WordCardGrid.compactGrid,
+            itemCount: plain.length,
+            itemBuilder: (context, i) => cards[plain[i]].renderCompact(context),
+          ),
+          if (pic.isNotEmpty) const SizedBox(height: 10),
+        ],
         if (pic.isNotEmpty)
           GridView.builder(
             shrinkWrap: true,
@@ -385,8 +397,8 @@ class _WordCardGridState extends State<WordCardGrid> {
             itemBuilder: (context, i) =>
                 cards[pic[i]].render(context, urls[pic[i]]),
           ),
-        if (pic.isNotEmpty && plain.isNotEmpty) const SizedBox(height: 10),
-        if (plain.isNotEmpty)
+        if (plain.isNotEmpty && plain.first != 0) ...[
+          if (pic.isNotEmpty) const SizedBox(height: 10),
           GridView.builder(
             shrinkWrap: true,
             padding: EdgeInsets.zero,
@@ -395,6 +407,7 @@ class _WordCardGridState extends State<WordCardGrid> {
             itemCount: plain.length,
             itemBuilder: (context, i) => cards[plain[i]].renderCompact(context),
           ),
+        ],
       ],
     );
   }

@@ -1098,7 +1098,12 @@
   "요일@월": "Seg",
   "요일@일": "Dom",
   "요일@토": "Sáb",
-  "요일@화": "Ter"
+  "요일@화": "Ter",
+  "프로필": "Perfil",
+  "문장 카드": "Cartões de frases",
+  "새 표현 {0} / {1}": "Expressões novas {0} / {1}",
+  "언어감각 익히기 6단계부터": "Senso da Língua a partir da etapa 6",
+  "오늘도 시작해요": "Vamos começar mais um dia de estudo"
  },
  "t": {
   "{0}단계": "Etapa {0}",

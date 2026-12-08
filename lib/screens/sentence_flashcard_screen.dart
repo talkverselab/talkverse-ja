@@ -166,7 +166,7 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              meta == null ? tr('문장 플래시카드') : trf('{0} {1} 카드', [meta.emoji, meta.title]),
+              meta == null ? tr('문장 카드') : trf('{0} {1} 카드', [meta.emoji, meta.title]),
               style: const TextStyle(
                   color: AppColors.sumi, fontSize: 16, fontWeight: FontWeight.w800),
             ),

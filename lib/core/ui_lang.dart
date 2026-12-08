@@ -46,6 +46,9 @@ class UiLang {
   /// 바뀌면 앱 전체를 다시 그린다(main.dart 가 듣는다).
   static final ValueNotifier<String> notifier = ValueNotifier<String>('ko');
 
+  /// 고른 언어의 뜻풀이 묶음을 **처음** 받았을 때 올라간다 — 떠 있는 홈이 한국어로 남지 않게 앱이 다시 그린다(NOTICES 12-08 23:50).
+  static final ValueNotifier<int> contentRev = ValueNotifier<int>(0);
+
   static const _key = 'ui_lang';
   static Map<String, String> _s = const {};
   static List<(RegExp, String)> _t = const [];
@@ -151,6 +154,7 @@ class UiLang {
       final p = await Prefs.getInstance();
       final tagKey = 'i18n_content_etag_$c';
       final f = await _contentFile(c);
+      final had = f.existsSync();
       final r = await http.get(
         Uri.parse('https://auth.talkverse.uk/art/script/ja/i18n_content/$c.json'),
         headers: {if (f.existsSync() && p.getString(tagKey) != null) 'If-None-Match': p.getString(tagKey)!},
@@ -160,7 +164,10 @@ class UiLang {
       await f.writeAsBytes(r.bodyBytes, flush: true);
       final tag = r.headers['etag'];
       if (tag != null) await p.setString(tagKey, tag);
-      if (c == code) await _load0(fetch: false);
+      if (c == code) {
+        await _load0(fetch: false);
+        if (!had) contentRev.value++;
+      }
     } catch (_) {/* 없거나 끊기면 다음에 */}
   }
 

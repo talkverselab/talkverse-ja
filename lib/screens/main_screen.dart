@@ -99,7 +99,7 @@ class _MainScreenState extends State<MainScreen> {
     (Icons.style_outlined, Icons.style, tr('복습')),
     (Icons.explore_outlined, Icons.explore, tr('탐색')),
     (Icons.emoji_events_outlined, Icons.emoji_events, tr('달성률')),
-    (Icons.person_outline, Icons.person, tr('설정 및 프로필')),
+    (Icons.person_outline, Icons.person, tr('프로필')),
   ];
 
   @override
@@ -559,7 +559,7 @@ class _LearnTabState extends State<LearnTab> {
             ),
             const SizedBox(height: 2),
             Text(
-              tr('한국 학습자, 오늘도 시작해요'),
+              tr('오늘도 시작해요'),
               style: const TextStyle(
                 fontSize: 13,
                 color: AppColors.sumiLight,
@@ -573,12 +573,12 @@ class _LearnTabState extends State<LearnTab> {
               const SizedBox(height: 120)
             else
               TodayMissionCard(
-                level: today.level == 'L1' ? 'BEGINNER 1' : today.level,
-                lessonTitle: '${today.level} · ${today.title}',
+                level: today.level == 'L1' ? tr('초보') : today.level,
+                lessonTitle: '${today.level} · ${tr(today.title)}',
                 lessonSubtitle: trf('{2} & 사쿠라 스토리 {0}{1}', [
                   today.emoji,
-                  today.place.isNotEmpty ? ' · ${today.place}' : '',
-                  EpisodeCatalog.charA,
+                  today.place.isNotEmpty ? ' · ${tr(today.place)}' : '',
+                  tr(EpisodeCatalog.charA),
                 ]),
                 progress: _todayLearned,
                 total: _todayTotal,
@@ -959,7 +959,7 @@ class ReviewTab extends StatelessWidget {
         ),
         _NavRow(
           seal: '文',
-          title: tr('문장 플래시카드'),
+          title: tr('문장 카드'),
           subtitle: tr('전 레벨 랜덤 20'),
           onTap: () =>
               openFull(context, (_) => const SentenceFlashcardScreen()),

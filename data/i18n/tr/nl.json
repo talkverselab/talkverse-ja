@@ -1098,7 +1098,12 @@
   "요일@월": "ma",
   "요일@일": "zo",
   "요일@토": "za",
-  "요일@화": "di"
+  "요일@화": "di",
+  "프로필": "Profiel",
+  "문장 카드": "Zinkaarten",
+  "새 표현 {0} / {1}": "Nieuwe uitdrukkingen {0} / {1}",
+  "언어감각 익히기 6단계부터": "Taalgevoel vanaf fase 6",
+  "오늘도 시작해요": "Vandaag gaan we weer van start!"
  },
  "t": {
   "{0}단계": "Stap {0}",

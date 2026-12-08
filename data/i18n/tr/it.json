@@ -1098,7 +1098,12 @@
   "요일@월": "Lun",
   "요일@일": "Dom",
   "요일@토": "Sab",
-  "요일@화": "Mar"
+  "요일@화": "Mar",
+  "프로필": "Profilo",
+  "문장 카드": "Schede di frasi",
+  "새 표현 {0} / {1}": "Nuove espressioni {0} / {1}",
+  "언어감각 익히기 6단계부터": "Senso della lingua dalla fase 6",
+  "오늘도 시작해요": "Si comincia anche oggi!"
  },
  "t": {
   "{0}단계": "Fase {0}",

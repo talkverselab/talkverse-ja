@@ -1098,7 +1098,12 @@
   "요일@월": "Sen",
   "요일@일": "Min",
   "요일@토": "Sab",
-  "요일@화": "Sel"
+  "요일@화": "Sel",
+  "프로필": "Profil",
+  "문장 카드": "Kartu kalimat",
+  "새 표현 {0} / {1}": "Ungkapan baru {0} / {1}",
+  "언어감각 익히기 6단계부터": "Rasa Bahasa mulai tahap 6",
+  "오늘도 시작해요": "Para pelajar, ayo mulai lagi hari ini"
  },
  "t": {
   "{0}단계": "Tahap {0}",
