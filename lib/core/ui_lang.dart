@@ -66,7 +66,8 @@ class UiLang {
       if (c != null) await p.setString(_key, c);
     }
     chosen = c != null;
-    if (c != null && langs.any((l) => l.$1 == c)) {
+    c ??= guess(); // 아직 안 골랐으면 기기 언어로 — 첫 실행 내려받기 화면이 그 언어로 보인다(고르기 화면은 그 뒤)
+    if (langs.any((l) => l.$1 == c)) {
       code = c;
       await _load();
     }

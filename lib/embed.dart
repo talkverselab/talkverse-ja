@@ -121,7 +121,8 @@ class JapaneseUniverseApp extends StatelessWidget {
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
         themeMode: ThemeMode.light,
-        home: _FirstLang(child: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen()),
+        // 첫 실행 차례 = 내려받기 → 화면 언어 고르기 → 홈(전 언어 공통, 2026-12-08)
+        home: syncFirst ? const SyncScreen(next: _FirstLang(child: MainScreen())) : const _FirstLang(child: MainScreen()),
         // 아이폰 Dynamic Type·갤럭시 글자 크기 설정이 커도 타일이 깨지지 않게 1.2배까지만
         builder: (context, child) {
           final mq = MediaQuery.of(context);
@@ -137,7 +138,7 @@ class JapaneseUniverseApp extends StatelessWidget {
 }
 
 
-/// 처음 실행이면 화면 언어부터 고른다(21개, 2026-12-03 vi 방식). 통합 앱 안에서는 묻지 않는다.
+/// 처음 실행이면 홈 앞에서 화면 언어를 고른다(21개, 내려받기 뒤). 통합 앱 안에서는 묻지 않는다.
 class _FirstLang extends StatefulWidget {
   final Widget child;
   const _FirstLang({required this.child});

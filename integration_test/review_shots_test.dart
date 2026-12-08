@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:japanese_universe/core/l10n.dart';
 import 'package:japanese_universe/core/ui_lang.dart';
+import 'package:japanese_universe/core/prefs.dart';
 import 'package:japanese_universe/data/db/app_database.dart';
 import 'package:japanese_universe/data/db/seed_loader.dart';
 import 'package:japanese_universe/main.dart';
@@ -126,9 +127,33 @@ void main() {
     await SeedLoader(appDb).seedIfNeeded();
     await KoReadingPrefs.load();
     await AppLangPrefs.load();
-    await UiLang.set('ko');
     await ReviewService.instance.load();
-    await t.pumpWidget(const JapaneseUniverseApp());
+    // ⓪ 첫 실행 3컷: 내려받기 → 화면 언어 고르기 → 홈 (고른 적 없는 상태로 되돌려 연다)
+    var pumped = false;
+    try {
+      final p = await Prefs.getInstance();
+      await p.remove('ui_lang');
+      await p.remove('app_lang');
+      await UiLang.init();
+      lang = UiLang.code;
+      await t.pumpWidget(const JapaneseUniverseApp(syncFirst: true));
+      pumped = true;
+      await wait(t, 1500);
+      await shot(t, 'first_run_download');
+      for (var i = 0; i < 90 && find.byType(UiLangSelectScreen).evaluate().isEmpty; i++) {
+        await wait(t, 1000);
+      }
+      await shot(t, 'first_run_language');
+      await t.tap(find.descendant(of: find.byType(UiLangSelectScreen), matching: find.byType(FilledButton)).first);
+      await wait(t, 3000);
+      lang = UiLang.code;
+      await shot(t, 'first_run_home');
+    } catch (e) {
+      await skip('first_run', e);
+    }
+    await UiLang.set('ko');
+    lang = 'ko';
+    if (!pumped || find.byType(UiLangSelectScreen).evaluate().isNotEmpty) await t.pumpWidget(const JapaneseUniverseApp());
     await wait(t, 4000);
     final later = find.text('나중에');
     if (later.evaluate().isNotEmpty) {
@@ -203,7 +228,24 @@ void main() {
     if (fresh != null) await push(t, DialogueScreen(dialogue: fresh), 'dialogue_new_1203');
     await tab(t, '배우기');
     await openItem(t, 'JLPT 단어', 'word_list');
+    await openItem(t, '절벽 단어 L0~L3', 'cliff_words');
     await paywall(t);
+    // 이용권 두 번째 길: 잠긴 편 → 이용권
+    if (lockedEp != null) {
+      try {
+        final ctx = t.element(find.byType(Scaffold).first);
+        Navigator.of(ctx).push(MaterialPageRoute(builder: (_) => DialogueScreen(dialogue: lockedEp)));
+        await wait(t, 3000);
+        await shot(t, 'locked_episode');
+        await t.tap(find.byType(FilledButton).last);
+        await shot(t, 'paywall_from_locked');
+        t.state<NavigatorState>(find.byType(Navigator).last).pop();
+        await wait(t, 1000);
+        await back(t);
+      } catch (e) {
+        await skip('paywall_from_locked', e);
+      }
+    }
     await UiLang.set('ko');
   });
 }
