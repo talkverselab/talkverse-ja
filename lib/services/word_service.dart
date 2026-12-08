@@ -1,3 +1,4 @@
+import '../core/ui_lang.dart';
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
@@ -34,7 +35,7 @@ class WordEntry {
   String get surface => row.surface;
   String get kana => row.kana;
   int? get jlpt => row.jlpt;
-  String get gloss => (row.ko?.isNotEmpty ?? false) ? row.ko! : (row.en ?? '');
+  String get gloss => (row.ko?.isNotEmpty ?? false) ? UiLang.trWord(row.ko!) : (row.en ?? '');
   bool get hasKo => row.ko?.isNotEmpty ?? false;
   String get jlptLabel => jlpt == null ? tr('회화') : 'N$jlpt';
 }

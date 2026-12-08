@@ -93,7 +93,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
         e.grammar = n['g'] == 1;
         e.pos = (n['pos'] as String?) ?? '';
         if (e.grammar || e.ko.isEmpty) {
-          e.ko = (n['ko'] as String?) ?? e.ko;
+          e.ko = UiLang.trWord((n['ko'] as String?) ?? e.ko);
           e.kana = (n['k'] as String?) ?? e.kana;
         }
       }
@@ -108,7 +108,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
         final kana = (w['kana'] as String?) ?? '';
         conv.add(WordEntry(rank: n, word: word, cumPct: 0, region: 'C')
           ..kana = kana == word ? '' : kana
-          ..ko = (w['ko'] as String?) ?? '');
+          ..ko = UiLang.trWord((w['ko'] as String?) ?? ''));
       }
     } catch (_) {}
     if (!mounted) return;
