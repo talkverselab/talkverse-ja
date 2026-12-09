@@ -39,6 +39,13 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // 리뷰 전용 빌드(-P reviewBuild=true, tools/review_build.sh 만): 앱 ID·이름을 달리해 제출 후보와 나란히 깔린다
+        if (project.hasProperty("reviewBuild")) {
+            applicationIdSuffix = ".review"
+            manifestPlaceholders["appLabel"] = "Japanese Universe (Review)"
+        } else {
+            manifestPlaceholders["appLabel"] = "Japanese Universe"
+        }
     }
 
     signingConfigs {

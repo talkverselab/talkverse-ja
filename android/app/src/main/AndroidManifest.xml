@@ -2,7 +2,7 @@
     <!-- GitHub 릴리스에서 업데이트 APK를 받아 설치 -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Japanese Universe"
+        android:label="${appLabel}"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

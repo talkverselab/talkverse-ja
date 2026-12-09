@@ -1,3 +1,4 @@
+import 'core/review_build.dart';
 import 'package:flutter/material.dart';
 
 import 'package:package_info_plus/package_info_plus.dart';
@@ -153,12 +154,13 @@ class JapaneseUniverseApp extends StatelessWidget {
               WidgetsBinding.instance.addPostFrameCallback(
                 (_) => onOrientation!(mq.size.shortestSide),
               );
-            return MediaQuery(
+            final body = MediaQuery(
               data: mq.copyWith(
                 textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2),
               ),
               child: child ?? const SizedBox.shrink(),
             );
+            return kReviewOpen ? Banner(message: '리뷰용', location: BannerLocation.topEnd, color: const Color(0xFFD32F2F), child: body) : body;
           },
         ),
       ),

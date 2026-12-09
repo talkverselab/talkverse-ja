@@ -1,3 +1,4 @@
+import '../core/review_build.dart';
 import 'package:flutter/material.dart';
 import '../core/prefs.dart';
 
@@ -12,10 +13,10 @@ class Entitlement {
   Entitlement._();
   static const lang = 'ja';
   static bool _local = false;
-  static bool get premium => _local || Account.has(lang) || Purchase.owns(lang);
+  static bool get premium => kReviewOpen || _local || Account.has(lang) || Purchase.owns(lang);
 
   /// 시험 내용(JLPT N1·N2) 권한 — 「프로+JLPT」·언어 평생·종합 상품이 연다(가격 확정 2026-11-28). 프로만으로는 안 열린다.
-  static bool get exam => _local || Account.hasExam(lang) || Purchase.ownsExam(lang);
+  static bool get exam => kReviewOpen || _local || Account.hasExam(lang) || Purchase.ownsExam(lang);
 
   static Future<void> load() async => _local = (await Prefs.getInstance()).getBool('premium') ?? false;
   static Future<void> set(bool v) async {
