@@ -85,7 +85,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계 이상')),
                   _row(Icons.check_circle, tr('회화 2단계(L2) 이상 모든 편')),
                   _row(Icons.check_circle, tr('JLPT 준비 (N5~)')),
-                  _row(Icons.check_circle, tr('언어감각 익히기 6단계부터')),
+                  _row(Icons.check_circle, tr('언어감각 익히기 S6부터')),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기 무제한 (주제·상황·레벨을 골라 나만의 회화)')),
                   _row(Icons.check_circle, tr('로그인하면 다른 기기에서도')),
                   _row(Icons.check_circle_outline, tr('회화 L0 전부·L1 절반·L2~L4 다섯 편씩, 글자·발음·단어 기본은 무료'), muted: true),

@@ -168,7 +168,7 @@ void main() {
 
     // ① 첫 화면 ② 탭마다 첫 화면
     await shot(t, 'home_learn');
-    for (final (ko, name) in [('복습', 'tab_review'), ('탐색', 'tab_explore'), ('달성률', 'tab_progress'), ('설정 및 프로필', 'tab_profile')]) {
+    for (final (ko, name) in [('복습', 'tab_review'), ('탐색', 'tab_explore'), ('달성률', 'tab_progress'), ('프로필', 'tab_profile')]) {
       try {
         await tab(t, ko);
         await shot(t, name);
@@ -204,7 +204,7 @@ void main() {
     await tab(t, '탐색');
     await openItem(t, '영어등유래단어', 'gairaigo');
     await tab(t, '복습');
-    await openItem(t, '문장 플래시카드', 'sentence_flashcard');
+    await openItem(t, '문장 카드', 'sentence_flashcard');
 
     // ⑤ 옛 회화(그림·녹음 있음) · 12-03 새 회화
     final old = DialogueService.instance.byId('r1_life_a7');

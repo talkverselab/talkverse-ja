@@ -58,7 +58,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
           children: [
             Text(tr('복습 카드'), style: TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 16)),
             SizedBox(height: 2),
-            Text('Flashcards', style: TextStyle(color: AppColors.sumiLight, fontSize: 10, letterSpacing: 2)),
+            Text(tr('플래시카드'), style: TextStyle(color: AppColors.sumiLight, fontSize: 10, letterSpacing: 2)),
           ],
         ),
       ),

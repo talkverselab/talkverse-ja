@@ -595,7 +595,7 @@ class _LearnTabState extends State<LearnTab> {
               seal: 'N1',
               sealColor: AppColors.beniDeep,
               title: tr('JLPT 대비'),
-              subtitle: tr('N1 · 12월 6일 · 날짜별 계획과 체크'),
+              subtitle: tr('N5~N1 · 날짜별 계획과 체크'),
               onTap: () async {
                 if (!await PaywallGate.passLevel(context, 1, false) || !context.mounted) return;
                 openPane(context, (_) => const JlptPrepScreen());
@@ -968,7 +968,7 @@ class ReviewTab extends StatelessWidget {
           seal: '復習',
           sealColor: AppColors.kinDeep,
           title: tr('복습 덱'),
-          subtitle: tr('Flashcard 덱 5'),
+          subtitle: tr('카드 묶음 5개'),
           onTap: () => openPane(context, (_) => const FlashcardScreen()),
         ),
         _NavRow(
