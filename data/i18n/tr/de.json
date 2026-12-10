@@ -414,7 +414,7 @@
 "이 단어의 뜻은?": "Was bedeutet dieses Wort?",
 "이 부품이 들어간 글자는 소리가 비슷해요": "Zeichen mit diesem Baustein klingen ähnlich",
 "이 에피소드 플래시카드": "Karteikarten dieser Folge",
-"자": "Z",
+"자": " Kanji",
 "처음이면 1단계부터 권해요. 문법 레벨과는 따로예요.": "Für den Einstieg empfehlen wir Schritt 1. Er ist unabhängig vom Grammatiklevel.",
 "틀린 글자 — 다음 복습에 먼저 나와요": "Falsche Zeichen — kommen bei der nächsten Wiederholung zuerst",
 "패밀리 한자": "Schriftzeichen-Familien",
@@ -896,7 +896,7 @@
 "조금 다름": "Leicht verschieden",
 "조동사": "Hilfsverben",
 "조사": "Partikel",
-"졸": "",
+"졸": "Fertig",
 "주제별 회화": "Dialoge nach Thema",
 "주제별 회화 L0~L4": "Themendialoge L0~L4",
 "중": "Mitte",
@@ -1105,7 +1105,8 @@
 "오늘도 시작해요": "Los geht's, auch heute wird gelernt",
 "언어감각 익히기 S6부터": "Sprachgefühl ab S6",
 "카드 묶음 5개": "5 Kartenstapel",
-"N5~N1 · 날짜별 계획과 체크": "N5–N1 · Tagesplan und Checkliste"
+"N5~N1 · 날짜별 계획과 체크": "N5–N1 · Tagesplan und Checkliste",
+"리뷰용": "Review"
 },
 "t": {
 "{0}단계": "Schritt {0}",

@@ -448,7 +448,7 @@
 "이번 주 학습": "Studio della settimana",
 "이번 주엔 {0} 주제를 가장 많이 읽었어요": "Questa settimana hai letto soprattutto l'argomento {0}",
 "이전": "Precedente",
-"자": "car.",
+"자": " kanji",
 "자음 조음 위치 그림 보기": "Vedi lo schema dei punti di articolazione delle consonanti",
 "전 레벨 랜덤 20": "20 casuali da tutti i livelli",
 "절벽 마일스톤": "Traguardi della scogliera",
@@ -1105,7 +1105,8 @@
 "오늘도 시작해요": "Si comincia anche oggi!",
 "언어감각 익히기 S6부터": "Senso della lingua da S6",
 "카드 묶음 5개": "5 mazzi di schede",
-"N5~N1 · 날짜별 계획과 체크": "N5–N1 · Piano giorno per giorno e checklist"
+"N5~N1 · 날짜별 계획과 체크": "N5–N1 · Piano giorno per giorno e checklist",
+"리뷰용": "Revisione"
 },
 "t": {
 "{0}단계": "Fase {0}",

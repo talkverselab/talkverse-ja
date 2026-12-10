@@ -326,7 +326,7 @@
 "빈칸에 들어갈 말은?": "Apakah perkataan untuk tempat kosong?",
 "소리 {0} · 한국음 {1}": "Bunyi {0} · bunyi Korea {1}",
 "아직": "Belum",
-"어": "p",
+"어": " perkataan",
 "연습 {0}/{1}{2}": "Latihan {0}/{1}{2}",
 "오늘 분량 끝 · 🔥 {0}일 연속": "Bahagian hari ini selesai · 🔥 {0} hari berturut-turut",
 "오늘: 복습 {0} · 새 편 {1}": "Hari ini: ulang kaji {0} · episod baharu {1}",
@@ -338,7 +338,7 @@
 "이 부품이 들어간 글자는 소리가 비슷해요": "Aksara yang mengandungi komponen ini bunyinya serupa",
 "이 에피소드 플래시카드": "Kad imbas episod ini",
 "이 편들로 연습하고, 코스 시험에서 {0}% 이상이면 다음 코스로 넘어가요.": "Berlatih dengan episod ini; jika ujian kursus {0}% atau lebih, anda ke kursus seterusnya.",
-"자": "a",
+"자": " kanji",
 "전체 듣기": "Dengar semua",
 "정답": "Jawapan betul",
 "지금 코스 · {0}편": "Kursus sekarang · {0} episod",
@@ -878,7 +878,7 @@
 "조금 다름": "Berbeza sedikit",
 "조동사": "Kata kerja bantu",
 "조사": "Partikel",
-"졸": "",
+"졸": "Tamat",
 "주제별 회화": "Perbualan mengikut topik",
 "주제별 회화 L0~L4": "Perbualan mengikut topik L0~L4",
 "중": "Tengah",
@@ -1105,7 +1105,8 @@
 "오늘도 시작해요": "Para pelajar, jom mula lagi hari ini",
 "언어감각 익히기 S6부터": "Deria Bahasa dari S6",
 "카드 묶음 5개": "5 dek kad",
-"N5~N1 · 날짜별 계획과 체크": "N5–N1 · Rancangan harian dan senarai semak"
+"N5~N1 · 날짜별 계획과 체크": "N5–N1 · Rancangan harian dan senarai semak",
+"리뷰용": "Semakan"
 },
 "t": {
 "{0}단계": "Peringkat {0}",

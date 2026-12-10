@@ -327,7 +327,7 @@
 "빈칸에 들어갈 말은?": "Từ nào điền vào chỗ trống?",
 "소리 {0} · 한국음 {1}": "Âm {0} · âm Hàn {1}",
 "아직": "vẫn",
-"어": "từ",
+"어": " từ",
 "연습 {0}/{1}{2}": "Luyện tập {0}/{1}{2}",
 "오늘 분량 끝 · 🔥 {0}일 연속": "Xong phần hôm nay · 🔥 {0} ngày liên tiếp",
 "오늘: 복습 {0} · 새 편 {1}": "Hôm nay: ôn tập {0} · tập mới {1}",
@@ -339,7 +339,7 @@
 "이 부품이 들어간 글자는 소리가 비슷해요": "Các chữ có bộ phận này phát âm gần giống nhau",
 "이 에피소드 플래시카드": "Thẻ ghi nhớ của tập này",
 "이 편들로 연습하고, 코스 시험에서 {0}% 이상이면 다음 코스로 넘어가요.": "Luyện với các tập này; đạt từ {0}% trở lên trong bài thi khóa học thì sang khóa tiếp theo.",
-"자": "chữ",
+"자": " chữ",
 "전체 듣기": "Nghe tất cả",
 "정답": "Đáp án",
 "지금 코스 · {0}편": "Khóa hiện tại · {0} tập",
@@ -878,7 +878,7 @@
 "조금 다름": "Hơi khác",
 "조동사": "Trợ động từ",
 "조사": "Tiểu từ",
-"졸": "",
+"졸": "Xong",
 "주제별 회화": "Hội thoại theo chủ đề",
 "주제별 회화 L0~L4": "Hội thoại theo chủ đề L0~L4",
 "중": "Giữa",
@@ -1105,7 +1105,8 @@
 "오늘도 시작해요": "Hôm nay mình cũng bắt đầu nhé!",
 "언어감각 익히기 S6부터": "Cảm nhận ngôn ngữ từ S6",
 "카드 묶음 5개": "5 bộ thẻ",
-"N5~N1 · 날짜별 계획과 체크": "N5–N1 · Kế hoạch theo ngày và danh sách kiểm tra"
+"N5~N1 · 날짜별 계획과 체크": "N5–N1 · Kế hoạch theo ngày và danh sách kiểm tra",
+"리뷰용": "Bản duyệt"
 },
 "t": {
 "{0}단계": "Giai đoạn {0}",
