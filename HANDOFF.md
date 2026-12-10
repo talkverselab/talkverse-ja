@@ -2,13 +2,16 @@
 
 > 새 세션은 `~/talkverse/CLAUDE.md` → `CHANGES.md` → `VI_STANDARD.md` → 이 파일 순서로 읽는다. 이 저장소의 CLAUDE.md 는 12-02 사용자 지시로 지웠다(기준 = VI_STANDARD·NOTICES·이 파일). 기기·계정은 `~/.claude/CLAUDE.md`, 출시 점검표·사용자 리뷰 안내는 `~/talkverse/READY/ja.md`(맨 위).
 
-## 1. 지금 상태(12-10 06:30)
+## 1. 지금 상태(12-10 18:20 — uk 지시로 세션 닫음)
 - **출시 일정**: 일본어 사용자 리뷰 12-22~24 → 제출 12-28(월). `~/talkverse/READY/_schedule.tsv`.
-- **뜻풀이 20개 언어 끝·서버 올림**(en zh-Hant es vi id th ms fil my km lo hi uz kk mn pt de fr it nl — 모두 `check_tr.py` 빠짐 0). `~/talkverse/TR_DONE.tsv` 에 ja 173.
-- **빌드**: 제출 후보 안드 **173**(35a23de, https://apps.talkverse.uk/Ultzu/1216) · **리뷰용 빌드 1**(24e1fe5, Zealot 「일본어 유니버스 리뷰용」 https://apps.talkverse.uk/j2HZ1/1217). iOS 단독 빌드는 uk 판단으로 지금 안 올림(마지막 2612032011).
-- **서버 원고 rev 24**(`assets/data/script_rev.json`). 화면 문구를 바꾸면 `pack_ui.py` → `python3 tools/script_publish.py --publish` → script_rev.json 커밋. 사용자 「서버 접근 영구 허용」(12-08) — 범위는 이 앱의 원고·뜻풀이 올리기.
-- **uk 화면 리뷰**: 1차 지적 반영(빌드 171), 2차 컷 40장 `~/talkverse/READY/shots/ja/`(1차는 `round1/`) 넘김, uk 정정(이용권 혜택 「언어감각 익히기 S6부터」) 반영 빌드 172. uk 의 2차 판정 대기 — 답은 `READY/shots/ja/REVIEW.md`.
+- **빌드**: 제출 후보 안드 **174**(9b016b4, https://apps.talkverse.uk/Ultzu/1323) · 리뷰용 빌드 1(24e1fe5, https://apps.talkverse.uk/j2HZ1/1217 — 174 기준으로 다시 만들려면 `tools/review_build.sh <번호>`). iOS 단독 빌드는 uk 판단으로 안 올림(마지막 2612032011).
+- **서버 원고 rev 27**(`assets/data/script_rev.json`). 화면 문구를 바꾸면 `extract_ui.py` → `pack_ui.py` → `python3 tools/script_publish.py --publish` → script_rev.json 커밋. 사용자 「서버 접근 영구 허용」(12-08) — 범위는 이 앱의 원고·뜻풀이 올리기.
+- **번역**: 뜻풀이 20개 언어 빠짐 0, 화면 문구 빈칸 채움(45b33b3), 커리큘럼 단계 이름·설명(3a226c7).
+- **영어 화면 네 곳 확인 끝**(uk EN_SCREEN_CHECK, 9b016b4): 컷 `~/talkverse/READY/shots/ja/en_check/`(13장 + en_check.jpg), 시험 `integration_test/en_check_test.dart`(컷마다 남은 한글을 `HANGUL:` 로 찍음 — 마지막 실행 0건). 이용권 위 「Language Sense from S6」 확인.
+- **회화 음성**: 새 회화 114편 VoxCPM2 끝(조각 1,985, 미달 53 은 최선판), 서버 매니페스트·mp4 받기·받아쓰기 일치 확인.
+- uk 화면 리뷰 2차 통과(`READY/shots/ja/REVIEW.md`).
 - 뒤에서 도는 것: 없음.
+- **사용자 결정 필요(손대지 않음)**: ① 발음부·한자 가족 메뉴는 「한국 한자음과 같은가」를 기준으로 짠 한국어 화자용 내용이다(제목 「Phonetic component + Sino-Korean…」, 「Fully shared = 음독과 한국 한자음이 같음」). 다른 화면 언어에선 훈음만 숨겼다 — 메뉴를 숨길지 그대로 둘지. ② 언어감각 영상은 한국어 자막이 박혀 있어 다른 언어 화면엔 「The video is in Korean」 한 줄만 넣었다.
 
 ## 2. 뜻풀이 파이프라인(다시 돌릴 때)
 - 원본 추출 `tools/i18n/extract_content.py` → 묶음 `data/i18n/content_chunks/t000~t089.json`(추적 안 함; t000~t021 회화, t022~t043 낱말, t044~t064 낱말·문법, t065~t089 문법·한자·절벽 낱말 freq, t089 동음이의 낱말) · 지침 `data/i18n/TRANSLATE_CONTENT_BRIEF.md` · 합치기 `tools/i18n/merge_content.py <코드> <묶음> <답.json>` · 검사 `tools/i18n/check_tr.py <코드> [--fix]` · 묶기 `tools/i18n/pack_content.py` → `build/i18n_content/<코드>.json` → `npx -y wrangler@4 r2 object put talkverse-art/script/ja/i18n_content/<코드>.json --file … --content-type 'application/json; charset=utf-8' --remote`.
