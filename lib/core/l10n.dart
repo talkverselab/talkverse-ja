@@ -24,5 +24,9 @@ String trf(String template, List<Object?> args) {
   for (var i = 0; i < args.length; i++) {
     s = s.replaceAll('{$i}', '${args[i]}');
   }
+  // 영어 단수: 「1 episodes」「1 days」→「1 episode」「1 day」(uk 12-10 EN_SCREEN_CHECK)
+  if (UiLang.code == 'en' && args.contains(1)) {
+    s = s.replaceAllMapped(RegExp(r'(^|[^\d.,])1 ([A-Za-z]+?)s\b'), (m) => '${m[1]}1 ${m[2]}');
+  }
   return s;
 }

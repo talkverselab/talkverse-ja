@@ -119,7 +119,11 @@ const _youRomaji = [
 ];
 
 /// 달성률(50음도 갈래) 전체 칸 수 — 청음·탁음·요음의 빈칸 아닌 글자 × 히라가나·가타카나.
-int get kKanaTotal => [for (final t in [..._hira, ..._dakuHira, ..._youHira]) ...t].where((k) => k.isNotEmpty).length * 2;
+int get kKanaTotal =>
+    [
+      for (final t in [..._hira, ..._dakuHira, ..._youHira]) ...t,
+    ].where((k) => k.isNotEmpty).length *
+    2;
 
 /// 50음도 — 청음·탁음·요음 × 히라가나/가타카나. 셀 탭 → TTS.
 class KanaChartScreen extends StatefulWidget {
@@ -143,7 +147,10 @@ class _KanaChartScreenState extends State<KanaChartScreen> {
           title: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(tr('50음도와 발음'), style: TextStyle(color: AppColors.sumi, fontSize: 16, fontWeight: FontWeight.w800)),
+              Text(
+                tr('50음도와 발음'),
+                style: TextStyle(color: AppColors.sumi, fontSize: 16, fontWeight: FontWeight.w800),
+              ),
               SizedBox(height: 2),
               Text(tr('탭하면 발음·IPA 상세'), style: TextStyle(color: AppColors.sumiLight, fontSize: 10, letterSpacing: 2)),
             ],
@@ -151,14 +158,18 @@ class _KanaChartScreenState extends State<KanaChartScreen> {
           actions: [
             IconButton(
               tooltip: tr('로마자'),
-              icon: Text('Aa',
-                  style: TextStyle(
-                      fontWeight: FontWeight.w900, color: _showRomaji ? AppColors.beni : AppColors.sumiLight)),
+              icon: Text(
+                'Aa',
+                style: TextStyle(fontWeight: FontWeight.w900, color: _showRomaji ? AppColors.beni : AppColors.sumiLight),
+              ),
               onPressed: () => setState(() => _showRomaji = !_showRomaji),
             ),
           ],
           bottom: const TabBar(
-            tabs: [Tab(text: 'ひらがな'), Tab(text: 'カタカナ')],
+            tabs: [
+              Tab(text: 'ひらがな'),
+              Tab(text: 'カタカナ'),
+            ],
             labelColor: AppColors.beni,
             unselectedLabelColor: AppColors.sumiLight,
             indicatorColor: AppColors.beni,
@@ -172,14 +183,7 @@ class _KanaChartScreenState extends State<KanaChartScreen> {
               children: [
                 _setChips(),
                 const AsanohaDivider(height: 8),
-                Expanded(
-                  child: TabBarView(
-                    children: [
-                      _chart(katakana: false),
-                      _chart(katakana: true),
-                    ],
-                  ),
-                ),
+                Expanded(child: TabBarView(children: [_chart(katakana: false), _chart(katakana: true)])),
               ],
             ),
           ],
@@ -193,31 +197,30 @@ class _KanaChartScreenState extends State<KanaChartScreen> {
     return Container(
       color: AppColors.washiDeep,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: Row(
-        children: List.generate(3, (i) {
-          final selected = _set == i;
-          return Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: GestureDetector(
-              onTap: () => setState(() => _set = i),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: selected ? AppColors.beni : AppColors.washi,
-                  border: Border.all(color: AppColors.beni, width: selected ? 1.5 : 0.8),
-                ),
-                child: Text(
-                  labels[i],
-                  style: TextStyle(
-                    color: selected ? AppColors.washi : AppColors.beni,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: List.generate(3, (i) {
+            final selected = _set == i;
+            return Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: GestureDetector(
+                onTap: () => setState(() => _set = i),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: selected ? AppColors.beni : AppColors.washi,
+                    border: Border.all(color: AppColors.beni, width: selected ? 1.5 : 0.8),
+                  ),
+                  child: Text(
+                    labels[i],
+                    style: TextStyle(color: selected ? AppColors.washi : AppColors.beni, fontWeight: FontWeight.w800, fontSize: 12),
                   ),
                 ),
               ),
-            ),
-          );
-        }),
+            );
+          }),
+        ),
       ),
     );
   }
@@ -286,25 +289,14 @@ class _KanaChartScreenState extends State<KanaChartScreen> {
                                   decoration: BoxDecoration(
                                     color: AppColors.washi,
                                     border: Border.all(color: color.withValues(alpha: 0.7)),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: color.withValues(alpha: 0.12),
-                                        blurRadius: 4,
-                                        offset: const Offset(1, 2),
-                                      ),
-                                    ],
+                                    boxShadow: [BoxShadow(color: color.withValues(alpha: 0.12), blurRadius: 4, offset: const Offset(1, 2))],
                                   ),
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         k,
-                                        style: TextStyle(
-                                          fontSize: cols == 3 ? 20 : 24,
-                                          fontWeight: FontWeight.w900,
-                                          color: AppColors.sumi,
-                                          height: 1.1,
-                                        ),
+                                        style: TextStyle(fontSize: cols == 3 ? 20 : 24, fontWeight: FontWeight.w900, color: AppColors.sumi, height: 1.1),
                                       ),
                                       if (_showRomaji)
                                         Text(

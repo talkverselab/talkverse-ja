@@ -175,12 +175,14 @@ class _PhoneticRootsScreenState extends State<PhoneticRootsScreen> {
                     children: [
                       const SealStamp(text: '音符', size: 22),
                       const SizedBox(width: 8),
-                      Text(
+                      Flexible(child: Text(
                         trf('발음부 {0}개 · 한자 {1}자 커버', [_roots.length, total]),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.sumi, letterSpacing: 1),
-                      ),
-                      const Spacer(),
+                      )),
+                      const SizedBox(width: 8),
                       Text(tr('탭 → 한자 가족'), style: TextStyle(fontSize: 10, color: AppColors.sumiLight)),
                     ],
                   ),
@@ -277,14 +279,15 @@ class _RootCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: AppColors.ai),
                     ),
-                    if (root.ko != null)
+                    if (root.ko != null && AppLangPrefs.isKo)
                       Text(
                         '${root.ko}(${root.root})',
                         style: const TextStyle(fontSize: 11, color: AppColors.sumiLight),
                       ),
                     const SizedBox(height: 4),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
+                    Wrap(
+                      spacing: 0,
+                      runSpacing: 2,
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -441,7 +444,7 @@ class _FamilySheet extends StatelessWidget {
                           style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.ai)),
                       const SizedBox(height: 4),
                       Text(
-                        root.ko != null ? trf('발음부 (音符) · {0}({1})', [root.ko, root.root]) : tr('발음부 (音符) family'),
+                        root.ko != null && AppLangPrefs.isKo ? trf('발음부 (音符) · {0}({1})', [root.ko, root.root]) : tr('발음부 (音符) family'),
                         style: const TextStyle(
                             fontSize: 11, color: AppColors.sumiLight, letterSpacing: 1.5, fontWeight: FontWeight.w700),
                       ),

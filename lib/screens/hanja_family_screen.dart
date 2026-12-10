@@ -130,7 +130,7 @@ class _HanjaFamilyScreenState extends State<HanjaFamilyScreen> with SingleTicker
                   decoration: BoxDecoration(color: AppColors.sumi, borderRadius: BorderRadius.circular(12)),
                   child: Text(r.jp, style: const TextStyle(fontSize: 24, color: Colors.white, height: 1)),
                 ),
-                title: Text('${r.hun} ${r.krSound}${r.on.isNotEmpty ? ' · ${r.on}' : ''}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                title: Text(AppLangPrefs.isKo ? '${r.hun} ${r.krSound}${r.on.isNotEmpty ? ' · ${r.on}' : ''}' : (r.on.isNotEmpty ? r.on : r.jp), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                 subtitle: Text(fam.take(10).map((h) => h.jp).join(' ') + (fam.length > 10 ? ' …' : ''), style: const TextStyle(fontSize: 14, color: AppColors.sumiLight)),
                 trailing: Text(trf('{0}자', [fam.length]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
               ),
@@ -174,7 +174,7 @@ class _HanjaFamilyScreenState extends State<HanjaFamilyScreen> with SingleTicker
             },
             leading: SealStamp(text: f.sound, size: 40, color: AppColors.beni),
             title: Text(chars.map((h) => h.jp).join('  '), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.sumi)),
-            subtitle: Text(chars.map((h) => h.hun).join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+            subtitle: Text(chars.map((h) => AppLangPrefs.isKo ? h.hun : h.on).join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.muted)),
             trailing: Text('p.${f.page}', style: const TextStyle(fontSize: 11, color: AppColors.muted)),
           ),
         );
@@ -207,7 +207,7 @@ class _HanjaFamilyScreenState extends State<HanjaFamilyScreen> with SingleTicker
                   child: Column(children: [
                     Text(h?.jp ?? '?', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.1)),
                     const SizedBox(height: 2),
-                    Text(hun, style: const TextStyle(fontSize: 11, color: AppColors.sumiLight)),
+                    if (AppLangPrefs.isKo) Text(hun, style: const TextStyle(fontSize: 11, color: AppColors.sumiLight)),
                     if (h != null && h.on.isNotEmpty) Text(h.on, style: const TextStyle(fontSize: 10.5, color: AppColors.ai, fontWeight: FontWeight.w700)),
                   ]),
                 ),
@@ -250,7 +250,7 @@ class _FamilyDetailState extends State<_FamilyDetail> {
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottomInset(context)),
       children: [
-        Text(trf('{0} 가족 — 소리 부품 「{1}」({2})을 품은 글자 {3}자', [widget.root.hun, widget.root.jp, widget.root.krSound, members.length]), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+        Text(trf('{0} 가족 — 소리 부품 「{1}」({2})을 품은 글자 {3}자', [AppLangPrefs.isKo ? widget.root.hun : widget.root.jp, widget.root.jp, AppLangPrefs.isKo ? widget.root.krSound : widget.root.on, members.length]), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.sumi)),
         const SizedBox(height: 4),
         Text(tr('가운데 씨앗을 누르면 그림이 글자로 바뀌는 모핑, 글자를 누르면 한자 팝업(형성·어원·단어). 선 색 = 한국 한자음이 씨앗과 같은 정도. 테두리 굵은 글자 = JLPT.'), style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4)),
         const SizedBox(height: 12),
@@ -268,7 +268,7 @@ class _FamilyDetailState extends State<_FamilyDetail> {
                 decoration: BoxDecoration(color: AppColors.washiDeep, border: Border.all(color: jlpt.contains(m.code) ? AppColors.ai : AppColors.line), borderRadius: BorderRadius.circular(10)),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Text(m.jp, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.1)),
-                  Text('${m.hun} ${m.krSound}', style: const TextStyle(fontSize: 10, color: AppColors.sumiLight)),
+                  if (AppLangPrefs.isKo) Text('${m.hun} ${m.krSound}', style: const TextStyle(fontSize: 10, color: AppColors.sumiLight)),
                   if (m.on.isNotEmpty) Text(m.on, style: const TextStyle(fontSize: 10, color: AppColors.ai, fontWeight: FontWeight.w700)),
                   if (svc.isAppOnly(widget.root.code, m.code)) Text(tr('앱 판정'), style: const TextStyle(fontSize: 8.5, color: AppColors.kinDeep, fontWeight: FontWeight.w800)),
                 ]),
@@ -289,7 +289,7 @@ class _FamilyDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: AppColors.washi,
-        appBar: AppBar(title: Text('${root.jp} ${root.hun} ${root.krSound}', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15))),
+        appBar: AppBar(title: Text(AppLangPrefs.isKo ? '${root.jp} ${root.hun} ${root.krSound}' : '${root.jp} ${root.on}', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15))),
         body: _FamilyDetail(root: root),
       );
 }
@@ -318,7 +318,7 @@ class _BookDetail extends StatelessWidget {
             child: ListTile(
               onTap: () => open(h),
               leading: Text(h.jp, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: AppColors.sumi)),
-              title: Text('${h.hun} ${h.krSound}${h.on.isNotEmpty ? ' · ${h.on}' : ''}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+              title: Text(AppLangPrefs.isKo ? '${h.hun} ${h.krSound}${h.on.isNotEmpty ? ' · ${h.on}' : ''}' : (h.on.isNotEmpty ? h.on : h.jp), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
               subtitle: Text(h.jp != h.kr ? trf('정자 {0}', [h.kr]) : tr('한·일 자형 같음'), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
               trailing: h.morphFile != null ? const Icon(Icons.play_circle_outline, color: AppColors.beni) : const Icon(Icons.chevron_right, color: AppColors.muted),
             ),
