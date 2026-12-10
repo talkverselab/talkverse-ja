@@ -203,7 +203,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(tr(l.title), style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.sumi)),
-            if (l.desc.isNotEmpty) Text(l.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AppColors.sumiLight)),
+            if (l.desc.isNotEmpty) Text(tr(l.desc), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AppColors.sumiLight)),
             Text(trf('{0}편 · 통과 {1}', [list.length, passed]), style: const TextStyle(fontSize: 12, color: AppColors.muted)),
           ]),
         ),

@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import '../core/l10n.dart';
 import '../core/prefs.dart';
 import 'curriculum_plan.dart';
 import 'paywall_gate.dart';
@@ -363,10 +364,11 @@ class CurriculumService {
   String titleOf(String key) {
     for (final p in plan.prep) {
       for (final l in p.levels) {
-        if (l.key == key) return '${p.title} · ${l.title}';
+        if (l.key == key) return '${tr(p.title)} · ${tr(l.title)}';
       }
     }
-    return levelOf(key)?.title ?? key;
+    final t = levelOf(key)?.title;
+    return t == null ? key : tr(t);
   }
 
   int get passPercent => levelOf()?.pass ?? kPassPercent;

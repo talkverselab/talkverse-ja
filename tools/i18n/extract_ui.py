@@ -93,6 +93,11 @@ def main():
                     nonlocal k; k += 1; return '{%d}' % (k - 1)
                 tpl = re.sub('\0', rep, text)
                 if HAN.search(re.sub(r'\{\d+\}', '', tpl)): T.setdefault(tpl, Path(p).name)
+    # 커리큘럼 단계 제목·설명(assets/curriculum_ja.json — 서버 묶음과 같은 글, 화면에서 tr() 로 감쌈; uk 12-10)
+    cur = json.loads((ROOT / 'assets/curriculum_ja.json').read_text(encoding='utf-8'))
+    for st in cur.get('stages', []) + cur.get('prep', []) + [l for p in cur.get('prep', []) for l in p.get('levels', [])]:
+        for k in ('title', 'desc'):
+            if HAN.search(st.get(k) or ''): S.setdefault(st[k], 'curriculum_ja.json')
     out = ROOT / 'data/i18n/ui_src.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'s': sorted(S), 't': sorted(T)}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
