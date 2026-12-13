@@ -1,6 +1,6 @@
-# 심사 메모(App Review Notes) — 일본어 유니버스 (2026-11-09 전체 다시 씀, 11-18 [Network] 에 원고 받기·수업 영상 추가)
+# 심사 메모(App Review Notes) — 일본어 유니버스 (2026-11-09 전체 다시 씀, 11-18 [Network], 12-13 외부 리뷰로 무료 범위·상품 9개·결제창 위치 갱신)
 
-일본어 유니버스 = 회화·단어·한자·복습 전부 무료 + 맞춤 회화(AI 생성, 첫 1편 무료, 그다음은 이용권 — 한 달 5편·하루 1편, 종합 이용권 한 달 10편) + Talkverse ID 로그인(선택) + 인앱 구입 6개(`docs/STORE_PRODUCTS.md`). 원본은 talkverse-uk `docs/legal/` — 바꾸면 uk 에 알린다. 4.3 차별화 근거는 `docs/store/listing.md`.
+일본어 유니버스 = 무료(글자·발음·단어 기본, 회화 L0 전부·L1 절반·L2~L4 다섯 편씩, JLPT N5·N4) + 유료(그 밖의 회화·커리큘럼 2단계부터·JLPT N3, N1·N2 는 「프로+JLPT」·평생·종합) + 맞춤 회화(AI 생성) + Talkverse ID 로그인(선택) + 인앱 구입 9개(`docs/STORE_PRODUCTS.md`). 원본은 talkverse-uk `docs/legal/` — 바꾸면 uk 에 알린다. 4.3 차별화 근거는 `docs/store/listing.md`.
 
 > 출시 때 잠금을 풀지(전부 무료) 여부는 uk 공지를 따른다(PRICING.md: 최초 출시 빌드 = 한자앱, 출시 때 잠금 없이 전부 무료). 잠금을 풀고 내면 아래 [인앱 구입] 문단은 IAP 등록 여부에 맞게 줄인다.
 
@@ -15,7 +15,7 @@ This app is one of a family of language-specific apps by Universal Talking Lab (
 - Demo account (email sign-in): review@talkverse.uk / password: <paste from Doppler keys/prd TALKVERSE_REVIEW_ACCOUNT> — it owns a pass, so more than one custom dialogue can be created.
 - Account deletion: Settings & Profile → Account → Delete account (confirmation) → personal data is deleted on the server and all sessions are revoked.
 
-[In-app purchases] Auto-renewable subscriptions lang_ja_1m / lang_ja_3m / lang_ja_1y and all_1y (all Talkverse language apps), non-consumables lang_ja_life and all_life ("for as long as the service runs"). Learn tab → Custom dialogue → creating a second one opens the purchase sheet; also Settings & Profile → Pass. The sheet shows price, period, auto-renewal and how to cancel next to the Buy button, nothing is preselected, and it has Restore purchases, Terms of Use and Privacy Policy links. Sign-in is not required to buy or restore.
+[In-app purchases] Auto-renewable subscriptions lang_ja_1m / lang_ja_3m / lang_ja_1y (Pro, up to JLPT N3), lang_ja_exam_1m / _3m / _1y (Pro+JLPT, includes N1·N2) and all_1y (all Talkverse language apps); non-consumables lang_ja_life (includes N1·N2) and all_life ("for as long as the service runs"). Free: letters, pronunciation, basic words, dialogue L0 all / L1 half / five episodes each in L2–L4, JLPT N5·N4. Tapping any lock (e.g. a dialogue in L2 after the first five, curriculum stage 2, an N1·N2 item) opens the purchase sheet — N1·N2 locks show only the products that unlock them; also Settings & Profile → Pass. The sheet has a close (X) button. The sheet shows price, period, auto-renewal and how to cancel next to the Buy button, nothing is preselected, and it has Restore purchases, Terms of Use and Privacy Policy links. Sign-in is not required to buy or restore.
 
 [AI-generated content] Custom dialogues are written by AI on our server from the topic/situation/level the user picks. They are labelled "AI 가 만든 회화" at the top with a Report button (opens an email with the dialogue ID). Limits: 1 free, then 5 per month and 1 per day with a pass (10 per month with the all-languages pass).
 
@@ -30,5 +30,6 @@ This app is one of a family of language-specific apps by Universal Talking Lab (
 
 ## 확인할 것(출시 전)
 
-- `ios/Runner/PrivacyInfo.xcprivacy` 가 없다 — 수집 데이터 종류(이메일·이름·사용자 ID·구매 내역, 추적 없음)와 UserDefaults 사유(CA92.1)를 담은 매니페스트를 Runner 에 추가하고 Xcode 프로젝트 리소스에 넣는다(`docs/store/data_safety.md`).
+- `ios/Runner/PrivacyInfo.xcprivacy` 추가함(12-13) — 표가 바뀌면 `docs/store/data_safety.md` 와 함께 고친다.
+- JLPT 상표: 결제창 아래에 「JLPT 는 일본국제교육지원협회·국제교류기금의 시험이며 주관 기관과 관계없음」 한 줄. 스토어 설명에도 같은 문장을 넣는다.
 - 데모 계정 비밀번호는 Doppler 에서 복사해 메모 칸에만 넣는다(이 파일에 쓰지 않는다).

@@ -16,6 +16,7 @@ import '../services/dialogue_audio.dart';
 import '../services/tts_service.dart';
 import '../services/usage_pages.dart';
 import '../core/tr_text.dart';
+import '../widgets/l0_map.dart';
 
 /// 토크버스 커리큘럼 L0 — 자주 쓰는 문장 200개와 한자 160자, 하루 40문장 × 5일(사용자 2026-12-02 「160자를 5일 안에 … 50 40 30 20 20 누적복습 … L0도 5일기준」).
 /// 한자는 문장에 나오는 차례로 하루 50·40·30·20·18자(巨·殺 는 뺌). 베트남어 과정이 본보기.
@@ -187,6 +188,8 @@ class L0CourseScreen extends StatefulWidget {
 class _L0CourseScreenState extends State<L0CourseScreen> {
   List<L0Item>? _all;
   Set<String> _known = {}, _days = {}, _rev = {};
+  List<L0Place> _places = const [];
+  List<L0Bundle> _bundles = const [];
 
   @override
   void initState() {
@@ -197,8 +200,11 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
   Future<void> _load() async {
     final all = await L0Data.load();
     final k = await L0Progress.known(), d = await L0Progress.days(), r = await L0Progress.reviewed();
+    final pl = await L0Place.load(), bu = await L0Bundle.load();
     if (mounted)
       setState(() {
+        _places = pl;
+        _bundles = bu;
         _all = all;
         _known = k;
         _days = d;
@@ -226,12 +232,61 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
                   L0Meter(L0Data.rate(_known, all)),
                 ]),
               ),
+              if (_places.isNotEmpty && _bundles.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                  child: Text(tr('상황 지도 · 장소를 누르면 그곳에서 쓰는 문장'), style: const TextStyle(color: AppColors.muted, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                ),
+                L0PlaceMap(
+                  key: const ValueKey('l0-map'),
+                  places: _places,
+                  done: {for (final p in _places) p.id: _bundles.where((b) => b.place == p.id && _bundleDone(b)).length},
+                  total: {for (final p in _places) p.id: _bundles.where((b) => b.place == p.id).length},
+                  onTap: (p) => _openPlace(all, p),
+                ),
+                const SizedBox(height: 6),
+              ],
               for (var d = 1; d <= L0Data.dayCount(all); d++) ...[
                 if (d == 1) const SizedBox(height: 14),
                 _dayRow(all, d),
               ],
             ]),
     );
+  }
+
+  bool _bundleDone(L0Bundle b) => b.ids.every(_known.contains);
+
+  /// 장소를 누르면 그 장소의 묶음 목록(하나뿐이면 바로 연다).
+  Future<void> _openPlace(List<L0Item> all, L0Place p) async {
+    final bs = _bundles.where((b) => b.place == p.id).toList();
+    if (bs.isEmpty) return;
+    L0Bundle? pick = bs.length == 1 ? bs.first : null;
+    pick ??= await showModalBottomSheet<L0Bundle>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: AppColors.washi,
+      builder: (c) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text('${p.emoji} ${tr(p.name)}', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+          const SizedBox(height: 6),
+          for (final b in bs)
+            ListTile(
+              leading: Icon(_bundleDone(b) ? Icons.check_circle : Icons.circle_outlined, color: _bundleDone(b) ? AppColors.matcha : AppColors.muted),
+              title: Text(tr(b.title), style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.sumi)),
+              subtitle: Text(trf('{0}문장', [b.ids.length])),
+              trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+              onTap: () => Navigator.pop(c, b),
+            ),
+          const SizedBox(height: 8),
+        ]),
+      ),
+    );
+    if (pick == null || !mounted) return;
+    final byId = {for (final x in all) x.id: x};
+    final items = [for (final id in pick.ids) ?byId[id]];
+    await openFull(context, (_) => L0BundleScreen(place: p, bundle: pick!, items: items));
+    _load();
   }
 
   Widget _dayRow(List<L0Item> all, int d) {
@@ -372,6 +427,85 @@ class _L0DayScreenState extends State<L0DayScreen> {
   }
 }
 
+/// 지도 묶음 화면 — 그 장소에서 쓰는 문장(누르면 들림) + 플래시카드로 확인(아는 문장 체크 = 5일 과정과 같은 기록).
+class L0BundleScreen extends StatefulWidget {
+  final L0Place place;
+  final L0Bundle bundle;
+  final List<L0Item> items;
+  const L0BundleScreen({super.key, required this.place, required this.bundle, required this.items});
+  @override
+  State<L0BundleScreen> createState() => _L0BundleScreenState();
+}
+
+class _L0BundleScreenState extends State<L0BundleScreen> {
+  Set<String> _known = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final k = await L0Progress.known();
+    if (mounted) setState(() => _known = k);
+  }
+
+  @override
+  void dispose() {
+    DialogueAudio.instance.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items = widget.items;
+    return Scaffold(
+      appBar: AppBar(title: Text('${widget.place.emoji} ${tr(widget.bundle.title)}')),
+      body: ListView(padding: EdgeInsets.fromLTRB(16, 12, 16, 32 + bottomInset(context)), children: [
+        L0Meter(L0Data.rate(_known, items)),
+        const SizedBox(height: 10),
+        FilledButton.icon(
+          key: const ValueKey('l0-bundle-review'),
+          onPressed: () async {
+            await openFull(context, (_) => L0ReviewScreen(day: 0, items: items));
+            _load();
+          },
+          icon: const Icon(Icons.style_rounded, size: 18),
+          label: Text(trf('플래시카드로 확인 · {0}문장', [items.length])),
+        ),
+        const SizedBox(height: 14),
+        for (final x in items)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Material(
+              color: AppColors.washi,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: _known.contains(x.id) ? AppColors.matcha : AppColors.line)),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => speakL0(x.ja),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+                  child: Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(x.ja, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.35)),
+                        Text(x.reading, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
+                        const SizedBox(height: 2),
+                        Text(x.ko, style: const TextStyle(fontSize: 14, color: AppColors.sumiLight)),
+                      ]),
+                    ),
+                    Icon(_known.contains(x.id) ? Icons.check_circle : Icons.volume_up_rounded, color: _known.contains(x.id) ? AppColors.matcha : AppColors.muted, size: 20),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
 /// 한자 한 글자 — 글자와 훈음, 길게 누르면 읽기.
 class _KanjiTile extends StatelessWidget {
   final L0Kanji k;
@@ -424,7 +558,7 @@ class _L0ReviewScreenState extends State<L0ReviewScreen> {
 
   Future<void> _finish() async {
     final pct = L0Data.rate(_known, widget.items);
-    await L0Progress.markReviewed(widget.day);
+    if (widget.day > 0) await L0Progress.markReviewed(widget.day); // 0 = 지도 묶음에서 연 복습(날짜 기록 없음)
     final c = await L0Cheer.record(pct);
     if (mounted) setState(() => _cheer = c);
   }

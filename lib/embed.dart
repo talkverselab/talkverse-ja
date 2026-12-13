@@ -22,6 +22,9 @@ import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
 import 'services/purchase.dart';
 import 'usage_log.dart';
+import 'core/display_feature_inset.dart';
+import 'services/dialogue_audio.dart';
+import 'services/tts_service.dart';
 
 export 'core/embed_env.dart' show embedded;
 
@@ -43,15 +46,23 @@ Future<void> embedInit({bool standalone = false}) async {
   embedded = !standalone;
   WidgetsFlutterBinding.ensureInitialized();
   appDb = AppDatabase();
-  await SeedLoader(appDb).seedIfNeeded();
-  await KoReadingPrefs.load();
-  await AppLangPrefs.load();
-  await ReviewService.instance.load();
-  await LearnerPrefs.load();
-  await AchievementService.instance.load();
+  // 준비 작업 하나가 실패해도 시작 화면에 멈추지 않고 기본값으로 연다(외부 리뷰 12-13)
+  Future<void> safe(String what, Future<void> Function() f) async {
+    try {
+      await f();
+    } catch (e) {
+      debugPrint('embedInit: $what failed $e');
+    }
+  }
+  await safe('seed', () => SeedLoader(appDb).seedIfNeeded());
+  await safe('koReading', KoReadingPrefs.load);
+  await safe('appLang', AppLangPrefs.load);
+  await safe('review', ReviewService.instance.load);
+  await safe('learner', LearnerPrefs.load);
+  await safe('achievement', AchievementService.instance.load);
   // Talkverse ID 로그인(선택) + 스토어 결제 — 통합 앱이면 결제 스트림은 공용 결제가 넘겨준다(Purchase.ownStream)
   Account.load(); // 저장된 로그인 표시 + 뒤에서 토큰 갱신(기다리지 않음)
-  await Entitlement.load();
+  await safe('entitlement', Entitlement.load);
   // 화면 열람 기록(환불 규정의 열람률) — 실패해도 앱 동작에는 영향 없음
   int? build;
   try {
@@ -92,18 +103,27 @@ Future<void> embedInit({bool standalone = false}) async {
       jlpt[r.data['surface'] as String] = r.data['j'] as int;
     }
   } catch (_) {}
-  _syncFirst = await ContentSync.instance.init(
-    large: wide,
-    female: LearnerPrefs.isFemale,
-    jlpt: jlpt,
-  );
+  // 그림·음성 목록 확인은 10초까지만 기다린다(못 받으면 내려받기 화면 없이 연다 — 받기는 설정에서)
+  try {
+    _syncFirst = await ContentSync.instance
+        .init(large: wide, female: LearnerPrefs.isFemale, jlpt: jlpt)
+        .timeout(const Duration(seconds: 10));
+  } catch (e) {
+    debugPrint('embedInit: ContentSync $e');
+    _syncFirst = false;
+  }
 }
 
 /// 앱이 뒤로 가면 모아 둔 열람 기록을 보낸다.
 class _UsageFlush with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused) UsageLog.flush();
+    if (state == AppLifecycleState.paused) {
+      UsageLog.flush();
+      // 뒤로 가면 소리를 멈춘다(외부 리뷰 12-13 — 듣던 회화·발음이 계속 나오던 것)
+      DialogueAudio.instance.stop();
+      TtsService.instance.stop();
+    }
   }
 }
 
@@ -154,11 +174,17 @@ class JapaneseUniverseApp extends StatelessWidget {
               WidgetsBinding.instance.addPostFrameCallback(
                 (_) => onOrientation!(mq.size.shortestSide),
               );
+            // 한자는 일본 자형으로(휴대폰 언어가 한국어·중국어여도 直·骨·海 가 일본 교재 모양) — 중국어(번체) 화면만 빼고(외부 리뷰 12-13)
+            Widget inner = child ?? const SizedBox.shrink();
+            if (UiLang.code != 'zh-Hant') {
+              inner = DefaultTextStyle.merge(style: const TextStyle(locale: Locale('ja', 'JP')), child: inner);
+            }
             final body = MediaQuery(
               data: mq.copyWith(
                 textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2),
               ),
-              child: child ?? const SizedBox.shrink(),
+              // 두 화면 기기(듀오)·좌우 시스템 여백 — 모든 화면 공통 여백(외부 리뷰 12-13, vi 와 같은 틀)
+              child: DisplayFeatureInset(child: inner),
             );
             return kReviewOpen ? Banner(message: '리뷰용', location: BannerLocation.topEnd, color: const Color(0xFFD32F2F), child: body) : body;
           },

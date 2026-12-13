@@ -131,7 +131,13 @@ class _MainScreenState extends State<MainScreen> {
     );
     // 폰(한 화면): 하단 탭 + 내용 전체 화면
     if (!isWide(context)) {
-      return Scaffold(
+      // 뒤로 가기: 다른 탭이면 먼저 「배우기」로, 거기서 한 번 더 누르면 앱을 닫는다(외부 리뷰 12-13)
+      return PopScope(
+        canPop: _index == 0,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && _index != 0) setState(() => _index = 0);
+        },
+        child: Scaffold(
         appBar: appBar,
         body: stack,
         bottomNavigationBar: NavigationBar(
@@ -146,6 +152,7 @@ class _MainScreenState extends State<MainScreen> {
               ),
           ],
         ),
+      ),
       );
     }
     // 넓은 화면(아이패드·안드로이드 태블릿·폴드 펼침): 레일 + 왼쪽 칸(탭 목록) | 오른쪽 칸(연 화면). 두 칸까지만.
@@ -591,16 +598,19 @@ class _LearnTabState extends State<LearnTab> {
                 },
               ),
             _section(tr('시험 대비')),
-            _NavRow(
-              seal: 'N1',
-              sealColor: AppColors.beniDeep,
-              title: tr('JLPT 대비'),
-              subtitle: tr('N5~N1 · 날짜별 계획과 체크'),
-              onTap: () async {
-                if (!await PaywallGate.passLevel(context, 1, false) || !context.mounted) return;
-                openPane(context, (_) => const JlptPrepScreen());
-              },
-            ),
+            // N1 시험 날까지의 날짜별 계획(prep_n1.json, 시험 2026-12-06) — 시험이 지나면 메뉴를 내린다(외부 리뷰 12-13: 지난 날짜만 보임).
+            // 다음 시험 계획을 새로 만들면 kJlptPrepExam 을 그 날짜로.
+            if (!DateTime.now().isAfter(kJlptPrepExam.add(const Duration(days: 1))))
+              _NavRow(
+                seal: 'N1',
+                sealColor: AppColors.beniDeep,
+                title: tr('JLPT 대비'),
+                subtitle: tr('N1 · 시험 날까지 날짜별 계획과 체크'),
+                onTap: () async {
+                  if (!await PaywallGate.passLevel(context, 1, false) || !context.mounted) return;
+                  openPane(context, (_) => const JlptPrepScreen());
+                },
+              ),
             _NavRow(
               seal: '級',
               sealColor: AppColors.matcha,

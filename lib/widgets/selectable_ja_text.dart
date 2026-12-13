@@ -124,6 +124,9 @@ class _SelectableJaTextState extends State<SelectableJaText> {
   }
 
   /// 문장을 레마 표면형 단위로 쪼갠다(긴 표면형 우선, 왼쪽부터 탐욕 매칭). 레마에 안 걸리는 글자는 한 글자씩.
+  /// 줄 머리에 오면 안 되는 닫는 부호(禁則).
+  static const _closing = {'、', '。', '，', '．', '！', '？', '!', '?', '」', '』', '）', ')', '】', '〕', '・', 'ー', '…', 'ゃ', 'ゅ', 'ょ', 'っ', '〜', '：', ':', '；', ','};
+
   List<_Span> _split() {
     final chars = widget.text.characters.toList();
     final lemmas = [...widget.lemmas.where((l) => l.surface.isNotEmpty)]..sort((a, b) => b.surface.length.compareTo(a.surface.length));
@@ -165,7 +168,8 @@ class _SelectableJaTextState extends State<SelectableJaText> {
   @override
   Widget build(BuildContext context) {
     final style = widget.style ?? const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.3);
-    final rubyStyle = TextStyle(fontSize: (style.fontSize ?? 20) * 0.5, color: AppColors.ai, fontWeight: FontWeight.w700, height: 1.0);
+    // 후리가나는 본문의 0.6배, 11 밑으로는 줄이지 않는다(외부 리뷰 12-13: 반 크기라 읽기 어려움)
+    final rubyStyle = TextStyle(fontSize: ((style.fontSize ?? 20) * 0.6).clamp(11.0, 40.0), color: AppColors.ai, fontWeight: FontWeight.w700, height: 1.0);
     final spans = _split();
     return ListenableBuilder(
       listenable: Listenable.merge([LearnerPrefs.furigana, LearnerPrefs.cumWords]),
@@ -186,7 +190,7 @@ class _SelectableJaTextState extends State<SelectableJaText> {
               child: InkWell(
                 onTap: () { setState(() => _focused = i); _openCum(w); },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 1),
+                  padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4), // 누르는 칸을 넓게(외부 리뷰 12-13)
                   decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0xFFF5B800), width: 2.4))),
                   child: Text(w, style: style),
                 ),
@@ -196,7 +200,16 @@ class _SelectableJaTextState extends State<SelectableJaText> {
           }
           if (sp.lemma == null) {
             final c = sp.text;
-            if (!KanjiIndexService.isKanji(c)) { children.add(Text(c, style: style)); continue; }
+            if (!KanjiIndexService.isKanji(c)) {
+              // 닫는 문장부호는 앞 낱말에 붙여 줄 머리로 넘어가지 않게(외부 리뷰 12-13, 일본어 줄바꿈 규칙)
+              if (_closing.contains(c) && children.isNotEmpty) {
+                final prev = children.removeLast();
+                children.add(Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [prev, Text(c, style: style)]));
+              } else {
+                children.add(Text(c, style: style));
+              }
+              continue;
+            }
             final focused = _focused == i;
             final highlighted = widget.highlightText != null && widget.highlightText!.contains(c);
             children.add(Material(
@@ -204,7 +217,7 @@ class _SelectableJaTextState extends State<SelectableJaText> {
               child: InkWell(
                 onTap: () { setState(() => _focused = i); _openChar(c); },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 1),
+                  padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4), // 누르는 칸을 넓게(외부 리뷰 12-13)
                   decoration: BoxDecoration(border: Border(bottom: BorderSide(color: (style.color ?? AppColors.sumi).withValues(alpha: 0.35), width: 1))),
                   child: Text(c, style: style),
                 ),
@@ -221,7 +234,7 @@ class _SelectableJaTextState extends State<SelectableJaText> {
           // 한자 글자 탭 → 한자 시트, 가나 부분 탭/아무 데나 길게 → 단어창
           final firstKanji = hasKanji ? mid.characters.firstWhere(KanjiIndexService.isKanji, orElse: () => '') : '';
           Widget piece(String t, {bool kanji = false}) => Container(
-                padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 1),
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4), // 누르는 칸을 넓게(외부 리뷰 12-13)
                 decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: (inDict ? AppColors.ai : (style.color ?? AppColors.sumi)).withValues(alpha: kanji ? 0.5 : 0.25), width: inDict ? 1.2 : 1)),
                 ),

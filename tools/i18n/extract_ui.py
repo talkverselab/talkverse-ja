@@ -93,11 +93,22 @@ def main():
                     nonlocal k; k += 1; return '{%d}' % (k - 1)
                 tpl = re.sub('\0', rep, text)
                 if HAN.search(re.sub(r'\{\d+\}', '', tpl)): T.setdefault(tpl, Path(p).name)
+        # 보간 식 안의 tr('…')·trf('…') 도 뽑는다 — 위 literals() 는 식 안 문자열을 건너뛴다(외부 리뷰 12-13: 「구매」 등 41개 누락)
+        src = Path(p).read_text(encoding='utf-8')
+        for m in re.finditer(r"\btrf?\(\s*'((?:[^'\\$]|\\.)*)'", src):
+            t = m.group(1).replace("\\'", "'").replace('\\n', '\n')
+            if HAN.search(t):
+                S.setdefault(t, Path(p).name)
     # 커리큘럼 단계 제목·설명(assets/curriculum_ja.json — 서버 묶음과 같은 글, 화면에서 tr() 로 감쌈; uk 12-10)
     cur = json.loads((ROOT / 'assets/curriculum_ja.json').read_text(encoding='utf-8'))
     for st in cur.get('stages', []) + cur.get('prep', []) + [l for p in cur.get('prep', []) for l in p.get('levels', [])]:
         for k in ('title', 'desc'):
             if HAN.search(st.get(k) or ''): S.setdefault(st[k], 'curriculum_ja.json')
+    # L0 상황 지도 — 장소 이름·묶음 제목(화면에서 tr() 로 감쌈, 12-13)
+    for p in json.loads((ROOT / 'assets/data/map_places.json').read_text(encoding='utf-8'))['places']:
+        S.setdefault(p['name'], 'map_places.json')
+    for b in json.loads((ROOT / 'assets/data/sentences/ja_l0_bundles.json').read_text(encoding='utf-8'))['sets']:
+        S.setdefault(b['title'], 'ja_l0_bundles.json')
     out = ROOT / 'data/i18n/ui_src.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'s': sorted(S), 't': sorted(T)}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')

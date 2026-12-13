@@ -46,7 +46,8 @@ class PaywallGate {
   static Future<bool> passLevel(BuildContext context, int jlpt, bool free, {bool byLevel = true}) async {
     bool ok() => byLevel ? openFor(jlpt) : paidOpen(jlpt);
     if (free || ok()) return true;
-    await PaywallScreen.show(context);
+    // N1·N2 잠금은 그 급을 여는 상품(프로+JLPT·평생·종합)만 보이는 결제창(외부 리뷰 12-13 — 일반 프로를 사도 안 열리던 것)
+    await PaywallScreen.show(context, exam: examLevel(jlpt));
     return ok();
   }
 }

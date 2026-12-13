@@ -36,7 +36,8 @@ class LegalLinks extends StatelessWidget {
 class RefundNote extends StatelessWidget {
   final int? pct;
   const RefundNote({super.key, this.pct});
-  static String text([int? pct]) => trf('유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다', [pct ?? RefundRule.blockPct]);
+  // 앱이 환불 불가를 못 박지 않는다 — 환불은 스토어 정책(외부 리뷰 12-13). pct 는 예전 호출 호환용.
+  static String text([int? pct]) => tr('환불은 구입한 스토어의 정책에 따릅니다.');
   @override
   Widget build(BuildContext context) => InkWell(
         onTap: () => Legal.open(RefundRule.url),

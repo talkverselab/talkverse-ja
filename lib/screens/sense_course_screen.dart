@@ -485,15 +485,22 @@ class LessonVideo extends StatefulWidget {
   State<LessonVideo> createState() => _LessonVideoState();
 }
 
-class _LessonVideoState extends State<LessonVideo> {
+class _LessonVideoState extends State<LessonVideo> with WidgetsBindingObserver {
   VideoPlayerController? _c;
   bool _failed = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     if (widget.url.isEmpty) return;
     _start();
+  }
+
+  /// 앱이 뒤로 가면 영상을 멈춘다(외부 리뷰 12-13).
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _c?.pause();
   }
 
   /// 서버가 영상을 오래 캐시하므로, 물어볼 때는 시각을 붙여 캐시를 피하고 재생 주소에는 파일 지문(etag)을 붙인다
@@ -521,6 +528,7 @@ class _LessonVideoState extends State<LessonVideo> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _c?.dispose();
     super.dispose();
   }

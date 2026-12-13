@@ -1,13 +1,14 @@
-# 데이터 안전 / 앱 개인정보 보호 답안 — 일본어 유니버스 (2026-11-09 전체 다시 씀)
+# 데이터 안전 / 앱 개인정보 보호 답안 — 일본어 유니버스 (2026-11-09 전체 다시 씀, 12-13 외부 리뷰로 사용 데이터·상품 9개·매니페스트 반영)
 
 원본은 talkverse-uk `docs/legal/` — 바꾸면 uk 에 알린다. 방침: https://talkverse.uk/talkverse/ja/privacy/ (2026-11-09 uk 가 동기화 없음·회화 음성 파일·삭제 경로·구독을 반영).
 
 ## 앱 사실(2026-11-09 빌드 기준)
 
 - **로그인은 선택**(Apple·Google·카카오·네이버, 심사용 이메일; 서버 auth.talkverse.uk = Cloudflare). 로그인하면 이메일·이름(제공자가 주는 범위)·계정 ID·세션 토큰을 서버에 저장. **학습 기록 동기화는 없다** — 학습 기록·설정은 기기 안(shared_preferences·로컬 DB)에만.
-- **인앱 구입 6개**: 자동 갱신 구독 `lang_ja_1m`·`_3m`·`_1y`·`all_1y`, 비소모성 `lang_ja_life`·`all_life`. 결제는 App Store/Google Play, 앱·서버는 영수증(거래 번호·상품 ID)만 확인.
+- **인앱 구입 9개**: 자동 갱신 구독 `lang_ja_1m`·`_3m`·`_1y`, 프로+JLPT `lang_ja_exam_1m`·`_3m`·`_1y`, 종합 `all_1y`, 비소모성 `lang_ja_life`·`all_life`. 결제는 App Store/Google Play, 앱·서버는 영수증(거래 번호·상품 ID)만 확인.
 - **맞춤 회화(AI 생성)**: 요청 내용(주제·상황·레벨·선택한 이름)과 기기 식별자(앱이 만든 무작위 값)를 talkverse.uk(Cloudflare D1)에 저장, 로그인했으면 이용권 확인용 토큰을 함께 보냄. 화면에 「AI 가 만든 회화」 표시와 신고(메일) 버튼.
 - **내려받는 것**: 장면·단어 그림, 회화 음성 파일(mp4, 서버에서 미리 만든 것), 한자 정보 — 기기에 저장. 사용자 음성은 보내지 않는다(마이크 권한 없음).
+- **화면 이용 기록(사용 데이터)**: 로그인한 경우에만 어떤 유료 화면을 열었는지(화면 ID·날짜·앱 빌드)를 계정에 기록 — 환불 규정의 열람률 확인용. 로그인 전에는 쌓지 않고, 로그아웃·탈퇴 때 기기에 남은 기록을 지운다(`lib/usage_log.dart`).
 - 광고·분석·크래시·추적 SDK 없음. 권한 = 인터넷만(2026-11-09 Android 설치 권한·iOS 마이크/음성 인식 설명문 삭제).
 
 ## App Store — 앱 개인정보 보호
@@ -21,12 +22,13 @@
 | 식별자 → 기기 ID | 수집(맞춤 회화 요청용 무작위 기기 식별자) · 앱 기능 · 사용자와 연결 안 됨(로그인 시 연결될 수 있음) · 추적 아님 |
 | 구매 → 구매 내역 | 수집(이용권 복원·기기 간 공유) · 앱 기능 · 사용자와 연결 · 추적 아님 |
 | 사용자 콘텐츠 → 기타 | 수집(맞춤 회화 요청 문구) · 앱 기능 · 추적 아님 |
-| 위치·건강·금융·사용 데이터·진단·검색·브라우징·오디오 | **수집 안 함** |
+| 사용 데이터 → 제품 상호작용 | 수집(화면 이용 기록, 로그인한 경우만) · 앱 기능(환불 규정 열람률) · 사용자와 연결 · 추적 아님 |
+| 위치·건강·금융·진단·검색·브라우징·오디오 | **수집 안 함** |
 | 추적(ATT) | **아니요** |
 
-### Privacy Manifest(PrivacyInfo.xcprivacy) — **아직 없음, 출시 전 추가**
+### Privacy Manifest(PrivacyInfo.xcprivacy) — `ios/Runner/PrivacyInfo.xcprivacy` 추가함(12-13, Runner 리소스)
 - `NSPrivacyTracking` = false, `NSPrivacyTrackingDomains` = 빈 값.
-- `NSPrivacyCollectedDataTypes`: EmailAddress·Name·UserID·DeviceID·PurchaseHistory·OtherUserContent(linked 는 위 표대로, tracking=false, purpose=AppFunctionality).
+- `NSPrivacyCollectedDataTypes`: ProductInteraction·EmailAddress·Name·UserID·DeviceID·PurchaseHistory·OtherUserContent(linked 는 위 표대로, tracking=false, purpose=AppFunctionality).
 - 필수 사유 API: UserDefaults `CA92.1`(shared_preferences), 파일 타임스탬프 `C617.1`(path_provider·캐시 확인에 쓰면). 플러그인 자체 매니페스트와 겹쳐도 무방.
 
 ## Google Play — 데이터 보안
@@ -34,7 +36,7 @@
 | 질문 | 답 |
 |---|---|
 | 사용자 데이터를 수집·공유하나요? | **수집 예**, 공유 없음 |
-| 수집 항목 | 개인 정보 → 이메일 주소·이름(선택, 계정 관리) · 사용자 ID(계정 관리) / 기기 또는 기타 ID(맞춤 회화 요청) / 금융 정보 → 구매 내역(이용권) / 앱 활동 → 기타 사용자 생성 콘텐츠(맞춤 회화 요청 문구) |
+| 수집 항목 | 개인 정보 → 이메일 주소·이름(선택, 계정 관리) · 사용자 ID(계정 관리) / 기기 또는 기타 ID(맞춤 회화 요청) / 금융 정보 → 구매 내역(이용권) / 앱 활동 → 앱 상호작용(화면 이용 기록, 로그인한 경우만, 계정과 연결) · 기타 사용자 생성 콘텐츠(맞춤 회화 요청 문구) |
 | 필수 여부 | 모두 선택(로그인·구매·맞춤 회화를 써야만) |
 | 전송 중 암호화 | 예(HTTPS) |
 | 삭제 요청 | 예 — 앱 「설정 및 프로필 → 계정 → 계정 삭제」 + https://talkverse.uk/account/delete |

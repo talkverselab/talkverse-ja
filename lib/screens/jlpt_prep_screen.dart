@@ -22,6 +22,8 @@ import '../core/tr_text.dart';
 
 /// JLPT 대비 — 시험 날까지 날짜별 계획(사용자 지시 2026-11-28). 데이터 `assets/data/jlpt/prep_n1.json`.
 /// 날마다 할 일을 체크하고, 단어 단원·한자 퀴즈는 앱 안 화면으로 바로 연다. 교재는 「교재 N장」으로만 적는다(책 이름·쪽수는 싣지 않음).
+/// 계획의 시험 날(prep_n1.json exam.date 와 같게) — 지나면 홈에서 메뉴를 내린다.
+final kJlptPrepExam = DateTime(2026, 12, 6);
 const _kDoneKey = 'jlpt_prep_done';
 const _kAsset = 'assets/data/jlpt/prep_n1.json';
 const _kUnit = 20;
