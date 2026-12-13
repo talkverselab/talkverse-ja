@@ -22,7 +22,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.47.7
+          flutter-version: 3.50.1
           cache: true
 
       # 서명 키·비밀번호는 저장소 비밀값에서만 읽는다(파일에 적지 않음). 없으면 빌드를 멈춘다(시험용 키로 내지 않음).

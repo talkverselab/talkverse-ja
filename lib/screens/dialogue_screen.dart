@@ -75,6 +75,11 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
           : ListView(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottomInset(context)),
               children: [
+                // 「토크버스 필수 회화」 같은 묶음(편 파일의 series 태그) — 맨 위 줄. 서버 원고로 태그를 달거나 빼면 빌드 없이 오르내린다.
+                for (final s in svc.seriesNames) ...[
+                  SeriesRow(series: s, count: svc.seriesList(s).length, onTap: () => openPane(context, (_) => DialogueListScreen.series(series: s))),
+                  const SizedBox(height: 10),
+                ],
                 _TodayCut(level: level),
                 const SizedBox(height: 10),
                 // 맞춤 회화는 워커가 켜질 때까지 숨김(홈 메뉴와 같은 스위치 — 심사 2026-11-23 점검에서 이 입구가 남아 있던 것 발견)
@@ -193,19 +198,72 @@ class _IslandRow extends StatelessWidget {
       );
 }
 
-/// 주제의 편 목록.
+/// 묶음 이름의 화면 문구 — 「토크버스 필수 회화」는 화면 언어 묶음에 들어 있다(그 밖의 새 이름은 번역이 생길 때까지 그대로).
+String seriesLabel(String series) => series == '토크버스 필수 회화' ? tr('토크버스 필수 회화') : tr(series);
+
+/// 「★ 필수」 뱃지 — series 태그가 있는 편.
+class EssentialBadge extends StatelessWidget {
+  const EssentialBadge({super.key});
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+        decoration: BoxDecoration(color: const Color(0xFFFFF3C4), borderRadius: BorderRadius.circular(999), border: Border.all(color: const Color(0xFFE8B931))),
+        child: Text(tr('★ 필수'), style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: Color(0xFF8A5A00))),
+      );
+}
+
+/// 회화 목록 맨 위 묶음 줄(「⭐ 토크버스 필수 회화 · n편」).
+class SeriesRow extends StatelessWidget {
+  final String series;
+  final int count;
+  final VoidCallback onTap;
+  const SeriesRow({super.key, required this.series, required this.count, required this.onTap});
+  @override
+  Widget build(BuildContext context) => Container(
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: [Color(0xFFFFF8DC), Color(0xFFFFFDF3)]),
+          border: Border.all(color: const Color(0xFFE8B931), width: 1.4),
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: kCardShadow,
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: ListTile(
+            onTap: onTap,
+            leading: const Text('⭐', style: TextStyle(fontSize: 26)),
+            title: Row(children: [
+              Flexible(child: Text(seriesLabel(series), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: AppColors.sumi))),
+              const SizedBox(width: 6),
+              const EssentialBadge(),
+            ]),
+            subtitle: Text(trf('{0}편', [count]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+            trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+          ),
+        ),
+      );
+}
+
+/// 주제의 편 목록(또는 묶음의 편 목록).
 class DialogueListScreen extends StatelessWidget {
   final String region;
   final String island;
-  const DialogueListScreen({super.key, required this.region, required this.island});
+  final String? series;
+  const DialogueListScreen({super.key, required this.region, required this.island}) : series = null;
+  const DialogueListScreen.series({super.key, required String this.series})
+      : region = '',
+        island = '';
 
   @override
   Widget build(BuildContext context) {
-    final list = DialogueService.instance.list(region: region, island: island);
+    final svc = DialogueService.instance;
+    final list = series != null ? svc.seriesList(series!) : svc.list(region: region, island: island);
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(
-        title: Text('${DialogueService.islandEmoji[island] ?? ''} ${tr(DialogueService.islandKo[island] ?? island)} · ${dialogueLevelLabel(region)}',
+        title: Text(
+            series != null
+                ? '⭐ ${seriesLabel(series!)}'
+                : '${DialogueService.islandEmoji[island] ?? ''} ${tr(DialogueService.islandKo[island] ?? island)} · ${dialogueLevelLabel(region)}',
             style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15)),
       ),
       body: ListView.separated(
@@ -225,7 +283,13 @@ class DialogueListScreen extends StatelessWidget {
                   openWide(context, (_) => DialogueScreen(dialogue: d)); /* 넓은 화면: 레일만 남기고 목록 칸까지 — 좌 그림·우 스크립트(사용자 지시 2026-11-10) */
                 },
                 leading: Text(d.emoji, style: const TextStyle(fontSize: 24)),
-                title: Text(d.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                title: d.essential
+                    ? Row(children: [
+                        Flexible(child: Text(d.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi))),
+                        const SizedBox(width: 6),
+                        const EssentialBadge(),
+                      ])
+                    : Text(d.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                 subtitle: Text('${d.isChat ? '💬 ' : ''}${d.sceneShown}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.3)),
                 trailing: locked ? const LockBadge() : Text(trf('{0}턴', [d.turns.length]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
               ),

@@ -107,6 +107,10 @@ class Dialogue {
   final String? art; // 편 대표 장면 그림 URL(나중에 채움)
   /// 무료 표시 — 편 파일의 `free`(서버 원고로 바꿀 수 있음, 2026-12-03 vi 와 같은 무료 범위). 없으면 [isDialogueFree] 기본 규칙.
   final bool? free;
+  /// 묶음 이름(편 파일의 `series`, 서버 원고로 바꿀 수 있음) — 값이 있는 편은 회화 목록 맨 위 줄에 「★ 필수」 뱃지와 함께 보인다(2026-12-14).
+  /// 편 id 를 코드에 박지 않는다: 서버 원고에서 태그를 달거나 빼면 빌드 없이 맨 위 줄에 오르내린다.
+  final String series;
+  bool get essential => series.isNotEmpty;
   const Dialogue({
     required this.id,
     required this.region,
@@ -123,6 +127,7 @@ class Dialogue {
     this.approved,
     this.art,
     this.free,
+    this.series = '',
   });
   factory Dialogue.fromJson(Map<String, dynamic> j) => Dialogue(
         id: j['id'] as String,
@@ -140,6 +145,7 @@ class Dialogue {
         approved: j['approved'] as String?,
         art: j['art'] as String?,
         free: j['free'] is bool ? j['free'] as bool : null,
+        series: (j['series'] as String? ?? '').trim(),
       );
   bool get isChat => kind == 'chat';
   /// 화면에 보일 턴: 생성 음성이 있으면 그 음성이 읽는 본문(학습자 성별판, 이름이 들어간 글) — 듣는 말과 글이 같아야 한다(2026-11-06).
@@ -264,6 +270,12 @@ class DialogueService {
     out.sort((a, b) => a.orderKey.compareTo(b.orderKey));
     return out;
   }
+
+  /// 묶음(series) 이름들 — 편이 있는 것만, 이름 순.
+  List<String> get seriesNames => (_byId.values.where((d) => d.essential).map((d) => d.series).toSet().toList()..sort());
+
+  /// 묶음의 편 — 편 id 순(tv_01, tv_02 …).
+  List<Dialogue> seriesList(String series) => _byId.values.where((d) => d.series == series).toList()..sort((a, b) => a.id.compareTo(b.id));
 
   /// 레벨별 주제 목록(편이 있는 주제만, 고정 순서).
   List<String> islandsOf(String region) {
