@@ -234,6 +234,12 @@ class DialogueService {
     });
   }
 
+  /// 원고를 다시 읽는다(서버 판을 바꿔 끼운 뒤 — 시험·설정 화면).
+  Future<void> reload() async {
+    await _readAll();
+    revision.value++;
+  }
+
   /// 원고가 서버 판으로 바뀌어 다시 읽힐 때마다 오른다.
   final ValueNotifier<int> revision = ValueNotifier(0);
 
