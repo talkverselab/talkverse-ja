@@ -1,17 +1,16 @@
-# 일본어유니버스 — 세션 인수인계 (2026-12-10)
+# 일본어유니버스 — 세션 인수인계 (2026-12-13)
 
 > 새 세션은 `~/talkverse/CLAUDE.md` → `CHANGES.md` → `VI_STANDARD.md` → 이 파일 순서로 읽는다. 이 저장소의 CLAUDE.md 는 12-02 사용자 지시로 지웠다(기준 = VI_STANDARD·NOTICES·이 파일). 기기·계정은 `~/.claude/CLAUDE.md`, 출시 점검표·사용자 리뷰 안내는 `~/talkverse/READY/ja.md`(맨 위).
 
-## 1. 지금 상태(12-10 18:20 — uk 지시로 세션 닫음)
+## 1. 지금 상태(12-13 — uk RELAY_from_uk_20261213 외부 리뷰 수정 + L0 상황 지도 끝, uk 가 닫으라 할 때까지 대기)
 - **출시 일정**: 일본어 사용자 리뷰 12-22~24 → 제출 12-28(월). `~/talkverse/READY/_schedule.tsv`.
-- **빌드**: 제출 후보 안드 **174**(9b016b4, https://apps.talkverse.uk/Ultzu/1323) · 리뷰용 빌드 1(24e1fe5, https://apps.talkverse.uk/j2HZ1/1217 — 174 기준으로 다시 만들려면 `tools/review_build.sh <번호>`). iOS 단독 빌드는 uk 판단으로 안 올림(마지막 2612032011).
-- **서버 원고 rev 27**(`assets/data/script_rev.json`). 화면 문구를 바꾸면 `extract_ui.py` → `pack_ui.py` → `python3 tools/script_publish.py --publish` → script_rev.json 커밋. 사용자 「서버 접근 영구 허용」(12-08) — 범위는 이 앱의 원고·뜻풀이 올리기.
-- **번역**: 뜻풀이 20개 언어 빠짐 0, 화면 문구 빈칸 채움(45b33b3), 커리큘럼 단계 이름·설명(3a226c7).
-- **영어 화면 네 곳 확인 끝**(uk EN_SCREEN_CHECK, 9b016b4): 컷 `~/talkverse/READY/shots/ja/en_check/`(13장 + en_check.jpg), 시험 `integration_test/en_check_test.dart`(컷마다 남은 한글을 `HANGUL:` 로 찍음 — 마지막 실행 0건). 이용권 위 「Language Sense from S6」 확인.
-- **회화 음성**: 새 회화 114편 VoxCPM2 끝(조각 1,985, 미달 53 은 최선판), 서버 매니페스트·mp4 받기·받아쓰기 일치 확인.
-- uk 화면 리뷰 2차 통과(`READY/shots/ja/REVIEW.md`).
-- 뒤에서 도는 것: 없음.
-- **사용자 결정 필요(손대지 않음)**: ① 발음부·한자 가족 메뉴는 「한국 한자음과 같은가」를 기준으로 짠 한국어 화자용 내용이다(제목 「Phonetic component + Sino-Korean…」, 「Fully shared = 음독과 한국 한자음이 같음」). 다른 화면 언어에선 훈음만 숨겼다 — 메뉴를 숨길지 그대로 둘지. ② 언어감각 영상은 한국어 자막이 박혀 있어 다른 언어 화면엔 「The video is in Korean」 한 줄만 넣었다.
+- **빌드**: 제출 후보 안드 **175**(6e1ee8d·3532ed6, https://apps.talkverse.uk/Ultzu/1371, PC 백업 `D:\OneDrive\app project\japanese_universe\`). iOS 는 이번에 안 올림. 리뷰용 빌드는 `tools/review_build.sh <번호>`(제출 빌드에 REVIEW_OPEN 금지).
+- **안드로이드 빌드 판**: Gradle 9.5.0 · AGP 9.1.1 · Kotlin 2.4.0(Flutter 3.50 최소, `kotlin-android`·`kotlinOptions` 뺌). 릴리스는 `android/key.properties` 가 없으면 빌드가 멈춘다(디버그 키 서명 안 함). GitHub 「Release APK」 워크플로는 손으로만(자체 업데이트를 뺐으므로), 서명은 비밀값 `ANDROID_RELEASE_*` 4개 — **아직 저장소에 없음(사용자가 넣어야 CI 빌드 가능)**.
+- **서버 원고 rev 28**. 화면 문구: `extract_ui.py`(이제 `${tr('…')}` 식 안 문구도 뽑음) → tr/<코드>.json → `pack_ui.py` → `script_publish.py --publish` → script_rev.json 커밋.
+- **12-13 리뷰 수정 요약**: 결제(buy·restore 예외·30초 제한, 기한 지난 구독은 「복원됨」 아님, 영수증 400 만 버림, 안드 구독 기한 = 스토어가 돌려주면 지금+3일, 안드 구독 바꾸기 ChangeSubscriptionParam) · 결제창(X, N1·N2 잠금은 시험 포함 상품만, 일반/JLPT 포함/종합 묶음, 해지 「설정 → …」, 환불은 스토어 정책, JLPT 상표 한 줄) · 이용 기록 공용판(로그인 때만, 로그아웃·탈퇴 때 비움) · 탈퇴 창에 「구독은 스토어에서 따로 해지」 · 로그인·탈퇴 15초 제한 · 시작 작업 실패해도 열림·내려받기 확인 10초 제한 · 내려받기 화면은 용량 보이고 「지금 받기/나중에(멈춤)」 · 뒤로 가면 회화·발음·영상 멈춤 · 폰 탭 뒤로 가기는 「배우기」로 먼저 · 듀오 좌우 여백(`lib/core/display_feature_inset.dart`, vi 판) · 한자 일본 자형(locale ja, 번체 화면 제외) · 후리가나 0.6배(최소 11)·닫는 부호 줄 머리 금지·탭 칸 넓힘 · JLPT 대비 메뉴는 시험(12-06) 지나면 숨김(`kJlptPrepExam`) · 자체 업데이트 코드·FileProvider 삭제 · PrivacyInfo.xcprivacy · data_safety·review_notes 갱신 · 번역 79줄 × 20.
+- **L0 상황 지도**: `lib/widgets/l0_map.dart`, 그림 `assets/images/map/l0_town.jpg`(서버 art/map/ja 와 같은 것), 장소 `assets/data/map_places.json`(ko 그대로), 묶음 `assets/data/sentences/ja_l0_bundles.json`(200문장 → 17묶음). 5일 과정은 그대로, 묶음 끝냄 = 그 문장을 모두 「말할 수 있음」 체크. 좁은 화면은 지도를 520 너비로 옆으로 밀어 봄(핀 44pt).
+- **해당 없음**: 마이크·음성 인식 선언(ja 에 말하기 기능 없음), REQUEST_INSTALL_PACKAGES(이미 없음), 연속 학습 칩(실제 기록을 씀). **남김**: 스토어 콘솔(구독 그룹·상품 설명), CI 서명 비밀값 등록(사용자), 서버 쪽 구독 기한 판정.
+- **사용자 결정 필요(그대로)**: ① 발음부·한자 가족 메뉴를 다른 화면 언어에서 숨길지 ② 언어감각 영상 한국어 자막.
 
 ## 2. 뜻풀이 파이프라인(다시 돌릴 때)
 - 원본 추출 `tools/i18n/extract_content.py` → 묶음 `data/i18n/content_chunks/t000~t089.json`(추적 안 함; t000~t021 회화, t022~t043 낱말, t044~t064 낱말·문법, t065~t089 문법·한자·절벽 낱말 freq, t089 동음이의 낱말) · 지침 `data/i18n/TRANSLATE_CONTENT_BRIEF.md` · 합치기 `tools/i18n/merge_content.py <코드> <묶음> <답.json>` · 검사 `tools/i18n/check_tr.py <코드> [--fix]` · 묶기 `tools/i18n/pack_content.py` → `build/i18n_content/<코드>.json` → `npx -y wrangler@4 r2 object put talkverse-art/script/ja/i18n_content/<코드>.json --file … --content-type 'application/json; charset=utf-8' --remote`.
