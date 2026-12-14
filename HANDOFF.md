@@ -1,12 +1,15 @@
-# 일본어유니버스 — 세션 인수인계 (2026-12-13)
+# 일본어유니버스 — 세션 인수인계 (2026-12-14)
 
 > 새 세션은 `~/talkverse/CLAUDE.md` → `CHANGES.md` → `VI_STANDARD.md` → 이 파일 순서로 읽는다. 이 저장소의 CLAUDE.md 는 12-02 사용자 지시로 지웠다(기준 = VI_STANDARD·NOTICES·이 파일). 기기·계정은 `~/.claude/CLAUDE.md`, 출시 점검표·사용자 리뷰 안내는 `~/talkverse/READY/ja.md`(맨 위).
 
-## 1. 지금 상태(12-13 — uk RELAY_from_uk_20261213 외부 리뷰 수정 + L0 상황 지도 끝, uk 가 닫으라 할 때까지 대기)
+## 1. 지금 상태(12-14 — 토크버스 필수 회화 태그 빌드 176 끝, uk 보고 뒤 대기)
+- **토크버스 필수 회화(12-14)**: 편 파일의 `series` 태그를 읽어 회화 목록 맨 위 줄 「⭐ 토크버스 필수 회화」·「★ 필수」 뱃지(`lib/screens/dialogue_screen.dart` SeriesRow·EssentialBadge, `DialogueService.seriesNames/seriesList/reload`). 편 id 를 코드에 박지 않음 → 서버 원고로 태그를 달거나 빼면 빌드 없이 오르내림. 5편 `assets/data/dialogues/R1/{life,friends,survival}/tv_01~05.json`(무료, rev 29), 변환기 `tools/newdlg/tv_to_app.py`(원고 `data/newdlg/TV/tv_0N.json` + 보정 `data/newdlg/TV/fix/`). 장면 그림 37컷 서버(art_scenes ja tv_01~05). 확인 시험 `integration_test/essential_test.dart`(`SHOT_MODE=test python3 tools/pane_shots.py <UDID> <폴더> …`), 컷 `~/talkverse/READY/shots/ja/essential_20261214/`.
+- **남은 것(필수 회화)**: ① 이 5편은 Opus 판(사용자가 고치고 제미나이 검수 반영) — Fable 로 다시 쓸지 uk 가 사용자에게 확인 중, 답 올 때까지 손대지 않음. 다시 쓰면 원고 작성은 Fable 하위 에이전트만(실패하면 Opus 대체 금지·uk 에 알림), 검수는 Opus 하위 에이전트, 그림 컷 구성은 그대로 두고 대사만 → 서버로만 올림(빌드 불필요). ② 20개 언어 번역 정지(사용자 12-14) — 뱃지 두 문구만 vi 묶음 그대로, 5편 제목·뜻·vi 화면 문구는 번역 남음. ③ 음성은 GPU 차례 때.
+- **빌드**: 안드 **176**(0fb8a9e·4d3e43b, https://apps.talkverse.uk/Ultzu/1464) — 175 + 필수 회화 태그. iOS 안 올림.
 - **출시 일정**: 일본어 사용자 리뷰 12-22~24 → 제출 12-28(월). `~/talkverse/READY/_schedule.tsv`.
-- **빌드**: 제출 후보 안드 **175**(6e1ee8d·3532ed6, https://apps.talkverse.uk/Ultzu/1371, PC 백업 `D:\OneDrive\app project\japanese_universe\`). iOS 는 이번에 안 올림. 리뷰용 빌드는 `tools/review_build.sh <번호>`(제출 빌드에 REVIEW_OPEN 금지).
+- **이전 빌드**: 안드 **175**(6e1ee8d·3532ed6, https://apps.talkverse.uk/Ultzu/1371, PC 백업 `D:\OneDrive\app project\japanese_universe\`). iOS 는 이번에 안 올림. 리뷰용 빌드는 `tools/review_build.sh <번호>`(제출 빌드에 REVIEW_OPEN 금지).
 - **안드로이드 빌드 판**: Gradle 9.5.0 · AGP 9.1.1 · Kotlin 2.4.0(Flutter 3.50 최소, `kotlin-android`·`kotlinOptions` 뺌). 릴리스는 `android/key.properties` 가 없으면 빌드가 멈춘다(디버그 키 서명 안 함). GitHub 「Release APK」 워크플로는 손으로만(자체 업데이트를 뺐으므로), 서명은 비밀값 `ANDROID_RELEASE_*` 4개 — **아직 저장소에 없음(사용자가 넣어야 CI 빌드 가능)**.
-- **서버 원고 rev 28**. 화면 문구: `extract_ui.py`(이제 `${tr('…')}` 식 안 문구도 뽑음) → tr/<코드>.json → `pack_ui.py` → `script_publish.py --publish` → script_rev.json 커밋.
+- **서버 원고 rev 29**. 화면 문구: `extract_ui.py`(이제 `${tr('…')}` 식 안 문구도 뽑음) → tr/<코드>.json → `pack_ui.py` → `script_publish.py --publish` → script_rev.json 커밋.
 - **12-13 리뷰 수정 요약**: 결제(buy·restore 예외·30초 제한, 기한 지난 구독은 「복원됨」 아님, 영수증 400 만 버림, 안드 구독 기한 = 스토어가 돌려주면 지금+3일, 안드 구독 바꾸기 ChangeSubscriptionParam) · 결제창(X, N1·N2 잠금은 시험 포함 상품만, 일반/JLPT 포함/종합 묶음, 해지 「설정 → …」, 환불은 스토어 정책, JLPT 상표 한 줄) · 이용 기록 공용판(로그인 때만, 로그아웃·탈퇴 때 비움) · 탈퇴 창에 「구독은 스토어에서 따로 해지」 · 로그인·탈퇴 15초 제한 · 시작 작업 실패해도 열림·내려받기 확인 10초 제한 · 내려받기 화면은 용량 보이고 「지금 받기/나중에(멈춤)」 · 뒤로 가면 회화·발음·영상 멈춤 · 폰 탭 뒤로 가기는 「배우기」로 먼저 · 듀오 좌우 여백(`lib/core/display_feature_inset.dart`, vi 판) · 한자 일본 자형(locale ja, 번체 화면 제외) · 후리가나 0.6배(최소 11)·닫는 부호 줄 머리 금지·탭 칸 넓힘 · JLPT 대비 메뉴는 시험(12-06) 지나면 숨김(`kJlptPrepExam`) · 자체 업데이트 코드·FileProvider 삭제 · PrivacyInfo.xcprivacy · data_safety·review_notes 갱신 · 번역 79줄 × 20.
 - **L0 상황 지도**: `lib/widgets/l0_map.dart`, 그림 `assets/images/map/l0_town.jpg`(서버 art/map/ja 와 같은 것), 장소 `assets/data/map_places.json`(ko 그대로), 묶음 `assets/data/sentences/ja_l0_bundles.json`(200문장 → 17묶음). 5일 과정은 그대로, 묶음 끝냄 = 그 문장을 모두 「말할 수 있음」 체크. 좁은 화면은 지도를 520 너비로 옆으로 밀어 봄(핀 44pt).
 - **해당 없음**: 마이크·음성 인식 선언(ja 에 말하기 기능 없음), REQUEST_INSTALL_PACKAGES(이미 없음), 연속 학습 칩(실제 기록을 씀). **남김**: 스토어 콘솔(구독 그룹·상품 설명), CI 서명 비밀값 등록(사용자), 서버 쪽 구독 기한 판정.
