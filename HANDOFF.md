@@ -4,7 +4,7 @@
 
 ## 1. 지금 상태(12-14 — 토크버스 필수 회화 태그 빌드 176 끝, uk 보고 뒤 대기)
 - **토크버스 필수 회화(12-14)**: 편 파일의 `series` 태그를 읽어 회화 목록 맨 위 줄 「⭐ 토크버스 필수 회화」·「★ 필수」 뱃지(`lib/screens/dialogue_screen.dart` SeriesRow·EssentialBadge, `DialogueService.seriesNames/seriesList/reload`). 편 id 를 코드에 박지 않음 → 서버 원고로 태그를 달거나 빼면 빌드 없이 오르내림. 5편 `assets/data/dialogues/R1/{life,friends,survival}/tv_01~05.json`(무료, rev 29), 변환기 `tools/newdlg/tv_to_app.py`(원고 `data/newdlg/TV/tv_0N.json` + 보정 `data/newdlg/TV/fix/`). 장면 그림 37컷 서버(art_scenes ja tv_01~05). 확인 시험 `integration_test/essential_test.dart`(`SHOT_MODE=test python3 tools/pane_shots.py <UDID> <폴더> …`), 컷 `~/talkverse/READY/shots/ja/essential_20261214/`.
-- **남은 것(필수 회화)**: ① 이 5편은 Opus 판(사용자가 고치고 제미나이 검수 반영) — Fable 로 다시 쓸지 uk 가 사용자에게 확인 중, 답 올 때까지 손대지 않음. 다시 쓰면 원고 작성은 Fable 하위 에이전트만(실패하면 Opus 대체 금지·uk 에 알림), 검수는 Opus 하위 에이전트, 그림 컷 구성은 그대로 두고 대사만 → 서버로만 올림(빌드 불필요). ② 20개 언어 번역 정지(사용자 12-14) — 뱃지 두 문구만 vi 묶음 그대로, 5편 제목·뜻·vi 화면 문구는 번역 남음. ③ 음성은 GPU 차례 때.
+- **남은 것(필수 회화)**: ① 이 5편은 Opus 판 → 사용자 답(12-14): Fable 로 다시 씀(장면·컷 구성 그대로, 대사만, 사용자가 고친 점 유지). 12-14 Fable 호출 429(한도, **12-19 13:00 풀림**) → uk 에 알림, 그때 다시 돌림(작업 폴더 scratchpad/fable_tv 로 받아 검토). 그때까지 지금 판 서버 유지. 원고 작성은 Fable 하위 에이전트만(실패하면 Opus 대체 금지·uk 에 알림), 검수는 Opus 하위 에이전트, 그림 컷 구성은 그대로 두고 대사만 → 서버로만 올림(빌드 불필요). ② 20개 언어 번역 정지(사용자 12-14) — 뱃지 두 문구만 vi 묶음 그대로, 5편 제목·뜻·vi 화면 문구는 번역 남음. ③ 음성은 GPU 차례 때.
 - **빌드**: 안드 **176**(0fb8a9e·4d3e43b, https://apps.talkverse.uk/Ultzu/1464) — 175 + 필수 회화 태그. iOS 안 올림.
 - **출시 일정**: 일본어 사용자 리뷰 12-22~24 → 제출 12-28(월). `~/talkverse/READY/_schedule.tsv`.
 - **이전 빌드**: 안드 **175**(6e1ee8d·3532ed6, https://apps.talkverse.uk/Ultzu/1371, PC 백업 `D:\OneDrive\app project\japanese_universe\`). iOS 는 이번에 안 올림. 리뷰용 빌드는 `tools/review_build.sh <번호>`(제출 빌드에 REVIEW_OPEN 금지).
