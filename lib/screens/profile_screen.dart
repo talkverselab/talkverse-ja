@@ -60,7 +60,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.dispose();
   }
 
-  /// 화면 언어 고르기(21개) — 고르면 앱이 새 언어로 다시 그려진다(2026-12-03 vi 방식).
+  /// 화면 언어 고르기(29개) — 고르면 앱이 새 언어로 다시 그려진다(2026-12-03 vi 방식).
   Future<void> _pickLanguage() => openFull(context, (_) => const UiLangSelectScreen());
 
   Future<void> _resetProgress() async {
