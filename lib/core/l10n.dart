@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 
 import 'ui_lang.dart';
 
-/// 화면 문구 번역 — 원문은 한국어, 고른 화면 언어(21개, [UiLang])의 번역 묶음에서 찾는다(2026-12-03, vi 방식).
+export 'ui_lang.dart' show arrowFwd;
+
+/// 화면 문구 번역 — 원문은 한국어, 고른 화면 언어(29개, [UiLang])의 번역 묶음에서 찾는다(2026-12-03, vi 방식).
 /// 묶음 = assets/data/i18n/<코드>.json(서버 원고로도 받음). 없는 문장은 한국어 그대로.
 /// 옛 한·영·일·중 사전(l10n_dict.dart)은 영어 번역 원고의 씨앗으로만 썼다.
 class AppLangPrefs {

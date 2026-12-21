@@ -449,11 +449,11 @@ class _GairaigoScreenState extends State<GairaigoScreen> {
                       ),
                     ),
                   ),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 6),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
                     child: Text(
-                      '→',
-                      style: TextStyle(color: AppColors.sumiLight),
+                      arrowFwd, // RTL 화면(아랍어·페르시아어)에서는 칸 차례가 거꾸로라 ←
+                      style: const TextStyle(color: AppColors.sumiLight),
                     ),
                   ),
                   Expanded(

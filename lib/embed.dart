@@ -174,9 +174,9 @@ class JapaneseUniverseApp extends StatelessWidget {
               WidgetsBinding.instance.addPostFrameCallback(
                 (_) => onOrientation!(mq.size.shortestSide),
               );
-            // 한자는 일본 자형으로(휴대폰 언어가 한국어·중국어여도 直·骨·海 가 일본 교재 모양) — 중국어(번체) 화면만 빼고(외부 리뷰 12-13)
+            // 한자는 일본 자형으로(휴대폰 언어가 한국어·중국어여도 直·骨·海 가 일본 교재 모양) — 중국어(번체·간체) 화면만 빼고(외부 리뷰 12-13)
             Widget inner = child ?? const SizedBox.shrink();
-            if (UiLang.code != 'zh-Hant') {
+            if (UiLang.code != 'zh-Hant' && UiLang.code != 'zh-Hans') {
               inner = DefaultTextStyle.merge(style: const TextStyle(locale: Locale('ja', 'JP')), child: inner);
             }
             final body = MediaQuery(
@@ -184,7 +184,11 @@ class JapaneseUniverseApp extends StatelessWidget {
                 textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2),
               ),
               // 두 화면 기기(듀오)·좌우 시스템 여백 — 모든 화면 공통 여백(외부 리뷰 12-13, vi 와 같은 틀)
-              child: DisplayFeatureInset(child: inner),
+              // 아랍어·페르시아어 화면은 오른쪽에서 왼쪽으로(12-13) — 대화상자·메뉴도 이 아래라 함께 바뀐다
+              child: Directionality(
+                textDirection: UiLang.isRtl(lang) ? TextDirection.rtl : TextDirection.ltr,
+                child: DisplayFeatureInset(child: inner),
+              ),
             );
             return kReviewOpen ? Banner(message: '리뷰용', location: BannerLocation.topEnd, color: const Color(0xFFD32F2F), child: body) : body;
           },
@@ -194,7 +198,7 @@ class JapaneseUniverseApp extends StatelessWidget {
   }
 }
 
-/// 처음 실행이면 홈 앞에서 화면 언어를 고른다(21개, 내려받기 뒤). 통합 앱 안에서는 묻지 않는다.
+/// 처음 실행이면 홈 앞에서 화면 언어를 고른다(29개, 내려받기 뒤). 통합 앱 안에서는 묻지 않는다.
 class _FirstLang extends StatefulWidget {
   final Widget child;
   const _FirstLang({required this.child});
