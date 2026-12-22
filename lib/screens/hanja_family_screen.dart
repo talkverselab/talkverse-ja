@@ -289,7 +289,7 @@ class _FamilyDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: AppColors.washi,
-        appBar: AppBar(title: Text(AppLangPrefs.isKo ? '${root.jp} ${root.hun} ${root.krSound}' : '${root.jp} ${root.on}', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15))),
+        appBar: AppBar(leading: const BackButton(), title: Text(AppLangPrefs.isKo ? '${root.jp} ${root.hun} ${root.krSound}' : '${root.jp} ${root.on}', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15))),
         body: _FamilyDetail(root: root),
       );
 }

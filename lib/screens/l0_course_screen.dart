@@ -17,6 +17,10 @@ import '../services/tts_service.dart';
 import '../services/usage_pages.dart';
 import '../core/tr_text.dart';
 import '../widgets/l0_map.dart';
+import '../widgets/selectable_ja_text.dart' show showKanjiSheet;
+import '../services/hanja_family_service.dart';
+import '../services/kanji_index_service.dart';
+import 'hanja_family_screen.dart' show openHanjaFamily;
 
 /// 토크버스 커리큘럼 L0 — 자주 쓰는 문장 200개와 한자 160자, 하루 40문장 × 5일(사용자 2026-12-02 「160자를 5일 안에 … 50 40 30 20 20 누적복습 … L0도 5일기준」).
 /// 한자는 문장에 나오는 차례로 하루 50·40·30·20·18자(巨·殺 는 뺌). 베트남어 과정이 본보기.
@@ -510,18 +514,35 @@ class _L0BundleScreenState extends State<L0BundleScreen> {
 class _KanjiTile extends StatelessWidget {
   final L0Kanji k;
   const _KanjiTile(this.k);
+
+  /// 누르면 그 글자의 패밀리 한자 화면(위에 뒤로 가기) — 가족이 없는 글자는 한자 팝업(사용자 2026-12-23).
+  Future<void> _open(BuildContext context) async {
+    await Future.wait([HanjaFamilyService.instance.ensureLoaded(), KanjiIndexService.instance.ensureLoaded()]);
+    if (!context.mounted) return;
+    final root = HanjaFamilyService.instance.rootOfGlyph(k.c);
+    if (root != null && HanjaFamilyService.instance.familyOf(root.code).isNotEmpty) {
+      await openHanjaFamily(context, root);
+    } else {
+      await showKanjiSheet(context, char: k.c, entry: KanjiIndexService.instance.lookup(k.c));
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => Tooltip(
-        message: [k.on, k.kun].where((x) => x.isNotEmpty).join(' · '),
-        triggerMode: TooltipTriggerMode.tap,
-        child: Container(
-          width: 62,
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          decoration: BoxDecoration(color: AppColors.washi, borderRadius: BorderRadius.circular(8), border: Border.all(color: AppColors.line)),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(k.c, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.2)),
-            Text(k.ko, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10.5, color: AppColors.muted)),
-          ]),
+  Widget build(BuildContext context) => Material(
+        color: AppColors.washi,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: const BorderSide(color: AppColors.line)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: ValueKey('l0-kanji-${k.c}'),
+          onTap: () => _open(context),
+          child: Container(
+            width: 78,
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(k.c, style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.2)),
+              Text(k.ko, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+            ]),
+          ),
         ),
       );
 }
