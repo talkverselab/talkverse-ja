@@ -415,7 +415,7 @@ Widget _section(String title) => Padding(
 
 // ────────── 배우기 ──────────
 
-/// 배우기: 오늘의 학습 카드 → 기초 수업(50음도·조사·한자 단계) → 에피소드 단원(L1~L3). 단원은 전체 화면.
+/// 배우기: 오늘의 학습 카드 → 정규과정 → 기초 수업(50음도·조사·한자 단계) → 에피소드 단원(L1~L3). 단원은 전체 화면.
 class LearnTab extends StatefulWidget {
   const LearnTab({super.key});
 
@@ -597,49 +597,6 @@ class _LearnTabState extends State<LearnTab> {
                   _load();
                 },
               ),
-            _section(tr('시험 대비')),
-            // N1 시험 날까지의 날짜별 계획(prep_n1.json, 시험 2026-12-06) — 시험이 지나면 메뉴를 내린다(외부 리뷰 12-13: 지난 날짜만 보임).
-            // 다음 시험 계획을 새로 만들면 kJlptPrepExam 을 그 날짜로.
-            if (!DateTime.now().isAfter(kJlptPrepExam.add(const Duration(days: 1))))
-              _NavRow(
-                seal: 'N1',
-                sealColor: AppColors.beniDeep,
-                title: tr('JLPT 대비'),
-                subtitle: tr('N1 · 시험 날까지 날짜별 계획과 체크'),
-                onTap: () async {
-                  if (!await PaywallGate.passLevel(context, 1, false) || !context.mounted) return;
-                  openPane(context, (_) => const JlptPrepScreen());
-                },
-              ),
-            _NavRow(
-              seal: '級',
-              sealColor: AppColors.matcha,
-              title: tr('급별 JLPT'),
-              subtitle: tr('N5~N1 · 낱말 → 문형 → 대화 읽기·듣기 → 복습 문제'),
-              onTap: () => openPane(context, (_) => const JlptCourseScreen()),
-            ),
-            _NavRow(
-              seal: '文型',
-              sealColor: AppColors.ai,
-              title: tr('JLPT 문형 누적 읽기'),
-              subtitle: tr('한 달 · 날마다 새 문형을 읽고 처음부터 다시 읽기'),
-              onTap: () => openPane(context, (_) => const JlptPatternDaysScreen()),
-            ),
-            _NavRow(
-              seal: '似',
-              sealColor: AppColors.beni,
-              title: tr('헷갈리는 말 누적 읽기'),
-              subtitle: tr('있다 = いる / ある … 짧은 문장으로 차이 읽기'),
-              onTap: () => openPane(context, (_) => const JlptPatternDaysScreen(set: PatternSet.confuse)),
-            ),
-            _NavRow(
-              seal: 'N5',
-              sealColor: AppColors.matcha,
-              title: tr('JLPT 단어'),
-              subtitle: 'N5 735 · N4 676 · N3 2,135 · N2 1,744 · N1 2,698',
-              onTap: () => openPane(context, (_) => const JlptWordsScreen()),
-            ),
-            for (final p in JlptPlan.all) JlptPlanCard(plan: p), // JLPT 두 과정(사용자 2026-11-30)
             // 정규과정(vi 체크리스트 2-1, 사용자 2026-12-03 「vi 와 같게」): 언어감각 익히기 → L0~L4 를 차례로 → 절벽 단어
             _section(tr('정규과정')),
             _NavRow(
@@ -709,6 +666,50 @@ class _LearnTabState extends State<LearnTab> {
               onTap: () => openPane(context, (_) => const KanjiPracticeScreen()),
               ach: 'kanji',
             ),
+            // 차례 = 정규과정 → 기초 → 시험 대비(사용자 2026-12-23)
+            _section(tr('시험 대비')),
+            // N1 시험 날까지의 날짜별 계획(prep_n1.json, 시험 2026-12-06) — 시험이 지나면 메뉴를 내린다(외부 리뷰 12-13: 지난 날짜만 보임).
+            // 다음 시험 계획을 새로 만들면 kJlptPrepExam 을 그 날짜로.
+            if (!DateTime.now().isAfter(kJlptPrepExam.add(const Duration(days: 1))))
+              _NavRow(
+                seal: 'N1',
+                sealColor: AppColors.beniDeep,
+                title: tr('JLPT 대비'),
+                subtitle: tr('N1 · 시험 날까지 날짜별 계획과 체크'),
+                onTap: () async {
+                  if (!await PaywallGate.passLevel(context, 1, false) || !context.mounted) return;
+                  openPane(context, (_) => const JlptPrepScreen());
+                },
+              ),
+            _NavRow(
+              seal: '級',
+              sealColor: AppColors.matcha,
+              title: tr('급별 JLPT'),
+              subtitle: tr('N5~N1 · 낱말 → 문형 → 대화 읽기·듣기 → 복습 문제'),
+              onTap: () => openPane(context, (_) => const JlptCourseScreen()),
+            ),
+            _NavRow(
+              seal: '文型',
+              sealColor: AppColors.ai,
+              title: tr('JLPT 문형 누적 읽기'),
+              subtitle: tr('한 달 · 날마다 새 문형을 읽고 처음부터 다시 읽기'),
+              onTap: () => openPane(context, (_) => const JlptPatternDaysScreen()),
+            ),
+            _NavRow(
+              seal: '似',
+              sealColor: AppColors.beni,
+              title: tr('헷갈리는 말 누적 읽기'),
+              subtitle: tr('있다 = いる / ある … 짧은 문장으로 차이 읽기'),
+              onTap: () => openPane(context, (_) => const JlptPatternDaysScreen(set: PatternSet.confuse)),
+            ),
+            _NavRow(
+              seal: 'N5',
+              sealColor: AppColors.matcha,
+              title: tr('JLPT 단어'),
+              subtitle: 'N5 735 · N4 676 · N3 2,135 · N2 1,744 · N1 2,698',
+              onTap: () => openPane(context, (_) => const JlptWordsScreen()),
+            ),
+            for (final p in JlptPlan.all) JlptPlanCard(plan: p), // JLPT 두 과정(사용자 2026-11-30)
             if (_lessons.isNotEmpty) _section(tr('에피소드')),
             if (_readyLevels.length > 1) SizedBox(
               height: 36,
