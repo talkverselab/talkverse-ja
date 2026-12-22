@@ -6,10 +6,10 @@ import 'package:japanese_universe/screens/l0_course_screen.dart';
 void main() {
   final all = L0Data.parse(File('assets/data/sentences/ja_l0_sentences.json').readAsStringSync());
 
-  test('L0 문장 — 200개, 하루 40문장 5일, 번호 겹침 없음', () {
-    expect(all.length, 200);
-    expect(L0Data.dayCount(all), 5);
-    expect(all.map((x) => x.id).toSet().length, 200);
+  test('L0 문장 — 240개(200 + 여행 40), 하루 40문장 6일, 번호 겹침 없음', () {
+    expect(all.length, 240);
+    expect(L0Data.dayCount(all), 6);
+    expect(all.map((x) => x.id).toSet().length, 240);
     expect(all.every((x) => x.ja.isNotEmpty && x.kana.isNotEmpty && x.ko.isNotEmpty), isTrue);
     expect(all.every((x) => !RegExp(r'[一-龥]').hasMatch(x.kana)), isTrue); // 읽기에 한자가 남지 않음
   });
@@ -21,9 +21,9 @@ void main() {
     expect(L0Data.rate({all[0].id, all[1].id, all[2].id, all[3].id}, L0Data.newOf(all, 1)), 10);
   });
 
-  test('한자 — 문장에 나오는 차례로 하루 50·40·30·20·18자, 겹침 없이 158자', () {
+  test('한자 — 문장에 나오는 차례로 하루 50·40·30·20·18자(6일차 여행은 새 한자 없음), 겹침 없이 158자', () {
     final k = L0Data.parseKanji(File('assets/data/sentences/ja_l0_sentences.json').readAsStringSync());
-    expect(k.map((d) => d.length), [50, 40, 30, 20, 18]);
+    expect(k.map((d) => d.length), [50, 40, 30, 20, 18, 0]);
     expect(k.expand((d) => d).map((x) => x.c).toSet().length, 158);
     for (var d = 0; d < 5; d++) {
       final text = all.take((d + 1) * 40).map((x) => x.ja).join();
