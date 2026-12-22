@@ -177,6 +177,8 @@ class _SelectableJaTextState extends State<SelectableJaText> {
         final furi = LearnerPrefs.furigana.value;
         final cumOn = widget.cum && LearnerPrefs.cumWords.value && CumWords.instance.ready;
         final children = <Widget>[];
+        // 밑줄 없는 글자도 밑줄 칸과 같은 아래 여백(4 + 줄 1)을 줘서 글자 높이를 맞춘다 — 밑줄 그은 낱말만 위로 떠 보였음(사용자 2026-12-23)
+        Widget plain(String c) => Padding(padding: const EdgeInsets.only(top: 4, bottom: 5), child: Text(c, style: style));
         for (var k = 0; k < spans.length; k++) {
           final i = k;
           final sp = spans[k];
@@ -204,9 +206,9 @@ class _SelectableJaTextState extends State<SelectableJaText> {
               // 닫는 문장부호는 앞 낱말에 붙여 줄 머리로 넘어가지 않게(외부 리뷰 12-13, 일본어 줄바꿈 규칙)
               if (_closing.contains(c) && children.isNotEmpty) {
                 final prev = children.removeLast();
-                children.add(Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [prev, Text(c, style: style)]));
+                children.add(Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [prev, plain(c)]));
               } else {
-                children.add(Text(c, style: style));
+                children.add(plain(c));
               }
               continue;
             }
