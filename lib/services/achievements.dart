@@ -141,7 +141,8 @@ class Achieve {
 
     // L0 — 본 날, 말할 수 있는 문장
     final l0 = await _safe(() => L0Data.load(), const <L0Item>[]);
-    final l0Days = l0.isEmpty ? 5 : L0Data.dayCount(l0);
+    // 완주 배지는 기본 5일(200문장) 기준 — 6일차부터는 덧붙인 여행 문장이라 배지 조건에 넣지 않는다(12-23)
+    final l0Days = l0.isEmpty ? 5 : L0Data.dayCount(l0).clamp(1, 5);
     final l0Done = (await L0Progress.days()).length.clamp(0, l0Days);
     final l0Known = (await L0Progress.known()).length;
 
