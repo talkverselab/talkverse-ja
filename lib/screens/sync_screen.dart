@@ -7,7 +7,7 @@ import '../widgets/japanese_decor.dart';
 import '../core/tr_text.dart';
 
 /// 시작 내려받기 화면 — 용량을 먼저 보여 주고 「지금 받기 / 나중에」를 묻는다(외부 리뷰 12-13: 묻지 않고 받던 것).
-/// 받는 동안 진행률, 끝나면 홈으로. 「나중에」 = 받기를 멈추고 앱을 연다(받기는 설정 → 내려받기에서 이어서).
+/// 받는 동안 진행률, 끝나면 홈으로. 받는 중 「앱 먼저 열기」 = 받기는 뒤에서 계속(12-23). 「나중에」 = 받기를 멈추고 앱을 연다(받기는 설정 → 내려받기에서 이어서).
 class SyncScreen extends StatefulWidget {
   final Widget next;
   const SyncScreen({super.key, required this.next});
@@ -116,6 +116,14 @@ class _SyncScreenState extends State<SyncScreen> {
                         style: const TextStyle(fontSize: 12, color: AppColors.muted),
                       ),
                       const SizedBox(height: 28),
+                      // 앱을 먼저 열고 받기는 뒤에서 계속(사용자 2026-12-23) — 아직 없는 그림은 네트워크로 바로 보인다
+                      FilledButton(
+                        key: const ValueKey('sync-open-bg'),
+                        onPressed: _go,
+                        style: FilledButton.styleFrom(backgroundColor: AppColors.beni, foregroundColor: Colors.white, shape: const StadiumBorder()),
+                        child: Text(tr('앱 먼저 열기 — 뒤에서 계속 받기'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                      ),
+                      const SizedBox(height: 8),
                       OutlinedButton(
                         onPressed: _later,
                         style: OutlinedButton.styleFrom(
