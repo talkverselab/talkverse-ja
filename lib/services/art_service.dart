@@ -63,6 +63,29 @@ class ArtService {
     return MapEntry(bestWord, _base.endsWith('/') ? '$_base$key' : '$_base/$key');
   }
 
+  /// 문장을 앞에서부터 훑어 그림 단어를 긴 것부터 겹치지 않게 찾는다 — (시작 글자 자리, 글자 수, 낱말, 그림 주소). 한 글자는 한자 낱말만(L0 문장 카드, 2026-12-23).
+  Future<List<(int, int, String, String)>> wordsInText(String text) async {
+    await _ensure();
+    final out = <(int, int, String, String)>[];
+    if (_base.isEmpty) return out;
+    final cs = text.runes.map(String.fromCharCode).toList();
+    var i = 0;
+    while (i < cs.length) {
+      var hit = 0;
+      for (var n = (cs.length - i).clamp(0, 8); n >= 1; n--) {
+        final w = cs.sublist(i, i + n).join();
+        if (n == 1 && !RegExp(r'[一-龥]').hasMatch(w)) break;
+        final key = _byWord[w];
+        if (key == null) continue;
+        out.add((i, n, w, _base.endsWith('/') ? '$_base$key' : '$_base/$key'));
+        hit = n;
+        break;
+      }
+      i += hit == 0 ? 1 : hit;
+    }
+    return out;
+  }
+
   /// 문장 안에 들어 있는 그림 단어(2자 이상) 중 가장 긴 것의 그림. 새 단어·핵심 표현에 그림이 없을 때의 보조(2026-11-02 — 초보 턴 24%→54% 에 그림).
   Future<MapEntry<String, String>?> urlInText(String text) async {
     await _ensure();

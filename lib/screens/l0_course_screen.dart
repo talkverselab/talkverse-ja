@@ -19,6 +19,8 @@ import '../core/tr_text.dart';
 import '../widgets/l0_map.dart';
 import 'package:flutter/material.dart' as m show Text;
 import '../services/art_service.dart';
+import '../services/word_service.dart';
+import '../widgets/word_sheet.dart';
 import '../services/content_sync.dart' show artProvider;
 import '../widgets/selectable_ja_text.dart' show showKanjiSheet;
 import '../services/hanja_family_service.dart';
@@ -538,62 +540,121 @@ class _KanjiTile extends StatelessWidget {
       );
 }
 
-/// 문장 카드 — 왼쪽에 정사각형 그림(문장 속 낱말의 그림, 없으면 빈 칸), 카드를 누르면 들리고 한자를 누르면 [onKanji](사용자 2026-12-23).
-class _L0SentenceCard extends StatelessWidget {
+/// 문장 카드 — 왼쪽에 정사각형 그림(문장 속 낱말의 그림, 없으면 빈 칸). 카드를 누르면 들린다.
+/// 한자 글자를 누르면 [onKanji], 낱말(옅은 바탕)의 가나 부분·그림을 누르거나 낱말을 길게 누르면 낱말 팝업(그림·뜻) — 사용자 2026-12-23.
+class _L0SentenceCard extends StatefulWidget {
   final L0Item x;
   final void Function(String c) onKanji;
   const _L0SentenceCard(this.x, {required this.onKanji});
+  @override
+  State<_L0SentenceCard> createState() => _L0SentenceCardState();
+}
+
+class _L0SentenceCardState extends State<_L0SentenceCard> {
   static const _ja = TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.35);
+  List<(int, int, String, String)> _words = const [];
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Material(
-          color: AppColors.washi,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.line)),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(12),
-            onTap: () => speakL0(x.ja),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(10, 10, 8, 10),
-              child: Row(children: [
-                ClipRRect(
+  void initState() {
+    super.initState();
+    ArtService.instance.wordsInText(widget.x.ja).then((w) {
+      if (mounted) setState(() => _words = w);
+    });
+  }
+
+  /// 가장 긴 낱말의 그림을 카드 그림으로.
+  (int, int, String, String)? get _main => _words.isEmpty ? null : _words.reduce((a, b) => b.$2 > a.$2 ? b : a);
+
+  Future<void> _openWord((int, int, String, String) w) async {
+    final e = (await WordService.instance.byLemmas([w.$3]))[w.$3];
+    if (!mounted) return;
+    if (e != null) return showWordSheet(context, e);
+    // 낱말 표에 없는 낱말 — 그림과 낱말만
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.washi,
+      builder: (_) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            ClipRRect(borderRadius: BorderRadius.circular(12), child: Image(image: artProvider(w.$4), width: 220, height: 220, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
+            const SizedBox(height: 12),
+            m.Text(w.$3, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final x = widget.x, main = _main;
+    final cs = x.ja.runes.map(String.fromCharCode).toList();
+    (int, int, String, String)? wordAt(int i) {
+      for (final w in _words) {
+        if (i >= w.$1 && i < w.$1 + w.$2) return w;
+      }
+      return null;
+    }
+
+    Widget ch(int i) {
+      final c = cs[i], w = wordAt(i), kanji = KanjiIndexService.isKanji(c);
+      final t = m.Text(c,
+          style: _ja.copyWith(
+            backgroundColor: w == null ? null : AppColors.washiDeep,
+            decoration: kanji ? TextDecoration.underline : null,
+            decorationStyle: TextDecorationStyle.dotted,
+            decorationColor: AppColors.muted,
+          ));
+      if (!kanji && w == null) return t;
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => kanji ? widget.onKanji(c) : _openWord(w!),
+        onLongPress: w == null ? null : () => _openWord(w),
+        child: t,
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Material(
+        color: AppColors.washi,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.line)),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => speakL0(x.ja),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(10, 10, 8, 10),
+            child: Row(children: [
+              GestureDetector(
+                onTap: main == null ? null : () => _openWord(main),
+                child: ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: SizedBox(
                     width: 72,
                     height: 72,
-                    child: FutureBuilder<MapEntry<String, String>?>(
-                      future: ArtService.instance.urlInText(x.ja),
-                      builder: (context, snap) => snap.data == null
-                          ? const ColoredBox(color: AppColors.washiDeep)
-                          : Image(image: artProvider(snap.data!.value), fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.washiDeep)),
-                    ),
+                    child: main == null
+                        ? const ColoredBox(color: AppColors.washiDeep)
+                        : Image(image: artProvider(main.$4), fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.washiDeep)),
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Wrap(children: [
-                      for (final c in x.ja.characters)
-                        KanjiIndexService.isKanji(c)
-                            ? GestureDetector(
-                                behavior: HitTestBehavior.opaque,
-                                onTap: () => onKanji(c),
-                                child: m.Text(c, style: _ja.copyWith(decoration: TextDecoration.underline, decorationStyle: TextDecorationStyle.dotted, decorationColor: AppColors.muted)),
-                              )
-                            : m.Text(c, style: _ja),
-                    ]),
-                    Text(x.reading, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
-                    const SizedBox(height: 2),
-                    Text(x.ko, style: const TextStyle(fontSize: 14, color: AppColors.sumiLight)),
-                  ]),
-                ),
-                const Icon(Icons.volume_up_rounded, color: AppColors.muted, size: 20),
-              ]),
-            ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Wrap(children: [for (var i = 0; i < cs.length; i++) ch(i)]),
+                  Text(x.reading, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
+                  const SizedBox(height: 2),
+                  Text(x.ko, style: const TextStyle(fontSize: 14, color: AppColors.sumiLight)),
+                ]),
+              ),
+              const Icon(Icons.volume_up_rounded, color: AppColors.muted, size: 20),
+            ]),
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
 /// 누적 복습 — 플래시카드. 한국어를 보고 말해 본 뒤 뒤집고, 아는 문장만 체크한다. 「달성률 보기」로 언제든 끝낸다.
