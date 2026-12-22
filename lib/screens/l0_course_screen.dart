@@ -17,6 +17,9 @@ import '../services/tts_service.dart';
 import '../services/usage_pages.dart';
 import '../core/tr_text.dart';
 import '../widgets/l0_map.dart';
+import 'package:flutter/material.dart' as m show Text;
+import '../services/art_service.dart';
+import '../services/content_sync.dart' show artProvider;
 import '../widgets/selectable_ja_text.dart' show showKanjiSheet;
 import '../services/hanja_family_service.dart';
 import '../services/kanji_index_service.dart';
@@ -350,6 +353,19 @@ class _L0DayScreenState extends State<L0DayScreen> {
       });
   }
 
+  final Map<String, GlobalKey> _kanjiKeys = {};
+  String? _lit;
+
+  /// 문장 속 한자를 누르면 이 쪽 아래 「오늘의 한자」의 그 글자로 내려간다 — 오늘 글자가 아니면 바로 패밀리 한자(사용자 2026-12-23).
+  Future<void> _toKanji(String c) async {
+    final ctx = _kanjiKeys[c]?.currentContext;
+    if (ctx == null) return openL0Kanji(context, c);
+    setState(() => _lit = c);
+    await Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 350), alignment: 0.4);
+    await Future<void>.delayed(const Duration(milliseconds: 1400));
+    if (mounted && _lit == c) setState(() => _lit = null);
+  }
+
   @override
   void dispose() {
     DialogueAudio.instance.stop();
@@ -361,7 +377,7 @@ class _L0DayScreenState extends State<L0DayScreen> {
     final d = widget.day, items = L0Data.newOf(widget.all, d), rev = L0Data.reviewOf(widget.all, d);
     return Scaffold(
       appBar: AppBar(title: Text(trf('{0}일차', [d]))),
-      body: ListView(padding: EdgeInsets.fromLTRB(16, 12, 16, 32 + bottomInset(context)), children: [
+      body: SingleChildScrollView(padding: EdgeInsets.fromLTRB(16, 12, 16, 32 + bottomInset(context)), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (d > 1)
           Container(
             margin: const EdgeInsets.only(bottom: 14),
@@ -388,45 +404,20 @@ class _L0DayScreenState extends State<L0DayScreen> {
               ),
             ]),
           ),
-        if (L0Data.kanjiOf(d).isNotEmpty) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-            child: Text(trf('오늘의 한자 {0}자 · 문장에 나오는 차례', [L0Data.kanjiOf(d).length]), style: const TextStyle(color: AppColors.muted, fontSize: 12.5, fontWeight: FontWeight.w700)),
-          ),
-          Wrap(spacing: 6, runSpacing: 6, children: [for (final k in L0Data.kanjiOf(d)) _KanjiTile(k)]),
-          const SizedBox(height: 16),
-        ],
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
           child: Text(trf('새 문장 {0}개 · 누르면 들려요', [items.length]), style: const TextStyle(color: AppColors.muted, fontSize: 12.5, fontWeight: FontWeight.w700)),
         ),
-        for (final x in items)
+        for (final x in items) _L0SentenceCard(x, onKanji: _toKanji),
+        if (L0Data.kanjiOf(d).isNotEmpty) ...[
+          const SizedBox(height: 10),
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Material(
-              color: AppColors.washi,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.line)),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: () => speakL0(x.ja),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
-                  child: Row(children: [
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(x.ja, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.35)),
-                        Text(x.reading, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
-                        const SizedBox(height: 2),
-                        Text(x.ko, style: const TextStyle(fontSize: 14, color: AppColors.sumiLight)),
-                      ]),
-                    ),
-                    const Icon(Icons.volume_up_rounded, color: AppColors.muted, size: 20),
-                  ]),
-                ),
-              ),
-            ),
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+            child: Text(trf('오늘의 한자 {0}자 · 문장에 나오는 차례', [L0Data.kanjiOf(d).length]), style: const TextStyle(color: AppColors.muted, fontSize: 12.5, fontWeight: FontWeight.w700)),
           ),
-      ]),
+          Wrap(spacing: 6, runSpacing: 6, children: [for (final k in L0Data.kanjiOf(d)) _KanjiTile(k, key: _kanjiKeys.putIfAbsent(k.c, () => GlobalKey()), lit: _lit == k.c)]),
+        ],
+      ])),
     );
   }
 }
@@ -511,30 +502,30 @@ class _L0BundleScreenState extends State<L0BundleScreen> {
 }
 
 /// 한자 한 글자 — 글자와 훈음, 길게 누르면 읽기.
+/// 글자의 패밀리 한자 화면(위에 뒤로 가기) — 가족이 없는 글자는 한자 팝업(사용자 2026-12-23).
+Future<void> openL0Kanji(BuildContext context, String c) async {
+  await Future.wait([HanjaFamilyService.instance.ensureLoaded(), KanjiIndexService.instance.ensureLoaded()]);
+  if (!context.mounted) return;
+  final root = HanjaFamilyService.instance.rootOfGlyph(c);
+  if (root != null && HanjaFamilyService.instance.familyOf(root.code).isNotEmpty) {
+    await openHanjaFamily(context, root);
+  } else {
+    await showKanjiSheet(context, char: c, entry: KanjiIndexService.instance.lookup(c));
+  }
+}
+
 class _KanjiTile extends StatelessWidget {
   final L0Kanji k;
-  const _KanjiTile(this.k);
-
-  /// 누르면 그 글자의 패밀리 한자 화면(위에 뒤로 가기) — 가족이 없는 글자는 한자 팝업(사용자 2026-12-23).
-  Future<void> _open(BuildContext context) async {
-    await Future.wait([HanjaFamilyService.instance.ensureLoaded(), KanjiIndexService.instance.ensureLoaded()]);
-    if (!context.mounted) return;
-    final root = HanjaFamilyService.instance.rootOfGlyph(k.c);
-    if (root != null && HanjaFamilyService.instance.familyOf(root.code).isNotEmpty) {
-      await openHanjaFamily(context, root);
-    } else {
-      await showKanjiSheet(context, char: k.c, entry: KanjiIndexService.instance.lookup(k.c));
-    }
-  }
+  final bool lit;
+  const _KanjiTile(this.k, {super.key, this.lit = false});
 
   @override
   Widget build(BuildContext context) => Material(
-        color: AppColors.washi,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: const BorderSide(color: AppColors.line)),
+        color: lit ? AppColors.washiDeep : AppColors.washi,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: BorderSide(color: lit ? AppColors.sumi : AppColors.line, width: lit ? 2 : 1)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          key: ValueKey('l0-kanji-${k.c}'),
-          onTap: () => _open(context),
+          onTap: () => openL0Kanji(context, k.c),
           child: Container(
             width: 78,
             padding: const EdgeInsets.symmetric(vertical: 8),
@@ -542,6 +533,64 @@ class _KanjiTile extends StatelessWidget {
               Text(k.c, style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.2)),
               Text(k.ko, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
             ]),
+          ),
+        ),
+      );
+}
+
+/// 문장 카드 — 왼쪽에 정사각형 그림(문장 속 낱말의 그림, 없으면 빈 칸), 카드를 누르면 들리고 한자를 누르면 [onKanji](사용자 2026-12-23).
+class _L0SentenceCard extends StatelessWidget {
+  final L0Item x;
+  final void Function(String c) onKanji;
+  const _L0SentenceCard(this.x, {required this.onKanji});
+  static const _ja = TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.35);
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Material(
+          color: AppColors.washi,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: AppColors.line)),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => speakL0(x.ja),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(10, 10, 8, 10),
+              child: Row(children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: SizedBox(
+                    width: 72,
+                    height: 72,
+                    child: FutureBuilder<MapEntry<String, String>?>(
+                      future: ArtService.instance.urlInText(x.ja),
+                      builder: (context, snap) => snap.data == null
+                          ? const ColoredBox(color: AppColors.washiDeep)
+                          : Image(image: artProvider(snap.data!.value), fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.washiDeep)),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Wrap(children: [
+                      for (final c in x.ja.characters)
+                        KanjiIndexService.isKanji(c)
+                            ? GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => onKanji(c),
+                                child: m.Text(c, style: _ja.copyWith(decoration: TextDecoration.underline, decorationStyle: TextDecorationStyle.dotted, decorationColor: AppColors.muted)),
+                              )
+                            : m.Text(c, style: _ja),
+                    ]),
+                    Text(x.reading, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
+                    const SizedBox(height: 2),
+                    Text(x.ko, style: const TextStyle(fontSize: 14, color: AppColors.sumiLight)),
+                  ]),
+                ),
+                const Icon(Icons.volume_up_rounded, color: AppColors.muted, size: 20),
+              ]),
+            ),
           ),
         ),
       );
