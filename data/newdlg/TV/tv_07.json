@@ -8,7 +8,17 @@
  "speakers": {
   "A": "{name}",
   "B": "りく",
-  "C": "大家さん"
+  "C": "藤田さん"
+ },
+ "names": {
+  "B": {
+   "ko": "리쿠",
+   "en": "Riku"
+  },
+  "C": {
+   "ko": "후지타 씨",
+   "en": "Fujita-san"
+  }
  },
  "by": "fable",
  "series": "토크버스 필수 회화",

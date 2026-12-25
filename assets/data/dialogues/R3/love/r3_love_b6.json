@@ -16,6 +16,12 @@
   "A": "{name}",
   "B": "サクラ"
  },
+ "names": {
+  "B": {
+   "ko": "사쿠라",
+   "en": "Sakura"
+  }
+ },
  "where": "연인 사이",
  "id": "r3_love_b6",
  "kind": "long",

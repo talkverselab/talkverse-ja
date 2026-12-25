@@ -16,7 +16,13 @@
  "scene": "기념품 가게. 점원 「ご自宅用ですか?」에 A 가 뜻도 모르고 「はい」",
  "speakers": {
   "A": "{name}",
-  "B": "店員"
+  "B": "カズミ"
+ },
+ "names": {
+  "B": {
+   "ko": "가즈미",
+   "en": "Kazumi"
+  }
  },
  "register": "polite",
  "twist": 3,

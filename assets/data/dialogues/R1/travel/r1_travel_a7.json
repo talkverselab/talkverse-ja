@@ -16,7 +16,13 @@
  "scene": "료칸 체크인 후 방. 직원이 저녁·아침·유카타를 한 번에 설명한다",
  "speakers": {
   "A": "{name}",
-  "B": "仲居さん"
+  "B": "シズカ"
+ },
+ "names": {
+  "B": {
+   "ko": "시즈카",
+   "en": "Shizuka"
+  }
  },
  "register": "polite",
  "twist": 5,

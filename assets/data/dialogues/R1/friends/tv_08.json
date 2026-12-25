@@ -11,7 +11,17 @@
  "speakers": {
   "A": "{name}",
   "B": "ゆい",
-  "C": "店の人"
+  "C": "まな"
+ },
+ "names": {
+  "B": {
+   "ko": "유이",
+   "en": "Yui"
+  },
+  "C": {
+   "ko": "마나",
+   "en": "Mana"
+  }
  },
  "register": "casual",
  "twist": 16,

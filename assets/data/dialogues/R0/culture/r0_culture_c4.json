@@ -15,6 +15,16 @@
   "B": "ユカ",
   "C": "ケン"
  },
+ "names": {
+  "B": {
+   "ko": "유카",
+   "en": "Yuka"
+  },
+  "C": {
+   "ko": "켄",
+   "en": "Ken"
+  }
+ },
  "where": "그룹 채팅",
  "id": "r0_culture_c4",
  "kind": "chat",

@@ -9,6 +9,12 @@
   "A": "{name}",
   "B": "ゆうと"
  },
+ "names": {
+  "B": {
+   "ko": "유토",
+   "en": "Yuto"
+  }
+ },
  "by": "fable",
  "series": "토크버스 필수 회화",
  "draft": true,

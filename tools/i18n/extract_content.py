@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'assets/data'
 HAN = re.compile('[가-힣]')
 JA = re.compile('[ぁ-んァ-ヶ一-龯]')
-SKIP = {'rd', 'rd_m', 'rd_f', 'read', 'reading', 'sound', 'hun', 'ko_hanja_yumeum', '_meta', 'lemmas', 'x'}
+SKIP = {'rd', 'rd_m', 'rd_f', 'read', 'reading', 'sound', 'hun', 'ko_hanja_yumeum', '_meta', 'lemmas', 'x', 'names'}  # names = 화자 이름표(한국어·로마자) — 앱이 화면 언어에 맞춰 고른다
 CTX = ('char', 'ja', 'm', 'jp', 'word', 'surface', 'text', 'phrase', 'kanji', 'expr', 'q')
 AREAS = ['sentences', 'grammar', 'vocab', 'decks', 'words', 'jlpt', 'kanji', 'dialogues']
 

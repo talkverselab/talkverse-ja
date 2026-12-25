@@ -19,6 +19,12 @@
   "A": "{name}",
   "B": "中村"
  },
+ "names": {
+  "B": {
+   "ko": "나카무라",
+   "en": "Nakamura"
+  }
+ },
  "register": "casual",
  "twist": 6,
  "flags": [],

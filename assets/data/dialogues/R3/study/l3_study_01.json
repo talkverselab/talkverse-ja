@@ -19,6 +19,12 @@
   "A": "{name}",
   "B": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "register": "casual",
  "twist": 13,
  "flags": [],

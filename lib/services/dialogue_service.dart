@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import '../core/prefs.dart';
+import '../core/ui_lang.dart';
 
 import 'dialogue_audio.dart';
 import 'learner_prefs.dart';
@@ -99,6 +100,8 @@ class Dialogue {
   final String emoji;
   final String scene;
   final Map<String, String> speakers;
+  /// 화자 이름표의 읽을 수 있는 꼴 {화자: {ko: 유카, en: Yuka}} — 화면 언어가 한국어면 ko, 그 밖에는 로마자(en). 없으면 [speakers] 그대로(2026-12-25).
+  final Map<String, Map<String, String>> names;
   final String register;
   final int twist;
   final List<String> expressions;
@@ -128,6 +131,7 @@ class Dialogue {
     this.art,
     this.free,
     this.series = '',
+    this.names = const {},
   });
   factory Dialogue.fromJson(Map<String, dynamic> j) => Dialogue(
         id: j['id'] as String,
@@ -146,6 +150,7 @@ class Dialogue {
         art: j['art'] as String?,
         free: j['free'] is bool ? j['free'] as bool : null,
         series: (j['series'] as String? ?? '').trim(),
+        names: ((j['names'] as Map?) ?? const {}).map((k, v) => MapEntry('$k', (v as Map).map((a, b) => MapEntry('$a', '$b')))),
       );
   bool get isChat => kind == 'chat';
   /// 화면에 보일 턴: 생성 음성이 있으면 그 음성이 읽는 본문(학습자 성별판, 이름이 들어간 글) — 듣는 말과 글이 같아야 한다(2026-11-06).
@@ -160,7 +165,7 @@ class Dialogue {
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
     if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : '나';
-    return raw.replaceAll(RegExp(r'[{}]'), '');
+    return names[sp]?[UiLang.code == 'ko' ? 'ko' : 'en'] ?? raw.replaceAll(RegExp(r'[{}]'), '');
   }
   /// 편 순서 키: survival → a → b → c, 번호 순.
   String get orderKey {

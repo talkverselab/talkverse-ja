@@ -14,6 +14,12 @@
   "A": "{name}",
   "B": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "where": "언어교류앱 1:1 채팅",
  "id": "r1_friends_c1",
  "kind": "chat",

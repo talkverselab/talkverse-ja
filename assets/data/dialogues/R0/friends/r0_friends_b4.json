@@ -17,7 +17,17 @@
  "speakers": {
   "A": "{name}",
   "B": "ケン",
-  "C": "店員"
+  "C": "ダイキ"
+ },
+ "names": {
+  "B": {
+   "ko": "켄",
+   "en": "Ken"
+  },
+  "C": {
+   "ko": "다이키",
+   "en": "Daiki"
+  }
  },
  "register": "casual",
  "twist": 4,

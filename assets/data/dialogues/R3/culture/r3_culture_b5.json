@@ -17,7 +17,17 @@
  "speakers": {
   "A": "{name}",
   "B": "同僚ミサキ",
-  "C": "隣の客"
+  "C": "マサル"
+ },
+ "names": {
+  "B": {
+   "ko": "동료 미사키",
+   "en": "Misaki"
+  },
+  "C": {
+   "ko": "마사루",
+   "en": "Masaru"
+  }
  },
  "register": "casual",
  "twist": 10,

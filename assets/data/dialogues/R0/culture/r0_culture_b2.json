@@ -14,6 +14,12 @@
   "A": "{name}",
   "B": "ケン"
  },
+ "names": {
+  "B": {
+   "ko": "켄",
+   "en": "Ken"
+  }
+ },
  "where": "애니·드라마·SNS·라이브",
  "id": "r0_culture_b2",
  "kind": "long",

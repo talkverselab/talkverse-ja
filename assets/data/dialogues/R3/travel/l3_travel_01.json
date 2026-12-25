@@ -16,7 +16,13 @@
  "scene": "낯선 동네 길가, 지나가던 아주머니에게 역 가는 길을 묻는다",
  "speakers": {
   "A": "{name}",
-  "B": "通行人"
+  "B": "マサコ"
+ },
+ "names": {
+  "B": {
+   "ko": "마사코",
+   "en": "Masako"
+  }
  },
  "register": "polite",
  "twist": 12,

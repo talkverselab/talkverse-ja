@@ -19,6 +19,12 @@
   "A": "{name}",
   "B": "小林"
  },
+ "names": {
+  "B": {
+   "ko": "고바야시",
+   "en": "Kobayashi"
+  }
+ },
  "register": "mixed",
  "twist": 11,
  "flags": [],

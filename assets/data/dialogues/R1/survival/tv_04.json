@@ -10,7 +10,13 @@
  "scene": "お祭りの屋台。日本のお金になれていない「わたし」と店の人。",
  "speakers": {
   "A": "{name}",
-  "B": "店の人"
+  "B": "吉田"
+ },
+ "names": {
+  "B": {
+   "ko": "요시다",
+   "en": "Yoshida"
+  }
  },
  "register": "polite",
  "twist": 16,

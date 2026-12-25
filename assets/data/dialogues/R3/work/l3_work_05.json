@@ -17,7 +17,13 @@
  "scene": "퇴근 30분 전, 부장이 자료를 들고 자리에 온다",
  "speakers": {
   "A": "{name}",
-  "B": "部長"
+  "B": "石川部長"
+ },
+ "names": {
+  "B": {
+   "ko": "이시카와 부장",
+   "en": "Ishikawa"
+  }
  },
  "register": "polite",
  "twist": 7,

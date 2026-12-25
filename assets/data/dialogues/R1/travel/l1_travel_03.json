@@ -16,7 +16,13 @@
  "scene": "민박에 늦게 도착한다고 주인에게 연락한다",
  "speakers": {
   "A": "{name}",
-  "B": "宿の人"
+  "B": "ヒロコ"
+ },
+ "names": {
+  "B": {
+   "ko": "히로코",
+   "en": "Hiroko"
+  }
  },
  "register": "polite",
  "twist": 6,

@@ -16,7 +16,13 @@
  "scene": "신칸센. A 가 앉은 자리에 할머니가 표를 들고 온다",
  "speakers": {
   "A": "{name}",
-  "B": "おばあさん"
+  "B": "フミコ"
+ },
+ "names": {
+  "B": {
+   "ko": "후미코",
+   "en": "Fumiko"
+  }
  },
  "register": "polite",
  "twist": 4,

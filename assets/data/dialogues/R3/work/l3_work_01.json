@@ -19,6 +19,12 @@
   "A": "{name}",
   "B": "佐藤"
  },
+ "names": {
+  "B": {
+   "ko": "사토",
+   "en": "Sato"
+  }
+ },
  "register": "polite",
  "twist": 9,
  "flags": [],

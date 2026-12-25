@@ -16,7 +16,13 @@
  "scene": "역 사무실 창구, 방금 내린 전철에 가방을 두고 내렸다",
  "speakers": {
   "A": "{name}",
-  "B": "駅員"
+  "B": "遠藤"
+ },
+ "names": {
+  "B": {
+   "ko": "엔도",
+   "en": "Endo"
+  }
  },
  "register": "polite",
  "twist": 11,

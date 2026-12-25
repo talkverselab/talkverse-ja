@@ -19,6 +19,16 @@
   "B": "林先生",
   "C": "ミン"
  },
+ "names": {
+  "B": {
+   "ko": "하야시 선생님",
+   "en": "Hayashi"
+  },
+  "C": {
+   "ko": "민",
+   "en": "Min"
+  }
+ },
  "register": "mixed",
  "twist": 13,
  "flags": [],

@@ -17,7 +17,17 @@
  "speakers": {
   "A": "{name}",
   "B": "サクラ",
-  "C": "大家"
+  "C": "藤本さん"
+ },
+ "names": {
+  "B": {
+   "ko": "사쿠라",
+   "en": "Sakura"
+  },
+  "C": {
+   "ko": "후지모토 씨",
+   "en": "Fujimoto-san"
+  }
  },
  "register": "casual",
  "twist": 10,

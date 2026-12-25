@@ -11,7 +11,17 @@
  "speakers": {
   "A": "{name}",
   "B": "あおい",
-  "C": "店長"
+  "C": "木村店長"
+ },
+ "names": {
+  "B": {
+   "ko": "아오이",
+   "en": "Aoi"
+  },
+  "C": {
+   "ko": "기무라 점장",
+   "en": "Kimura"
+  }
  },
  "register": "polite",
  "twist": 16,

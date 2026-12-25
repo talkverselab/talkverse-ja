@@ -12,6 +12,12 @@
   "A": "{name}",
   "B": "なな"
  },
+ "names": {
+  "B": {
+   "ko": "나나",
+   "en": "Nana"
+  }
+ },
  "register": "polite",
  "twist": 16,
  "purpose": [

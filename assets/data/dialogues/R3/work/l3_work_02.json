@@ -19,6 +19,12 @@
   "A": "{name}",
   "B": "田中"
  },
+ "names": {
+  "B": {
+   "ko": "다나카",
+   "en": "Tanaka"
+  }
+ },
  "register": "mixed",
  "twist": 8,
  "flags": [

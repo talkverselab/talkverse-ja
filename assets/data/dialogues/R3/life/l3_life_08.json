@@ -16,7 +16,13 @@
  "scene": "밤 열 시, 위층 이웃집 문 앞에서 소음 얘기를 꺼낸다",
  "speakers": {
   "A": "{name}",
-  "B": "上の部屋の人"
+  "B": "スミエ"
+ },
+ "names": {
+  "B": {
+   "ko": "스미에",
+   "en": "Sumie"
+  }
  },
  "register": "polite",
  "twist": 6,

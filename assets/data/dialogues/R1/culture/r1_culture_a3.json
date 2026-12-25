@@ -14,6 +14,12 @@
   "A": "{name}",
   "B": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "where": "SNS 댓글",
  "id": "r1_culture_a3",
  "kind": "short",

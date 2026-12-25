@@ -16,7 +16,13 @@
  "scene": "동네 약국, 목이 아파서 약을 사러 왔다",
  "speakers": {
   "A": "{name}",
-  "B": "薬局の人"
+  "B": "小川"
+ },
+ "names": {
+  "B": {
+   "ko": "오가와",
+   "en": "Ogawa"
+  }
  },
  "register": "polite",
  "twist": 9,

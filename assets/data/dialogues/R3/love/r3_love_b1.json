@@ -17,7 +17,17 @@
  "speakers": {
   "A": "{name}",
   "B": "サクラ",
-  "C": "店員"
+  "C": "レン"
+ },
+ "names": {
+  "B": {
+   "ko": "사쿠라",
+   "en": "Sakura"
+  },
+  "C": {
+   "ko": "렌",
+   "en": "Ren"
+  }
  },
  "register": "casual",
  "twist": 10,

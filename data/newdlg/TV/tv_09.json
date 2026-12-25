@@ -9,6 +9,12 @@
   "A": "{name}",
   "B": "みお"
  },
+ "names": {
+  "B": {
+   "ko": "미오",
+   "en": "Mio"
+  }
+ },
  "by": "fable",
  "series": "토크버스 필수 회화",
  "draft": true,

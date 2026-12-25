@@ -12,6 +12,12 @@
   "A": "{name}",
   "B": "ゆうと"
  },
+ "names": {
+  "B": {
+   "ko": "유토",
+   "en": "Yuto"
+  }
+ },
  "register": "chat",
  "twist": 15,
  "purpose": [

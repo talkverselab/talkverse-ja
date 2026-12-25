@@ -14,6 +14,12 @@
   "A": "{name}",
   "B": "ケン"
  },
+ "names": {
+  "B": {
+   "ko": "켄",
+   "en": "Ken"
+  }
+ },
  "where": "친구 사이",
  "id": "r3_friends_b2",
  "kind": "long",

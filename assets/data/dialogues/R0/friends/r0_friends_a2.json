@@ -19,6 +19,12 @@
   "A": "{name}",
   "B": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "register": "polite",
  "twist": 4,
  "goal": "출신·사는 곳 묻고 답하기({country}·{city} 변수)와 「へえ」「いいな」 반응",

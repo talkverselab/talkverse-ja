@@ -14,6 +14,12 @@
   "A": "{name}",
   "B": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "where": "LINE 1:1 채팅",
  "id": "r0_friends_c3",
  "kind": "chat",

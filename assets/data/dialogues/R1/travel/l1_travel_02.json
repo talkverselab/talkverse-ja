@@ -16,7 +16,13 @@
  "scene": "어제 들른 카페에 두고 온 우산을 채팅으로 문의한다",
  "speakers": {
   "A": "{name}",
-  "B": "店員"
+  "B": "チヒロ"
+ },
+ "names": {
+  "B": {
+   "ko": "지히로",
+   "en": "Chihiro"
+  }
  },
  "register": "polite",
  "twist": 4,

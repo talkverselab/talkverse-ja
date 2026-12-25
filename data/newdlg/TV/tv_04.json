@@ -7,7 +7,13 @@
  "register": "polite",
  "speakers": {
   "A": "{name}",
-  "B": "店の人"
+  "B": "吉田"
+ },
+ "names": {
+  "B": {
+   "ko": "요시다",
+   "en": "Yoshida"
+  }
  },
  "by": "fable",
  "series": "토크버스 필수 회화",

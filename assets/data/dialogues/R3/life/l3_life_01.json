@@ -16,7 +16,13 @@
  "scene": "이사 온 날, 옆집 문을 두드려 과자를 건네며 인사한다",
  "speakers": {
   "A": "{name}",
-  "B": "隣の人"
+  "B": "ハルキ"
+ },
+ "names": {
+  "B": {
+   "ko": "하루키",
+   "en": "Haruki"
+  }
  },
  "register": "polite",
  "twist": 10,

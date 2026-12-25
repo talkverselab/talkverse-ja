@@ -16,7 +16,13 @@
  "scene": "'아르바이트 모집' 종이가 붙은 카페에 들어가 직원에게 묻는다",
  "speakers": {
   "A": "{name}",
-  "B": "店員"
+  "B": "モエ"
+ },
+ "names": {
+  "B": {
+   "ko": "모에",
+   "en": "Moe"
+  }
  },
  "register": "polite",
  "twist": 12,

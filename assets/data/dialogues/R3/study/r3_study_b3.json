@@ -18,6 +18,12 @@
   "A": "{name}",
   "B": "ミン"
  },
+ "names": {
+  "B": {
+   "ko": "민",
+   "en": "Min"
+  }
+ },
  "register": "casual",
  "twist": 10,
  "flags": [],

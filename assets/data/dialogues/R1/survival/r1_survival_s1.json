@@ -17,7 +17,13 @@
  "scene": "편의점 계산대. 점원이 빠르게 연달아 묻고, 나는 뭐든 はい 로 대답한다",
  "speakers": {
   "A": "{name}",
-  "B": "店員"
+  "B": "ミユキ"
+ },
+ "names": {
+  "B": {
+   "ko": "미유키",
+   "en": "Miyuki"
+  }
  },
  "register": "polite",
  "twist": 6,

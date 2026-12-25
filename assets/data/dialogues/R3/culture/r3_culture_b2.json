@@ -17,7 +17,17 @@
  "speakers": {
   "A": "{name}",
   "B": "ケン",
-  "C": "落語家"
+  "C": "福助"
+ },
+ "names": {
+  "B": {
+   "ko": "켄",
+   "en": "Ken"
+  },
+  "C": {
+   "ko": "후쿠스케",
+   "en": "Fukusuke"
+  }
  },
  "register": "casual",
  "twist": 11,

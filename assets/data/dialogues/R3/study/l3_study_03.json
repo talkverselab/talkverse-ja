@@ -19,6 +19,12 @@
   "A": "{name}",
   "B": "美咲"
  },
+ "names": {
+  "B": {
+   "ko": "미사키",
+   "en": "Misaki"
+  }
+ },
  "register": "casual",
  "twist": 6,
  "flags": [],

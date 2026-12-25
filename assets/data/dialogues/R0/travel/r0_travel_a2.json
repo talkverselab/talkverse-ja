@@ -16,7 +16,13 @@
  "scene": "이자카야. 점원 「何にしますか?」에 A 가 메뉴판을 못 읽고 「何でも」",
  "speakers": {
   "A": "{name}",
-  "B": "店員"
+  "B": "マイ"
+ },
+ "names": {
+  "B": {
+   "ko": "마이",
+   "en": "Mai"
+  }
  },
  "register": "polite",
  "twist": 4,

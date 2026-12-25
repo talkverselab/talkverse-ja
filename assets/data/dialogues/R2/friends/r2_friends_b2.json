@@ -14,6 +14,12 @@
   "A": "{name}",
   "B": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "where": "친구 사이·LINE",
  "id": "r2_friends_b2",
  "kind": "long",

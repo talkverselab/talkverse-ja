@@ -11,8 +11,22 @@
  "speakers": {
   "A": "{name}",
   "B": "さくら",
-  "C": "客1",
-  "D": "客2"
+  "C": "しょうた",
+  "D": "けんと"
+ },
+ "names": {
+  "B": {
+   "ko": "사쿠라",
+   "en": "Sakura"
+  },
+  "C": {
+   "ko": "쇼타",
+   "en": "Shota"
+  },
+  "D": {
+   "ko": "겐토",
+   "en": "Kento"
+  }
  },
  "register": "polite",
  "twist": 14,

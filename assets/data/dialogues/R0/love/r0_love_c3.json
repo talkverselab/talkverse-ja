@@ -16,6 +16,12 @@
   "A": "{name}",
   "B": "サクラ"
  },
+ "names": {
+  "B": {
+   "ko": "사쿠라",
+   "en": "Sakura"
+  }
+ },
  "where": "밤 LINE",
  "id": "r0_love_c3",
  "kind": "chat",

@@ -14,6 +14,12 @@
   "A": "{name}",
   "B": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "where": "애니·드라마·SNS·라이브",
  "id": "r0_culture_a1",
  "kind": "short",

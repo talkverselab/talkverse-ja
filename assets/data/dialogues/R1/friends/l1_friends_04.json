@@ -18,6 +18,12 @@
   "A": "{name}",
   "B": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "register": "chat",
  "twist": 5,
  "flags": [],

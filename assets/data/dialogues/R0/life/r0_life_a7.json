@@ -16,7 +16,13 @@
  "scene": "동네 빵집 계산대. 점원의 질문에 A 가 전부 「はい」",
  "speakers": {
   "A": "{name}",
-  "B": "店員"
+  "B": "ケイコ"
+ },
+ "names": {
+  "B": {
+   "ko": "게이코",
+   "en": "Keiko"
+  }
  },
  "register": "polite",
  "twist": 4,

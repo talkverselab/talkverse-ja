@@ -10,7 +10,13 @@
  "scene": "不動産屋。部屋を探しに来た「わたし」と店の人。",
  "speakers": {
   "A": "{name}",
-  "B": "店の人"
+  "B": "森"
+ },
+ "names": {
+  "B": {
+   "ko": "모리",
+   "en": "Mori"
+  }
  },
  "register": "polite",
  "twist": 14,

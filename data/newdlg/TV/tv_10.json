@@ -9,6 +9,12 @@
   "A": "{name}",
   "B": "なな"
  },
+ "names": {
+  "B": {
+   "ko": "나나",
+   "en": "Nana"
+  }
+ },
  "by": "fable",
  "series": "토크버스 필수 회화",
  "draft": true,

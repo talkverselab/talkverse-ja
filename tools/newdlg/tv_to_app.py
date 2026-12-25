@@ -50,7 +50,7 @@ for i in range(1, 11):
     eid = f'tv_{i:02d}'; d = json.load(open(f'{R}/data/newdlg/TV/{eid}.json', encoding='utf-8'))
     isl, kind, emoji = META[eid]
     ep = {'id': eid, 'region': 'R1', 'free': True, 'island': isl, 'kind': kind, 'series': d['series'],
-          'title': d['title'], 'emoji': emoji, 'scene': d['scene'], 'speakers': d['speakers'],
+          'title': d['title'], 'emoji': emoji, 'scene': d['scene'], 'speakers': d['speakers'], 'names': d['names'],
           'register': 'chat' if kind == 'chat' else d['register'], 'twist': len(d['turns']),
           'purpose': [PURP[eid]], 'domain': [isl], 'goal': d['goal'], 'expressions': [], 'turns': []}
     for t in d['turns']:

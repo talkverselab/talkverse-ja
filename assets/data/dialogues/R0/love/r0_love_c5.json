@@ -19,6 +19,16 @@
   "B": "サクラ",
   "C": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "사쿠라",
+   "en": "Sakura"
+  },
+  "C": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "register": "chat",
  "twist": 3,
  "flags": [],

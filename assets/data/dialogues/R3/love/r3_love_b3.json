@@ -15,7 +15,17 @@
  "speakers": {
   "A": "{name}",
   "B": "サクラ",
-  "C": "{name}の母"
+  "C": "リンダ"
+ },
+ "names": {
+  "B": {
+   "ko": "사쿠라",
+   "en": "Sakura"
+  },
+  "C": {
+   "ko": "린다",
+   "en": "Linda"
+  }
  },
  "where": "연인 사이",
  "id": "r3_love_b3",

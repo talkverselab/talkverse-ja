@@ -19,6 +19,12 @@
   "A": "{name}",
   "B": "大野"
  },
+ "names": {
+  "B": {
+   "ko": "오노",
+   "en": "Ono"
+  }
+ },
  "register": "casual",
  "twist": 10,
  "flags": [],

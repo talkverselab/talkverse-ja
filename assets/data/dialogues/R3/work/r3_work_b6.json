@@ -17,7 +17,17 @@
  "speakers": {
   "A": "{name}",
   "B": "同僚ミサキ",
-  "C": "課長"
+  "C": "西田課長"
+ },
+ "names": {
+  "B": {
+   "ko": "동료 미사키",
+   "en": "Misaki"
+  },
+  "C": {
+   "ko": "니시다 과장",
+   "en": "Nishida"
+  }
  },
  "register": "mixed",
  "twist": 13,

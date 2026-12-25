@@ -17,7 +17,13 @@
  "scene": "여행지 기념품 가게, 인기 과자를 여러 개 사며 값을 깎아 본다",
  "speakers": {
   "A": "{name}",
-  "B": "店員"
+  "B": "ハルミ"
+ },
+ "names": {
+  "B": {
+   "ko": "하루미",
+   "en": "Harumi"
+  }
  },
  "register": "polite",
  "twist": 10,

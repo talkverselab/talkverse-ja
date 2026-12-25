@@ -15,6 +15,16 @@
   "B": "ユカ",
   "C": "ケン"
  },
+ "names": {
+  "B": {
+   "ko": "유카",
+   "en": "Yuka"
+  },
+  "C": {
+   "ko": "켄",
+   "en": "Ken"
+  }
+ },
  "where": "애니·드라마·SNS·라이브",
  "id": "r1_culture_a4",
  "kind": "short",

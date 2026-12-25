@@ -17,7 +17,17 @@
  "speakers": {
   "A": "{name}",
   "B": "ホセ",
-  "C": "試験監督"
+  "C": "横山"
+ },
+ "names": {
+  "B": {
+   "ko": "호세",
+   "en": "José"
+  },
+  "C": {
+   "ko": "요코야마",
+   "en": "Yokoyama"
+  }
  },
  "register": "mixed",
  "twist": 12,

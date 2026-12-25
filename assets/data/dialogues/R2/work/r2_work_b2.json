@@ -14,6 +14,12 @@
   "A": "{name}",
   "B": "田中先輩"
  },
+ "names": {
+  "B": {
+   "ko": "다나카 선배",
+   "en": "Tanaka"
+  }
+ },
  "where": "업무 채팅(슬랙)",
  "id": "r2_work_b2",
  "kind": "long",

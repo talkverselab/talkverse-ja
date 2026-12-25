@@ -17,7 +17,13 @@
  "scene": "식당에 채팅으로 오늘 저녁 두 사람 자리를 예약한다",
  "speakers": {
   "A": "{name}",
-  "B": "店員"
+  "B": "ショウ"
+ },
+ "names": {
+  "B": {
+   "ko": "쇼",
+   "en": "Sho"
+  }
  },
  "register": "polite",
  "twist": 5,

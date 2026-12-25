@@ -17,7 +17,17 @@
  "speakers": {
   "A": "{name}",
   "B": "サクラ",
-  "C": "先生"
+  "C": "池田先生"
+ },
+ "names": {
+  "B": {
+   "ko": "사쿠라",
+   "en": "Sakura"
+  },
+  "C": {
+   "ko": "이케다 선생님",
+   "en": "Ikeda"
+  }
  },
  "register": "casual",
  "twist": 5,

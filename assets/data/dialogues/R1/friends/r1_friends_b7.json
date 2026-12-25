@@ -18,6 +18,12 @@
   "A": "{name}",
   "B": "ケン"
  },
+ "names": {
+  "B": {
+   "ko": "켄",
+   "en": "Ken"
+  }
+ },
  "register": "casual",
  "twist": 5,
  "flags": [],

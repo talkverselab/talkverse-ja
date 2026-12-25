@@ -18,6 +18,12 @@
   "A": "{name}",
   "B": "大学生リナ"
  },
+ "names": {
+  "B": {
+   "ko": "대학생 리나",
+   "en": "Rina"
+  }
+ },
  "register": "mixed",
  "twist": 9,
  "flags": [],

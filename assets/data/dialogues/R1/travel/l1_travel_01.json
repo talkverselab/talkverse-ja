@@ -16,7 +16,13 @@
  "scene": "호텔 채팅 창구에 아침 식사가 있는지 묻는다",
  "speakers": {
   "A": "{name}",
-  "B": "フロント"
+  "B": "坂本"
+ },
+ "names": {
+  "B": {
+   "ko": "사카모토",
+   "en": "Sakamoto"
+  }
  },
  "register": "polite",
  "twist": 6,

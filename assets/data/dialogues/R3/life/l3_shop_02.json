@@ -17,7 +17,13 @@
  "scene": "옷 가게 계산대, 지난주에 산 셔츠를 큰 사이즈로 바꾸러 왔다",
  "speakers": {
   "A": "{name}",
-  "B": "店員"
+  "B": "ミサト"
+ },
+ "names": {
+  "B": {
+   "ko": "미사토",
+   "en": "Misato"
+  }
  },
  "register": "polite",
  "twist": 6,

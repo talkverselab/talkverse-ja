@@ -17,7 +17,13 @@
  "scene": "호텔 프런트, 방에 뜨거운 물이 안 나온다고 말하러 내려왔다",
  "speakers": {
   "A": "{name}",
-  "B": "フロント"
+  "B": "安藤"
+ },
+ "names": {
+  "B": {
+   "ko": "안도",
+   "en": "Ando"
+  }
  },
  "register": "polite",
  "twist": 4,

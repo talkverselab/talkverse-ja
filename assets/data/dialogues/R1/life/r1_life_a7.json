@@ -19,6 +19,16 @@
   "B": "リク",
   "C": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "리쿠",
+   "en": "Riku"
+  },
+  "C": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "register": "casual",
  "twist": 5,
  "flags": [],

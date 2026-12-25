@@ -7,7 +7,13 @@
   "register": "polite",
   "speakers": {
     "A": "{name}",
-    "B": "店の人"
+    "B": "森"
+  },
+  "names": {
+    "B": {
+      "ko": "모리",
+      "en": "Mori"
+    }
   },
   "by": "fable",
   "series": "토크버스 필수 회화",

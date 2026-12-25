@@ -16,6 +16,12 @@
   "A": "{name}",
   "B": "サクラ"
  },
+ "names": {
+  "B": {
+   "ko": "사쿠라",
+   "en": "Sakura"
+  }
+ },
  "where": "연인 사이·LINE",
  "id": "r2_love_b8",
  "kind": "long",

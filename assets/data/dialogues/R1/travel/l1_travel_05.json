@@ -16,7 +16,13 @@
  "scene": "여관 프런트에 지금 온천에 들어가도 되는지 묻는다",
  "speakers": {
   "A": "{name}",
-  "B": "フロント"
+  "B": "松田"
+ },
+ "names": {
+  "B": {
+   "ko": "마쓰다",
+   "en": "Matsuda"
+  }
  },
  "register": "polite",
  "twist": 6,

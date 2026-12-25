@@ -12,6 +12,12 @@
   "A": "{name}",
   "B": "みお"
  },
+ "names": {
+  "B": {
+   "ko": "미오",
+   "en": "Mio"
+  }
+ },
  "register": "polite",
  "twist": 16,
  "purpose": [

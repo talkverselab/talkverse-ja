@@ -19,6 +19,16 @@
   "B": "ケン",
   "C": "ユカ"
  },
+ "names": {
+  "B": {
+   "ko": "켄",
+   "en": "Ken"
+  },
+  "C": {
+   "ko": "유카",
+   "en": "Yuka"
+  }
+ },
  "register": "chat",
  "twist": 4,
  "flags": [],

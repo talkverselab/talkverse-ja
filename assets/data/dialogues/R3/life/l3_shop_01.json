@@ -17,7 +17,13 @@
  "scene": "전자제품 매장, 새 노트북을 사러 와서 직원에게 추천을 부탁한다",
  "speakers": {
   "A": "{name}",
-  "B": "店員"
+  "B": "カイト"
+ },
+ "names": {
+  "B": {
+   "ko": "가이토",
+   "en": "Kaito"
+  }
  },
  "register": "polite",
  "twist": 12,

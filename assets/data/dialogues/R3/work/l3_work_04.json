@@ -18,6 +18,12 @@
   "A": "{name}",
   "B": "山田"
  },
+ "names": {
+  "B": {
+   "ko": "야마다",
+   "en": "Yamada"
+  }
+ },
  "register": "polite",
  "twist": 11,
  "flags": [],

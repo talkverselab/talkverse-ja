@@ -18,6 +18,12 @@
   "A": "{name}",
   "B": "ミナト"
  },
+ "names": {
+  "B": {
+   "ko": "미나토",
+   "en": "Minato"
+  }
+ },
  "register": "polite",
  "twist": 6,
  "flags": [],

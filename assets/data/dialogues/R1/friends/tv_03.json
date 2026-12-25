@@ -12,6 +12,12 @@
   "A": "{name}",
   "B": "みさき"
  },
+ "names": {
+  "B": {
+   "ko": "미사키",
+   "en": "Misaki"
+  }
+ },
  "register": "casual",
  "twist": 14,
  "purpose": [
