@@ -34,7 +34,8 @@ class SeedLoader {
         same.add(name);
         return;
       }
-      await seed();
+      // 표마다 한 트랜잭션 — 지우고 다시 넣는 도중에 앱이 꺼지면 통째로 되돌아가 옛 자료와 학습 기록이 남는다(sha·번호를 아직 안 적어 다음에 켤 때 다시 채운다).
+      await db.transaction(seed);
       await prefs.setString('seed_sha_$name', h);
       changed[name] = await count();
     }
