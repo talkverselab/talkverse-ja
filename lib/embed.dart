@@ -167,7 +167,7 @@ class JapaneseUniverseApp extends StatelessWidget {
           darkTheme: AppTheme.dark(),
           themeMode: ThemeMode.light,
           // 첫 실행 차례 = 내려받기 → 화면 언어 고르기 → 홈(전 언어 공통, 2026-12-08)
-          home: syncFirst
+          home: syncFirst && !SyncScreen.passed
               ? const SyncScreen(next: _FirstLang(child: MainScreen()))
               : const _FirstLang(child: MainScreen()),
           // 아이폰 Dynamic Type·갤럭시 글자 크기 설정이 커도 타일이 깨지지 않게 1.2배까지만
