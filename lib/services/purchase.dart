@@ -5,7 +5,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
-import 'package:in_app_purchase_android/billing_client_wrappers.dart' show ReplacementMode;
+import 'package:in_app_purchase_android/billing_client_wrappers.dart' show PurchaseStateWrapper, ReplacementMode;
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import '../core/prefs.dart';
 
@@ -54,8 +54,8 @@ class Purchase {
   /// 단독 앱은 true(예전과 같음). `embedInit()` 이 통합 앱이면 false 로 둔다.
   static bool ownStream = true;
   static bool _restoring = false, _restoredAny = false;
-  /// 안드로이드: 상품 ID → 스토어가 돌려준 지금 가진 구독(구독을 바꿀 때 넘겨야 이중 결제가 안 된다, 외부 리뷰 12-13)
-  static final _gp = <String, GooglePlayPurchaseDetails>{};
+  /// 안드로이드 「구독 바꾸기」로 넘긴 (새 구독, 옛 구독) — 새 구독이 들어오면 옛 구독을 기기 기록에서 지운다.
+  static (String, String)? _change;
   /// 옛 평생 상품 ID(2026-11-02 첫 판) — 복원·영수증에 오면 `lang_<코드>_life` 로 친다.
   static const _legacy = {'com.talkverse.japaneseUniverse.lifetime': 'lang_ja_life', 'lang_ja': 'lang_ja_life'};
 
@@ -135,6 +135,26 @@ class Purchase {
   /// 스토어 표시 가격(예 ₩3,900). 상품을 못 받았으면 null.
   static String? price(String id) => products.value[id]?.price;
 
+  /// 이 언어의 자동 갱신 구독인가 — 프로와 프로+시험(lang_<코드>_exam_*) 모두. 평생·종합은 아니다.
+  @visibleForTesting
+  static bool isLangSub(String id) => RegExp('^lang_${RegExp.escape(lang)}_(exam_)?\\d+[my]\$').hasMatch(id);
+
+  /// [id] 를 살 때 대신 끝낼 옛 구독 — 스토어가 지금 가진 것으로 준 [live] 중 이 언어의 다른 구독(가장 최근 것). 없으면 null.
+  @visibleForTesting
+  static GooglePlayPurchaseDetails? subToReplace(String id, List<GooglePlayPurchaseDetails> live) {
+    if (!isLangSub(id)) return null;
+    final subs = [
+      for (final p in live)
+        if (p.productID != id && isLangSub(p.productID) && p.billingClientPurchase.purchaseState == PurchaseStateWrapper.purchased) p,
+    ]..sort((a, b) => b.billingClientPurchase.purchaseTime.compareTo(a.billingClientPurchase.purchaseTime));
+    return subs.firstOrNull;
+  }
+
+  /// 새 구독 [id] 가 들어온 뒤의 기기 기록 — 그 구독으로 바꾼 옛 구독을 뺀다.
+  @visibleForTesting
+  static Map<String, int> dropReplaced(Map<String, int> owned, String id, (String, String)? change) =>
+      change != null && change.$1 == id ? ({...owned}..remove(change.$2)) : owned;
+
   static Future<bool> buy(String id) async {
     final d = products.value[id];
     if (d == null) {
@@ -144,14 +164,22 @@ class Purchase {
     status.value = 'pending';
     // 자동 갱신 구독도 이 호출로 산다(in_app_purchase 는 구독·비소모성을 같은 경로로 처리).
     // 안드로이드에서 이 언어의 다른 구독을 이미 가졌으면 「구독 바꾸기」로 넘긴다(새 구독이 하나 더 생겨 두 번 결제되지 않게).
-    PurchaseParam param = PurchaseParam(productDetails: d);
-    if (!kIsWeb && Platform.isAndroid && (plan(id)?.months ?? 0) > 0) {
-      final old = _gp.entries.where((e) => e.key != id && (plan(e.key)?.months ?? 0) > 0 && e.key.startsWith('lang_${lang}_')).map((e) => e.value).firstOrNull;
-      if (old != null) {
-        param = GooglePlayPurchaseParam(productDetails: d, changeSubscriptionParam: ChangeSubscriptionParam(oldPurchaseDetails: old, replacementMode: ReplacementMode.withTimeProration));
-      }
-    }
+    // 사기 직전에 스토어에 묻는다 — 기억해 둔 구독은 그사이 끝났거나 이미 바뀐 것일 수 있다(12-25).
+    _change = null;
     try {
+      PurchaseParam param = PurchaseParam(productDetails: d);
+      if (!kIsWeb && Platform.isAndroid && isLangSub(id)) {
+        final past = await InAppPurchase.instance.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>().queryPastPurchases().timeout(const Duration(seconds: 10));
+        if (past.error != null) {
+          status.value = 'error'; // 옛 구독이 있는지 모르는 채로 새 구독을 팔지 않는다
+          return false;
+        }
+        final old = subToReplace(id, past.pastPurchases);
+        if (old != null) {
+          _change = (id, old.productID);
+          param = GooglePlayPurchaseParam(productDetails: d, changeSubscriptionParam: ChangeSubscriptionParam(oldPurchaseDetails: old, replacementMode: ReplacementMode.withTimeProration));
+        }
+      }
       final ok = await InAppPurchase.instance.buyNonConsumable(purchaseParam: param);
       if (!ok) status.value = 'error';
       return ok;
@@ -201,7 +229,10 @@ class Purchase {
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
           if (id != null) {
-            if (pd is GooglePlayPurchaseDetails) _gp[id] = pd;
+            if (_change?.$1 == id) {
+              owned.value = dropReplaced(owned.value, id, _change);
+              _change = null;
+            }
             await _grant(id, pd);
             final exp = owned.value[id] ?? 0;
             if (pd.status == PurchaseStatus.restored && exp != 0 && exp <= DateTime.now().millisecondsSinceEpoch) {
