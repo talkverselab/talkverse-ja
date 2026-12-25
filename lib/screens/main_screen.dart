@@ -613,7 +613,7 @@ class _LearnTabState extends State<LearnTab> {
               seal: 'L0',
               sealColor: AppColors.matcha,
               title: tr('L0 · 화자들이 가장 많이 쓰는 문장'),
-              subtitle: tr('자주 쓰는 문장 200 · 5일 · 하루 40문장 · 한자 160자'),
+              subtitle: tr('자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자'),
               onTap: () => openPane(context, (_) => const L0CourseScreen()),
               ach: 'l0',
             ),

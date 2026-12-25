@@ -1212,7 +1212,13 @@
 "여행 · 약국에서": "Perjalanan · Di apotek",
 "여행 · 역과 택시": "Perjalanan · Stasiun dan taksi",
 "여행 · 카페": "Perjalanan · Kafe",
-"여행 · 편의점": "Perjalanan · Minimarket"
+"여행 · 편의점": "Perjalanan · Minimarket",
+"7일 · 하루 40문장 · 한자 160자 · 무료": "7 hari · 40 kalimat sehari · 160 kanji · gratis",
+"7일 만에 280문장과 한자 160자": "280 kalimat dan 160 kanji dalam 7 hari",
+"자주 쓰는 문장 280": "280 kalimat yang sering dipakai",
+"7일째예요. 누적 복습을 마치면 280문장과 한자 160자를 한 바퀴 돈 거예요.": "Ini hari ke-7. Setelah ulangan kumulatif selesai, Anda sudah satu putaran melewati 280 kalimat dan 160 kanji.",
+"달성률이 10%가 나와도 괜찮아요. 믿고 7일만 누적 복습해 보세요.": "Progres 10% pun tidak apa-apa. Percayalah dan coba ulangan kumulatif selama 7 hari saja.",
+"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 kalimat yang sering dipakai · 7 hari · 40 kalimat sehari · 160 kanji"
 },
 "t": {
 "{0}단계": "Tahap {0}",

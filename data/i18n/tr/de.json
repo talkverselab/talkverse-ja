@@ -1212,7 +1212,13 @@
 "여행 · 약국에서": "Reisen · In der Apotheke",
 "여행 · 역과 택시": "Reisen · Bahnhof und Taxi",
 "여행 · 카페": "Reisen · Café",
-"여행 · 편의점": "Reisen · Konbini"
+"여행 · 편의점": "Reisen · Konbini",
+"7일 · 하루 40문장 · 한자 160자 · 무료": "7 Tage · 40 Sätze pro Tag · 160 Kanji · kostenlos",
+"7일 만에 280문장과 한자 160자": "280 Sätze und 160 Kanji in 7 Tagen",
+"자주 쓰는 문장 280": "280 häufige Sätze",
+"7일째예요. 누적 복습을 마치면 280문장과 한자 160자를 한 바퀴 돈 거예요.": "Tag 7. Wenn du die Gesamtwiederholung abschließt, hast du eine ganze Runde mit 280 Sätzen und 160 Kanji geschafft.",
+"달성률이 10%가 나와도 괜찮아요. 믿고 7일만 누적 복습해 보세요.": "Auch 10 % Fortschritt sind in Ordnung. Vertrau darauf und mach einfach 7 Tage lang die Gesamtwiederholung.",
+"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 häufige Sätze · 7 Tage · 40 Sätze pro Tag · 160 Kanji"
 },
 "t": {
 "{0}단계": "Schritt {0}",

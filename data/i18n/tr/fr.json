@@ -1212,7 +1212,13 @@
 "여행 · 약국에서": "Voyage · À la pharmacie",
 "여행 · 역과 택시": "Voyage · Gare et taxi",
 "여행 · 카페": "Voyage · Café",
-"여행 · 편의점": "Voyage · Supérette"
+"여행 · 편의점": "Voyage · Supérette",
+"7일 · 하루 40문장 · 한자 160자 · 무료": "7 jours · 40 phrases par jour · 160 kanji · gratuit",
+"7일 만에 280문장과 한자 160자": "280 phrases et 160 kanji en 7 jours",
+"자주 쓰는 문장 280": "280 phrases courantes",
+"7일째예요. 누적 복습을 마치면 280문장과 한자 160자를 한 바퀴 돈 거예요.": "C'est le 7e jour. Une fois la révision cumulée terminée, vous aurez fait un tour complet des 280 phrases et des 160 kanji.",
+"달성률이 10%가 나와도 괜찮아요. 믿고 7일만 누적 복습해 보세요.": "Ce n'est pas grave si la progression n'est que de 10 %. Faites confiance à la méthode et faites la révision cumulée pendant 7 jours seulement.",
+"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 phrases courantes · 7 jours · 40 phrases par jour · 160 kanji"
 },
 "t": {
 "{0}단계": "Étape {0}",

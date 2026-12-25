@@ -20,6 +20,7 @@ PH = re.compile(r'\{\d+\}')
 def main():
     src = json.loads((ROOT / 'data/i18n/ui_src.json').read_text(encoding='utf-8'))
     S, T = set(src['s']), set(src['t'])
+    S |= set(json.loads((ROOT / 'data/i18n/ui_keep.json').read_text(encoding='utf-8'))['s'])  # 옛 빌드가 쓰는 문구(지우면 옛 빌드에서 한국어로 나온다)
     out_dir = ROOT / 'assets/data/i18n'
     out_dir.mkdir(parents=True, exist_ok=True)
     for p in sorted(glob.glob(str(ROOT / 'data/i18n/tr/*.json'))):

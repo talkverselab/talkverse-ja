@@ -118,7 +118,7 @@
 "dialogues/R1/life/r1_life_c2.json": "0de2b8dbfa5e",
 "dialogues/R1/life/r1_life_c3.json": "95a41d155a4b",
 "dialogues/R1/life/r1_life_c4.json": "02013bbf5b5d",
-"dialogues/R1/life/tv_01.json": "d2daace9f0ee",
+"dialogues/R1/life/tv_01.json": "b2e6edfe451d",
 "dialogues/R1/life/tv_05.json": "8ae0fa93614b",
 "dialogues/R1/life/tv_06.json": "e0291c10c056",
 "dialogues/R1/love/l1_cover_03.json": "8968498cf2b9",
@@ -369,5 +369,5 @@
 "sentences/ja_l0_bundles.json": "b48935ff19fd",
 "sentences/ja_l0_sentences.json": "f1807c367644"
 },
-"rev": 31
+"rev": 32
 }

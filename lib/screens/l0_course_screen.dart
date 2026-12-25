@@ -77,9 +77,9 @@ class L0Data {
   static int rate(Set<String> known, List<L0Item> items) => items.isEmpty ? 0 : (items.where((x) => known.contains(x.id)).length * 100 / items.length).round();
 
   static String message(int day) {
-    if (day >= 5) return tr('5일째예요. 누적 복습을 마치면 200문장과 한자 160자를 한 바퀴 돈 거예요.');
-    if (day >= 3) return tr('절반을 넘었어요. 달성률은 복습할수록 올라가요.');
-    return tr('달성률이 10%가 나와도 괜찮아요. 믿고 5일만 누적 복습해 보세요.');
+    if (day >= 7) return tr('7일째예요. 누적 복습을 마치면 280문장과 한자 160자를 한 바퀴 돈 거예요.');
+    if (day >= 4) return tr('절반을 넘었어요. 달성률은 복습할수록 올라가요.');
+    return tr('달성률이 10%가 나와도 괜찮아요. 믿고 7일만 누적 복습해 보세요.');
   }
 }
 
@@ -178,8 +178,8 @@ class L0CourseCard extends StatelessWidget {
           child: ListTile(
             key: const ValueKey('l0-card'),
             leading: const CircleAvatar(backgroundColor: AppColors.washiDeep, child: Text('L0', style: TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 13))),
-            title: Text(tr('자주 쓰는 문장 200'), style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.sumi)),
-            subtitle: Text(tr('5일 · 하루 40문장 · 한자 160자 · 무료')),
+            title: Text(tr('자주 쓰는 문장 280'), style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.sumi)),
+            subtitle: Text(tr('7일 · 하루 40문장 · 한자 160자 · 무료')),
             trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
             onTap: () => openPane(context, (_) => const L0CourseScreen()),
           ),
@@ -225,7 +225,7 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
   Widget build(BuildContext context) {
     final all = _all;
     return Scaffold(
-      appBar: AppBar(title: Text(tr('자주 쓰는 문장 200'))),
+      appBar: AppBar(title: Text(tr('자주 쓰는 문장 280'))),
       body: all == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(padding: EdgeInsets.fromLTRB(16, 12, 16, 32 + bottomInset(context)), children: [
@@ -233,7 +233,7 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.line)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(tr('5일 만에 200문장과 한자 160자'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                  Text(tr('7일 만에 280문장과 한자 160자'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                   const SizedBox(height: 4),
                   Text(tr('하루 40문장. 한자는 문장에 나오는 차례로 50·40·30·20·18자씩 만납니다. 2일차부터는 누적 복습이 맨 위에 옵니다. 처음엔 달성률이 10%여도 괜찮아요.'),
                       style: const TextStyle(fontSize: 13.5, color: AppColors.sumiLight, height: 1.5)),
