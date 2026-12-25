@@ -157,10 +157,10 @@ class JapaneseUniverseApp extends StatelessWidget {
     // 표시 언어가 바뀌면 key 가 바뀌어 앱 전체가 새로 그려진다 (홈으로 돌아감).
     return ValueListenableBuilder<String>(
       valueListenable: AppLangPrefs.lang,
-      builder: (context, lang, _) => ValueListenableBuilder<int>(
-        valueListenable: UiLang.contentRev,
-        builder: (context, rev, _) => MaterialApp(
-          key: ValueKey('$lang#$rev'),
+      builder: (context, lang, _) => RedrawOn(
+        signal: UiLang.contentRev, // 뜻풀이가 늦게 와도 보던 화면은 그대로
+        child: MaterialApp(
+          key: ValueKey(lang),
           title: tr('일본어유니버스'),
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(),
@@ -195,6 +195,43 @@ class JapaneseUniverseApp extends StatelessWidget {
       ),
     );
   }
+}
+
+/// [signal] 이 오르면 떠 있는 화면을 모두 다시 그린다. 상태·열린 화면은 그대로 둔다.
+/// (앱이나 홈의 key 를 바꾸면 내려받기·회화 중에 처음으로 돌아간다 — 태블릿은 회화가 홈 안의 칸에 열린다. 2026-12-25)
+class RedrawOn extends StatefulWidget {
+  final Listenable signal;
+  final Widget child;
+  const RedrawOn({super.key, required this.signal, required this.child});
+  @override
+  State<RedrawOn> createState() => _RedrawOnState();
+}
+
+class _RedrawOnState extends State<RedrawOn> {
+  @override
+  void initState() {
+    super.initState();
+    widget.signal.addListener(_redraw);
+  }
+
+  @override
+  void dispose() {
+    widget.signal.removeListener(_redraw);
+    super.dispose();
+  }
+
+  void _redraw() {
+    if (!mounted) return;
+    void mark(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(mark);
+    }
+
+    (context as Element).visitChildren(mark);
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// 처음 실행이면 홈 앞에서 화면 언어를 고른다(21개, 내려받기 뒤). 통합 앱 안에서는 묻지 않는다.
