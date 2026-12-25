@@ -28,4 +28,8 @@ void main() {
     const roles = {'店員', '駅員', '大家', '大家さん', '部長', '課長', '店長', 'フロント', '客', '医者', '教授', '店の人', '運転手', '係員', 'おばあさん'};
     expect([for (final d in eps) for (final v in d.speakers.values) if (roles.contains(v)) '${d.id} $v'], isEmpty);
   });
+
+  test('녹음 목록의 뜻 오타를 바로잡는다', () {
+    expect(Dialogue.fixAudioKo('괜찬아요. 처음 뵙겝습니다. 표를 확인하겟습니다.'), '괜찮아요. 처음 뵙겠습니다. 표를 확인하겠습니다.');
+  });
 }

@@ -157,8 +157,10 @@ class Dialogue {
   DialogueTurn view(DialogueTurn t) {
     final l = DialogueAudio.instance.line(id, t.num, script: t.ja); // 옛 대사 녹음이면 null → 원고 글 그대로
     if (l == null || l.text.isEmpty) return t;
-    return t.withText(ja: l.text, kana: l.reading, rd: l.rd, ko: l.ko);
+    return t.withText(ja: l.text, kana: l.reading, rd: l.rd, ko: fixAudioKo(l.ko));
   }
+  /// 녹음 목록의 뜻(ko)에 남은 오타 — 「괜찬아요」「하겟습니다」「뵙겝습니다」. 그대로 두면 한국어 화면에 오타가 보이고 번역도 못 찾는다(2026-12-25).
+  static String fixAudioKo(String s) => s.replaceAll('괜찬', '괜찮').replaceAll('겟습', '겠습').replaceAll('겝습', '겠습');
   /// 화면에 보일 장면 설명 — 원고의 「A」(학습자)를 이름(없으면 「나」)으로(사용자 지시 2026-11-17).
   String get sceneShown => scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerName('A'));
   /// 화자 표시 이름: `{name}`(학습자 자리) → 「나」, 그 밖의 중괄호는 뗀다.
