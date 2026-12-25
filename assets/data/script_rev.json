@@ -56,7 +56,7 @@
 "dialogues/R1/culture/r1_culture_a4.json": "16ecd0cf4276",
 "dialogues/R1/culture/r1_culture_a5.json": "bde92676aa61",
 "dialogues/R1/culture/r1_culture_a6.json": "eddf3f70e1dd",
-"dialogues/R1/culture/r1_culture_b1.json": "e52febfe4828",
+"dialogues/R1/culture/r1_culture_b1.json": "816e7a6b30c7",
 "dialogues/R1/culture/r1_culture_b3.json": "f8aa3aba19d7",
 "dialogues/R1/culture/r1_culture_b5.json": "54ea1422ba26",
 "dialogues/R1/culture/r1_culture_b6.json": "64a3e37eef23",
@@ -369,5 +369,5 @@
 "sentences/ja_l0_bundles.json": "b48935ff19fd",
 "sentences/ja_l0_sentences.json": "d6064613bf60"
 },
-"rev": 38
+"rev": 39
 }
