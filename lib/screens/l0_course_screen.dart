@@ -33,7 +33,9 @@ import 'hanja_family_screen.dart' show openHanjaFamily;
 /// 자료 `assets/data/sentences/ja_l0_sentences.json`: {sets:[{id, kanji:[{c, ko, on, kun}], sentences:[{id, ja, kana, ko}]}]}. 무료.
 class L0Item {
   final String id, ja, kana, ko;
-  const L0Item(this.id, this.ja, this.kana, this.ko);
+  /// 낱말 자리(시작 글자, 글자 수, 낱말) — tools/freq/l0_words.py 가 넣는다.
+  final List<(int, int, String)> words;
+  const L0Item(this.id, this.ja, this.kana, this.ko, [this.words = const []]);
   String get reading => LearnerPrefs.readingLine(KoReading.convert(kana), kana);
 }
 
@@ -78,7 +80,9 @@ class L0Data {
 
   static List<L0Item> parse(String raw) => [
         for (final s in (jsonDecode(raw) as Map<String, dynamic>)['sets'] as List)
-          for (final x in (s as Map<String, dynamic>)['sentences'] as List) L0Item('${x['id']}', '${x['ja']}', '${x['kana'] ?? ''}', '${x['ko'] ?? ''}'),
+          for (final x in (s as Map<String, dynamic>)['sentences'] as List) L0Item('${x['id']}', '${x['ja']}', '${x['kana'] ?? ''}', '${x['ko'] ?? ''}', [
+              for (final w in (x['w'] as List? ?? const [])) if (w is List && w.length == 3) (w[0] as int, w[1] as int, '${w[2]}'),
+            ]),
       ];
 
   static int dayCount(List<L0Item> all) => (all.length / perDay).ceil();
@@ -567,7 +571,7 @@ class _L0SentenceCardState extends State<_L0SentenceCard> {
   @override
   void initState() {
     super.initState();
-    ArtService.instance.wordsInText(widget.x.ja).then((w) {
+    ArtService.instance.picturesOf(widget.x.words).then((w) {
       if (mounted) setState(() => _words = w);
     });
   }

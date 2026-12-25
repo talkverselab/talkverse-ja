@@ -131,7 +131,7 @@ class _CardArt extends StatelessWidget {
       final u = await ArtService.instance.urlFor(w);
       if (u != null) return u;
     }
-    final inText = await ArtService.instance.urlInText(t.ja);
+    final inText = await ArtService.instance.urlForLemmas([for (final l in t.lemmas) (l.surface, l.base)]);
     if (inText != null) return inText.value;
     return d.art;
   }

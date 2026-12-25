@@ -21,7 +21,6 @@ class WordCard extends StatelessWidget {
   final String? badge;
   final Color badgeColor;
   final String? artWord; // 그림 찾을 낱말(기본 word)
-  final int? artRank;
   final bool showRuby;
   final Color? borderColor;
   final VoidCallback? onTap, onLongPress, onSpeak;
@@ -36,7 +35,6 @@ class WordCard extends StatelessWidget {
     this.badge,
     this.badgeColor = AppColors.sumi,
     this.artWord,
-    this.artRank,
     this.showRuby = false,
     this.borderColor,
     this.onTap,
@@ -64,7 +62,7 @@ class WordCard extends StatelessWidget {
         );
 
   Future<String?> get artUrl =>
-      ArtService.instance.urlFor(artWord ?? word, rank: artRank);
+      ArtService.instance.urlFor(artWord ?? word);
 
   @override
   Widget build(BuildContext context) => FutureBuilder<String?>(
@@ -346,7 +344,7 @@ class _WordCardGridState extends State<WordCardGrid> {
         [
           for (var i = 0; i < old.cards.length; i++)
             old.cards[i].word == widget.cards[i].word &&
-                old.cards[i].artRank == widget.cards[i].artRank,
+                old.cards[i].artWord == widget.cards[i].artWord,
         ].every((x) => x);
     if (!same) _resolve();
   }

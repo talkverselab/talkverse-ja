@@ -92,6 +92,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
         if (n == null) continue;
         e.grammar = n['g'] == 1;
         e.pos = (n['pos'] as String?) ?? '';
+        e.artWord = n['a'] as String?;
         if (e.grammar || e.ko.isEmpty) {
           e.ko = UiLang.trWord((n['ko'] as String?) ?? e.ko);
           e.kana = (n['k'] as String?) ?? e.kana;
@@ -275,7 +276,7 @@ class _UnitBlock extends StatelessWidget {
                 gloss: w.ko,
                 badge: w.region == 'C' ? '会' : (w.grammar ? '${tr('문법')} #${w.rank}' : '#${w.rank}'),
                 badgeColor: w.grammar ? AppColors.ai : (region?.color ?? AppColors.sumi),
-                artRank: w.region == 'C' ? null : w.rank,
+                artWord: w.artWord,
                 note: w.grammar ? posLabel(w.pos) : null,
                 onTap: () => showStudyWordSheet(context, w.study),
                 onSpeak: () => TtsService.instance.speak(w.word),
@@ -296,8 +297,9 @@ class WordEntry {
   String kana = '';
   String ko = '';
   String pos = '';
+  String? artWord; // 표기만 다른 같은 낱말의 그림
   bool grammar = false; // 조사·조동사·접사 — 그림 대신 문법 카드
-  StudyWord get study => StudyWord(word: word, kana: kana, gloss: ko, pos: pos, grammar: grammar, artRank: region == 'C' ? null : rank);
+  StudyWord get study => StudyWord(word: word, kana: kana, gloss: ko, pos: pos, grammar: grammar, artWord: artWord);
   WordEntry({required this.rank, required this.word, required this.cumPct, required this.region});
 }
 

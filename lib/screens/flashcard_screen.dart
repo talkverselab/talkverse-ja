@@ -233,13 +233,6 @@ class _DeckSessionScreenState extends State<DeckSessionScreen> {
     }
   }
 
-  /// 덱 카드 id 가 `r1_012` 처럼 끝 숫자가 빈도 순위인 경우만 순위로 쓴다(그림 조회용).
-  int? _rankOf(DeckCard card) {
-    final m = RegExp(r'_(\d+)$').firstMatch(card.id);
-    if (m == null || !card.id.startsWith('r1_')) return null;
-    return int.tryParse(m.group(1)!);
-  }
-
   @override
   void dispose() {
     TtsService.instance.stop();
@@ -337,7 +330,7 @@ class _DeckSessionScreenState extends State<DeckSessionScreen> {
                         ],
                       ),
                       const SizedBox(height: 6),
-                      _CardArt(word: card.front, rank: _rankOf(card)),
+                      _CardArt(word: card.front),
                       const SizedBox(height: 10),
                       if (_reverse || _flipped) ...[
                         SelectableJaText(
@@ -465,13 +458,12 @@ class _SrsButton extends StatelessWidget {
 /// 단어 그림(talkverse.uk 공용 그림, `ArtService`). 그림이 없으면 아무것도 그리지 않는다.
 class _CardArt extends StatelessWidget {
   final String word;
-  final int? rank;
-  const _CardArt({required this.word, this.rank});
+  const _CardArt({required this.word});
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<String?>(
-      future: ArtService.instance.urlFor(word, rank: rank),
+      future: ArtService.instance.urlFor(word),
       builder: (context, snap) {
         final url = snap.data;
         if (url == null) return const SizedBox.shrink();

@@ -22,8 +22,8 @@ class StudyWord {
   final String gloss;
   final String pos; // 문법 낱말의 품사(영문 꼬리표) — 화면에는 [posLabel]
   final bool grammar;
-  final int? artRank;
-  const StudyWord({required this.word, this.kana = '', this.gloss = '', this.pos = '', this.grammar = false, this.artRank});
+  final String? artWord; // 표기만 다른 같은 낱말의 그림(だれ → 誰)
+  const StudyWord({required this.word, this.kana = '', this.gloss = '', this.pos = '', this.grammar = false, this.artWord});
 
   String get speakText => kana.isNotEmpty ? kana : word.replaceAll(RegExp('[～〜~]'), '');
   String get prefKey => 'wcard:$word';
@@ -187,7 +187,7 @@ class WordFlashItem extends FlashItem {
   @override
   Widget front(BuildContext context) => FutureBuilder<String?>(
         key: ValueKey('f:${w.word}'),
-        future: ArtService.instance.urlFor(w.word, rank: w.artRank),
+        future: ArtService.instance.urlFor(w.artWord ?? w.word),
         builder: (context, snap) {
           final url = snap.data;
           Widget word(double size) => Padding(

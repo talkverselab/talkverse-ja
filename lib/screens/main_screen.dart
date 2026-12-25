@@ -1152,9 +1152,7 @@ class _TodayReviewState extends State<_TodayReview> {
   ReviewFace? _resolve(String id) {
     final c = _cards[id];
     if (c == null) return null;
-    final m = RegExp(r'^r1_(\d+)$').firstMatch(c.id);
-    final rank = m == null ? null : int.tryParse(m.group(1)!);
-    final art = ArtService.instance.urlForSync(c.front, rank: rank); // 공용 단어 그림(네트워크 URL — review_ui 가 http 면 Image.network)
+    final art = ArtService.instance.urlForSync(c.front); // 공용 단어 그림(네트워크 URL — review_ui 가 http 면 Image.network)
     return ReviewFace(prompt: c.back, target: c.front, reading: c.kana, asset: art, note: c.key.isNotEmpty ? c.key : null);
   }
 

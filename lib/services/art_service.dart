@@ -31,15 +31,14 @@ class ArtService {
 
   String _base = '';
   final Map<String, String> _byWord = {}; // word → key_512
-  final Map<int, String> _byRank = {}; // rank → key_512
-  final Map<String, int> _rankByWord = {}; // word → rank
+  final Map<String, int> _rankByWord = {}; // word → rank(한자 팝업에서 여러 낱말 중 고를 때만)
   Future<void>? _loading;
   bool get isLoaded => _byWord.isNotEmpty;
 
-  /// 단어(표제어) 또는 빈도 순위로 512px 그림 주소. 없으면 null.
-  Future<String?> urlFor(String word, {int? rank}) async {
+  /// 단어(표제어)의 512px 그림 주소. 낱말이 정확히 맞을 때만 — 순위로 찾으면 남의 그림이 붙는다(2026-12-26, 124개). 없으면 null.
+  Future<String?> urlFor(String word) async {
     await _ensure();
-    final key = _byWord[word] ?? (rank != null ? _byRank[rank] : null);
+    final key = _byWord[word];
     if (key == null || _base.isEmpty) return null;
     return _base.endsWith('/') ? '$_base$key' : '$_base/$key';
   }
@@ -63,41 +62,27 @@ class ArtService {
     return MapEntry(bestWord, _base.endsWith('/') ? '$_base$key' : '$_base/$key');
   }
 
-  /// 문장을 앞에서부터 훑어 그림 단어를 긴 것부터 겹치지 않게 찾는다 — (시작 글자 자리, 글자 수, 낱말, 그림 주소). 한 글자는 한자 낱말만(L0 문장 카드, 2026-12-23).
-  Future<List<(int, int, String, String)>> wordsInText(String text) async {
+  /// 문장 속 낱말 자리(시작 글자, 글자 수, 낱말) 가운데 그림이 있는 것 — L0 문장 카드. 글자만 견주면 「ありますか」에 「はあ」 그림이 붙는다(2026-12-26).
+  Future<List<(int, int, String, String)>> picturesOf(List<(int, int, String)> words) async {
     await _ensure();
-    final out = <(int, int, String, String)>[];
-    if (_base.isEmpty) return out;
-    final cs = text.runes.map(String.fromCharCode).toList();
-    var i = 0;
-    while (i < cs.length) {
-      var hit = 0;
-      for (var n = (cs.length - i).clamp(0, 8); n >= 1; n--) {
-        final w = cs.sublist(i, i + n).join();
-        if (n == 1 && !RegExp(r'[一-龥]').hasMatch(w)) break;
-        final key = _byWord[w];
-        if (key == null) continue;
-        out.add((i, n, w, _base.endsWith('/') ? '$_base$key' : '$_base/$key'));
-        hit = n;
-        break;
-      }
-      i += hit == 0 ? 1 : hit;
-    }
-    return out;
+    return [
+      for (final (at, n, w) in words)
+        if (urlForSync(w) case final String u) (at, n, w, u),
+    ];
   }
 
-  /// 문장 안에 들어 있는 그림 단어(2자 이상) 중 가장 긴 것의 그림. 새 단어·핵심 표현에 그림이 없을 때의 보조(2026-11-02 — 초보 턴 24%→54% 에 그림).
-  Future<MapEntry<String, String>?> urlInText(String text) async {
+  /// 대사의 낱말(표면형·기본형) 가운데 그림이 있는 가장 긴 것(2자 이상). 새 단어·핵심 표현에 그림이 없을 때의 보조.
+  /// 문장 글자와 견주지 않는다 — 쪼갠 낱말과 같을 때만(NOTICES 12-26 00:40). 기본형은 한자·가타카나가 있을 때만(する·ある 그림은 뜻이 없다).
+  Future<MapEntry<String, String>?> urlForLemmas(Iterable<(String, String)> lemmas) async {
     await _ensure();
-    if (_base.isEmpty || text.isEmpty) return null;
     String? best;
-    for (final w in _byWord.keys) {
-      if (w.length < 2 || !text.contains(w)) continue;
-      if (best == null || w.length > best.length) best = w;
+    for (final (surface, base) in lemmas) {
+      for (final w in [surface, if (RegExp(r'[一-龥ァ-ヶ]').hasMatch(base)) base]) {
+        if (w.length >= 2 && _byWord.containsKey(w) && (best == null || w.length > best.length)) best = w;
+      }
     }
-    if (best == null) return null;
-    final key = _byWord[best]!;
-    return MapEntry(best, _base.endsWith('/') ? '$_base$key' : '$_base/$key');
+    final u = best == null ? null : urlForSync(best);
+    return u == null ? null : MapEntry(best!, u);
   }
 
   /// 편의 장면 컷 URL(턴 번호 1부터 → 컷 (num+1)~/2). 없으면 null. 편당 한 번만 받아 둔다(실패해도 조용히 null).
@@ -149,8 +134,8 @@ class ArtService {
   }
 
   /// 로드 없이 즉시 조회(이미 받아 둔 경우만).
-  String? urlForSync(String word, {int? rank}) {
-    final key = _byWord[word] ?? (rank != null ? _byRank[rank] : null);
+  String? urlForSync(String word) {
+    final key = _byWord[word];
     if (key == null || _base.isEmpty) return null;
     return _base.endsWith('/') ? '$_base$key' : '$_base/$key';
   }
@@ -199,7 +184,6 @@ class ArtService {
       if (base.isEmpty || items.isEmpty) return false;
       _base = base;
       _byWord.clear();
-      _byRank.clear();
       _rankByWord.clear();
       for (final it in items) {
         final m = it as Map<String, dynamic>;
@@ -209,10 +193,7 @@ class ArtService {
         if (w != null && w.isNotEmpty) _byWord[w] = key;
         final r = m['rank'];
         final rank = r is int ? r : (r is String ? int.tryParse(r) : null);
-        if (rank != null) {
-          _byRank[rank] = key;
-          if (w != null && w.isNotEmpty) _rankByWord[w] = rank;
-        }
+        if (rank != null && w != null && w.isNotEmpty) _rankByWord[w] = rank;
       }
       return _byWord.isNotEmpty;
     } catch (e) {
