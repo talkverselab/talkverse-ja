@@ -1198,7 +1198,21 @@
 "회사에서": "Bei der Arbeit",
 "토크버스 필수 회화": "Talkverse-Pflichtdialoge",
 "★ 필수": "★ Pflicht",
-"필수": "Pflicht"
+"필수": "Pflicht",
+"앱 먼저 열기 — 뒤에서 계속 받기": "Erst die App öffnen — Download läuft weiter",
+"여행 · 공항": "Reisen · Flughafen",
+"여행 · 관광지": "Reisen · Sehenswürdigkeiten",
+"여행 · 급할 때": "Reisen · Im Notfall",
+"여행 · 길 묻기": "Reisen · Nach dem Weg fragen",
+"여행 · 방에서": "Reisen · Im Zimmer",
+"여행 · 버스와 보관함": "Reisen · Bus und Schließfächer",
+"여행 · 쇼핑": "Reisen · Einkaufen",
+"여행 · 숙소": "Reisen · Unterkunft",
+"여행 · 식당": "Reisen · Restaurant",
+"여행 · 약국에서": "Reisen · In der Apotheke",
+"여행 · 역과 택시": "Reisen · Bahnhof und Taxi",
+"여행 · 카페": "Reisen · Café",
+"여행 · 편의점": "Reisen · Konbini"
 },
 "t": {
 "{0}단계": "Schritt {0}",
