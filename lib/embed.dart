@@ -54,6 +54,8 @@ Future<void> embedInit({bool standalone = false}) async {
       debugPrint('embedInit: $what failed $e');
     }
   }
+  // 서버 원고 확인은 자료 넣기와 나란히 먼저 시작한다(뒤에서 startupWait 까지만 기다림)
+  final script = ScriptSync.instance.refresh();
   await safe('seed', () => SeedLoader(appDb).seedIfNeeded());
   await safe('koReading', KoReadingPrefs.load);
   await safe('appLang', AppLangPrefs.load);
@@ -86,7 +88,7 @@ Future<void> embedInit({bool standalone = false}) async {
   // 회화 원고는 켤 때마다 무조건 서버 판을 확인해 받는다 — 그림·음성 내려받기(선택·「나중에」)와 따로(사용자 지시 2026-11-17).
   // 느린 망에서는 startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 회화 목록을 다시 읽는다).
   try {
-    await ScriptSync.instance.refresh().timeout(ScriptSync.startupWait);
+    await script.timeout(ScriptSync.startupWait);
   } catch (_) {}
   // 그림(장면 컷·단어 그림)·회화 음성 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작(2026-11-04)
   final v = WidgetsBinding.instance.platformDispatcher.views.first;
