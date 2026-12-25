@@ -359,7 +359,7 @@ class _DeckSessionScreenState extends State<DeckSessionScreen> {
                           const BrushDivider(height: 2),
                           const SizedBox(height: 14),
                         ],
-                        Text(card.back,
+                        Text(UiLang.trWord(card.back),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 fontSize: _reverse ? 22 : 26, fontWeight: FontWeight.w900, color: AppColors.sumi, height: 1.4)),

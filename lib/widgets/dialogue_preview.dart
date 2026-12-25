@@ -72,7 +72,7 @@ Future<List<PreviewItem>> buildPreview(Dialogue d) async {
     // 〜 문형 = 「문법」, 나머지(낱말·짧은 표현) = 「새 단어」. new 단어는 항상 단어.
     final g = !news.contains(term) && _isGrammarTerm(term);
     final e = db[term];
-    final mean = pairs[term] ?? e?.gloss ?? '';
+    final mean = pairs[term] == null ? (e?.gloss ?? '') : UiLang.trWord(pairs[term]!);
     if (mean.isEmpty) continue;
     var rd = lemmaRd[term] ?? e?.kana ?? '';
     if (!_kanji.hasMatch(term) || rd == term) rd = '';

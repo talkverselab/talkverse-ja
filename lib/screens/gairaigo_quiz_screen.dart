@@ -17,6 +17,7 @@ const String _kWrong = 'gairaigo_quiz_wrong';
 
 class GQWord {
   final String ja, en, ko;
+  /// [ko] 는 화면 언어로 옮긴 뜻(UiLang.trWord).
   const GQWord(this.ja, this.en, this.ko);
 }
 

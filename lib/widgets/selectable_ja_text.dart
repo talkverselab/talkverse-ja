@@ -474,7 +474,7 @@ class _KanjiInfoBodyState extends State<KanjiInfoBody> {
                             const SizedBox(width: 8),
                             if (w.ko.isNotEmpty)
                               Expanded(
-                                child: Text(w.ko, style: const TextStyle(fontSize: 13, color: AppColors.sumiLight)),
+                                child: Text(UiLang.trWord(w.ko), style: const TextStyle(fontSize: 13, color: AppColors.sumiLight)),
                               )
                             else
                               const Spacer(),
@@ -534,7 +534,7 @@ class _KanjiInfoBodyState extends State<KanjiInfoBody> {
                       ),
                       if (w.ko.isNotEmpty)
                         Expanded(
-                          child: Text(w.ko, style: const TextStyle(fontSize: 13, color: AppColors.sumiLight)),
+                          child: Text(UiLang.trWord(w.ko), style: const TextStyle(fontSize: 13, color: AppColors.sumiLight)),
                         ),
                       if (w.rank < kNoRank) Text('#${w.rank}', style: const TextStyle(fontSize: 11, color: AppColors.sumiLight)),
                       const SizedBox(width: 6),
@@ -661,7 +661,7 @@ class _ReadingRow extends StatelessWidget {
                             ),
                             if (r.gloss.isNotEmpty)
                               TextSpan(
-                                text: '  ${r.gloss}',
+                                text: '  ${UiLang.trWord(r.gloss)}',
                                 style: const TextStyle(color: AppColors.sumiLight, fontSize: 12),
                               ),
                           ],

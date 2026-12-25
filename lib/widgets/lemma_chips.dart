@@ -17,7 +17,7 @@ class LemmaChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final seen = <String>{};
-    final lemmas = [for (final l in turn.lemmas) if (seen.add(l.base)) l];
+    final lemmas = [for (final l in turn.lemmas) if (turn.ja.contains(l.surface) && seen.add(l.base)) l]; // 남녀판 글(僕→私)에서 문장에 없는 낱말은 뺀다
     if (lemmas.isEmpty) return const SizedBox.shrink();
     return FutureBuilder<Map<String, WordEntry>>(
       key: ValueKey('${turn.num}:${turn.ja}'),

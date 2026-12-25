@@ -1153,7 +1153,7 @@ class _TodayReviewState extends State<_TodayReview> {
     final c = _cards[id];
     if (c == null) return null;
     final art = ArtService.instance.urlForSync(c.front); // 공용 단어 그림(네트워크 URL — review_ui 가 http 면 Image.network)
-    return ReviewFace(prompt: c.back, target: c.front, reading: c.kana, asset: art, note: c.key.isNotEmpty ? c.key : null);
+    return ReviewFace(prompt: UiLang.trWord(c.back), target: c.front, reading: c.kana, asset: art, note: c.key.isNotEmpty ? c.key : null);
   }
 
   @override

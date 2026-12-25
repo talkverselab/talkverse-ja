@@ -193,7 +193,7 @@ class SoundExamples {
       var kana = w?.kana ?? (n?['k'] as String?) ?? '';
       if (kana.isEmpty && _allKana(word)) kana = word;
       if (kana.isEmpty) continue;
-      final ko = (w?.hasKo ?? false) ? w!.gloss : ((n?['ko'] as String?) ?? w?.gloss ?? '');
+      final ko = (w?.hasKo ?? false) ? w!.gloss : (n?['ko'] is String ? UiLang.trWord(n!['ko'] as String) : w?.gloss ?? '');
       out.add(SoundExample(word, kana, ko, rank <= l0Max ? 'L0' : 'L1', rank));
     }
     return out;

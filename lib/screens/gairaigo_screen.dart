@@ -206,7 +206,7 @@ class _GairaigoScreenState extends State<GairaigoScreen> {
                               words: [
                                 for (final b in _branches)
                                   for (final w in _visible(b))
-                                    GQWord(w.ja, w.en, w.ko),
+                                    GQWord(w.ja, w.en, UiLang.trWord(w.ko)),
                               ],
                             ),
                           ),
@@ -489,7 +489,7 @@ class _GairaigoScreenState extends State<GairaigoScreen> {
   WordCard _wordCard(_Word w) => WordCard(
     word: w.ja,
     kana: w.ja,
-    gloss: w.en.isEmpty ? w.ko : '${w.en} · ${w.ko}',
+    gloss: w.en.isEmpty ? UiLang.trWord(w.ko) : '${w.en} · ${UiLang.trWord(w.ko)}',
     note: w.note ?? (w.ex ? tr('예외') : null),
     badge: w.ex ? tr('예외') : (w.jlpt != null ? 'N${w.jlpt}' : null),
     badgeColor: w.ex ? const Color(0xFFB26A00) : AppColors.matcha,

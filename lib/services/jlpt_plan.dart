@@ -1,4 +1,5 @@
 import '../core/prefs.dart';
+import '../core/ui_lang.dart';
 import '../screens/jlpt_course_screen.dart';
 import '../screens/word_unit_flash_screen.dart';
 
@@ -98,9 +99,9 @@ class PlanDay {
   List<String> talks = const [];
   PlanDay({required this.day, required this.level, required this.test, required this.groups, required this.patterns, required this.chapters, required this.review});
 
-  late final List<StudyWord> words = [
+  List<StudyWord> get words => [
     for (final g in groups)
-      for (final w in (g['w'] as List)) StudyWord(word: '${w[0]}', kana: '${w[1]}', gloss: '${w[2]}'),
+      for (final w in (g['w'] as List)) StudyWord(word: '${w[0]}', kana: '${w[1]}', gloss: UiLang.trWord('${w[2]}')),
   ];
 
   /// 이날 해야 할 칸. w 낱말 · g 문형 · t:<편> 회화 · r:<장> 읽기 · l:<장> 듣기 · q 복습 문제 · x 시험.

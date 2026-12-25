@@ -79,8 +79,8 @@ class _WordSheetState extends State<WordSheet> {
                 ),
                 const SizedBox(height: 12),
                 if (w.hasKo)
-                  Text(w.row.ko!, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.sumi, height: 1.3)),
-                if ((w.row.en ?? '').isNotEmpty)
+                  Text(w.gloss, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.sumi, height: 1.3)),
+                if ((w.row.en ?? '').isNotEmpty && w.row.en != w.gloss) // 영어 화면에서 같은 뜻이 두 줄로 나오지 않게
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
                     child: Text(

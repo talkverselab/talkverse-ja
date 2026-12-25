@@ -4,6 +4,7 @@ import 'package:csv/csv.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/embed_env.dart';
+import '../core/ui_lang.dart';
 
 /// 「누적 단어 포함」(vi 체크리스트 2-6, 2026-12-03) — 앞 단계에서 배운 것으로 치는 낱말 = 절벽 단어 1~2,000위.
 /// 회화 문장에서 내용어(레마)는 이미 밑줄·단어창이 있으므로, 켜면 레마 밖의 **가나 낱말**(だ·よ·って·です·ます…)에도
@@ -50,7 +51,7 @@ class CumWords {
   bool has(String w) => _rank.containsKey(w);
 
   /// 분류표의 뜻(없으면 '').
-  String ko(String w) => _notes[w]?.ko ?? '';
+  String ko(String w) => UiLang.trWord(_notes[w]?.ko ?? '');
 
   /// 분류표 뜻 — 낱말 → 뜻(문법 한 장이 조사 설명에 쓴다).
   Future<String> meaning(String w) async {

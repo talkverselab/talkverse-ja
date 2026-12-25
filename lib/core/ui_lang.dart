@@ -195,10 +195,18 @@ class UiLang {
     } catch (_) {/* 없거나 끊기면 다음에 */}
   }
 
-  /// 한국어 문장을 고른 화면 언어로. 표에 없으면 그대로.
-  /// 낱말 뜻(학습 자료)을 화면 언어로 — 같은 한국어가 화면 문구에도 있으면 학습 자료 쪽 번역을 쓴다.
+  @visibleForTesting
+  static void debugSet(String lang, {Map<String, String> s = const {}, Map<String, String> c = const {}}) {
+    code = lang;
+    _memo.clear();
+    _s = s;
+    _c = c;
+  }
+
+  /// 낱말 뜻(학습 자료)을 화면 언어로 — 같은 한국어가 화면 문구에도 있으면 학습 자료 쪽 번역을 쓴다. 낱말 뜻은 꼭 이것으로.
   static String trWord(String ko) => code == 'ko' ? ko : (_c[ko] ?? tr(ko));
 
+  /// 한국어 문장을 고른 화면 언어로. 표에 없으면 그대로.
   static String tr(String ko) {
     if (code == 'ko' || ko.isEmpty || !_hangul.hasMatch(ko)) return ko;
     final hit = _s[ko];

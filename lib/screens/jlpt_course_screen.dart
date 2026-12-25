@@ -45,7 +45,7 @@ class JlptCourse {
 
   static List<StudyWord> words(Map<String, dynamic> ch) => [
         for (final g in (ch['words'] as List? ?? const []))
-          for (final w in (g['w'] as List)) StudyWord(word: '${w[0]}', kana: '${w[1]}', gloss: '${w[2]}'),
+          for (final w in (g['w'] as List)) StudyWord(word: '${w[0]}', kana: '${w[1]}', gloss: UiLang.trWord('${w[2]}')),
       ];
 
   /// 복습 문제: 이 장 [fresh]개 + 앞 장 [old]개. 낱말 뜻 고르기와 문형 빈칸.

@@ -132,7 +132,9 @@ class WordService {
       final rd = readings[b];
       if (bySurface.isNotEmpty) {
         // 읽기가 여럿인 표기(来る=くる·きたる)는 대사에서 쓰인 읽기를 먼저, 모르면 회화에서 흔한 읽기(순위가 앞선 줄 — tools/freq/fix_ranks.py PREF)
-        out[b] = WordEntry(bySurface.firstWhere((r) => r.kana == rd, orElse: () => bySurface.first));
+        // 활용형 읽기(辛く=からく)는 끝 글자를 뗀 앞부분으로 맞춘다
+        bool stem(JlptWordRow r) => rd != null && r.kana.length > 1 && rd.startsWith(r.kana.substring(0, r.kana.length - 1));
+        out[b] = WordEntry(bySurface.firstWhere((r) => r.kana == rd || r.kana == '～$rd', orElse: () => bySurface.firstWhere(stem, orElse: () => bySurface.first)));
         continue;
       }
       if (rd != null && rd.isNotEmpty) {
