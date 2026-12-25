@@ -1,3 +1,4 @@
+import '../core/hidden_words.dart';
 import '../core/embed_env.dart';
 import 'dart:convert';
 
@@ -173,6 +174,7 @@ class KanjiIndexService {
           readings: base.readings,
           words: (e['words'] as List?)
                   ?.map((w) => ExampleWord.fromJson(w as Map<String, dynamic>))
+                  .where((w) => !kHiddenWords.contains(w.word))
                   .toList() ??
               const [],
         );

@@ -18,7 +18,8 @@ void main() {
     for (final e in es) {
       final r = e['rank'] as int?;
       final t = table[e['surface']];
-      if (t != null ? r != t : (r != null && r < kNoRank && table[e['kana']] != r)) bad.add('${e['surface']} $r');
+      // 읽기가 여럿인 표기의 드문 읽기(来る=きたる)는 순위에 kNoRank 를 더해 뒤로
+      if (t != null ? r != t && !(r == t + kNoRank && es.any((o) => o['surface'] == e['surface'] && o['rank'] == t)) : (r != null && r < kNoRank && table[e['kana']] != r)) bad.add('${e['surface']} $r');
     }
     expect(bad, isEmpty);
     for (final w in ['田', '増す', '照る', '擦る', '尾', '反る', '要る', '鳴る']) {

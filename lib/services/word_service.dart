@@ -1,3 +1,4 @@
+import '../core/hidden_words.dart';
 import '../core/ui_lang.dart';
 import 'dart:convert';
 
@@ -56,7 +57,7 @@ class WordService {
 
   Future<List<WordEntry>> byLevel(int? level, {int offset = 0, int limit = perPage}) async {
     final q = appDb.select(appDb.jlptWords)
-      ..where((w) => level == null ? w.jlpt.isNull() : w.jlpt.equals(level))
+      ..where((w) => (level == null ? w.jlpt.isNull() : w.jlpt.equals(level)) & w.surface.isNotIn(kHiddenWords))
       ..orderBy([(w) => OrderingTerm.asc(w.rank.isNull()), (w) => OrderingTerm.asc(w.rank), (w) => OrderingTerm.asc(w.id)])
       ..limit(limit, offset: offset);
     final rows = await q.get();
@@ -64,7 +65,9 @@ class WordService {
   }
 
   Future<int> countLevel(int? level) async {
-    final q = appDb.selectOnly(appDb.jlptWords)..addColumns([appDb.jlptWords.id.count()]);
+    final q = appDb.selectOnly(appDb.jlptWords)
+      ..addColumns([appDb.jlptWords.id.count()])
+      ..where(appDb.jlptWords.surface.isNotIn(kHiddenWords));
     if (level == null) {
       q.where(appDb.jlptWords.jlpt.isNull());
     } else {
@@ -80,7 +83,7 @@ class WordService {
     if (t.isEmpty) return const [];
     final like = '%$t%';
     final q = appDb.select(appDb.jlptWords)
-      ..where((w) => w.surface.like(like) | w.kana.like(like) | w.ko.like(like) | w.en.like(like))
+      ..where((w) => (w.surface.like(like) | w.kana.like(like) | w.ko.like(like) | w.en.like(like)) & w.surface.isNotIn(kHiddenWords))
       ..orderBy([(w) => OrderingTerm.desc(w.jlpt), (w) => OrderingTerm.asc(w.rank.isNull()), (w) => OrderingTerm.asc(w.rank)])
       ..limit(limit);
     return (await q.get()).map(WordEntry.new).toList();
@@ -95,7 +98,7 @@ class WordService {
       byReading.putIfAbsent(s.reading ?? '?', () => []).add(s.wordId);
     }
     final ids = segs.map((s) => s.wordId).toSet().toList();
-    final rows = await (appDb.select(appDb.jlptWords)..where((w) => w.id.isIn(ids))).get();
+    final rows = await (appDb.select(appDb.jlptWords)..where((w) => w.id.isIn(ids) & w.surface.isNotIn(kHiddenWords))).get();
     final byId = {for (final r in rows) r.id: r};
     int score(JlptWordRow r) => -(r.jlpt ?? 0) * 100000 + (r.rank ?? 99999);
     final groups = <ReadingGroup>[];
@@ -107,7 +110,7 @@ class WordService {
         if (dedup.add('${r.surface}|${r.kana}')) entries.add(WordEntry(r));
         if (entries.length >= maxPerReading) break;
       }
-      groups.add(ReadingGroup(e.key, entries));
+      if (entries.isNotEmpty) groups.add(ReadingGroup(e.key, entries));
     }
     groups.sort((a, b) => b.words.length.compareTo(a.words.length));
     return groups;
@@ -125,9 +128,13 @@ class WordService {
     final out = <String, WordEntry>{};
     for (final b in keys) {
       final bySurface = rows.where((r) => r.surface == b).toList()
-        ..sort((a, c) => (a.rank ?? 1 << 30).compareTo(c.rank ?? 1 << 30));
-      if (bySurface.isNotEmpty) { out[b] = WordEntry(bySurface.first); continue; }
+        ..sort((a, c) => a.rank != c.rank ? (a.rank ?? 1 << 30).compareTo(c.rank ?? 1 << 30) : a.id.compareTo(c.id));
       final rd = readings[b];
+      if (bySurface.isNotEmpty) {
+        // 읽기가 여럿인 표기(来る=くる·きたる)는 대사에서 쓰인 읽기를 먼저, 모르면 회화에서 흔한 읽기(순위가 앞선 줄 — tools/freq/fix_ranks.py PREF)
+        out[b] = WordEntry(bySurface.firstWhere((r) => r.kana == rd, orElse: () => bySurface.first));
+        continue;
+      }
       if (rd != null && rd.isNotEmpty) {
         final byKana = rows.where((r) => r.kana == rd && !r.surface.runes.any((c) => c >= 0x4E00 && c <= 0x9FFF)).toList();
         if (byKana.isNotEmpty) out[b] = WordEntry(byKana.first);

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/embed_env.dart';
+import '../core/hidden_words.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
@@ -173,7 +174,7 @@ class SoundExamples {
       final r = rows[i];
       if (r.length < 2) continue;
       final rank = int.tryParse('${r[0]}') ?? 0;
-      if (rank < 1 || rank > l1Max) continue;
+      if (rank < 1 || rank > l1Max || kHiddenWords.contains('${r[1]}'.trim())) continue;
       ranked.add((rank, '${r[1]}'.trim()));
     }
     Map<String, dynamic> notes = const {};

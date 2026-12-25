@@ -17,6 +17,12 @@ D = Path(__file__).resolve().parents[2] / 'assets/data'
 LATER = 10000
 WRONG = {'老いる', '担う', '閉まる', '一同', '医院', '茣蓙', '積もる', '然う言う'}
 NOT_KANA = {'杉'}  # すぎ(過ぎ)
+# 읽기가 여럿인 표기에서 회화의 읽기 — 나머지 줄은 LATER 를 더해 뒤로 보낸다(앱은 순위가 앞선 줄을 먼저 보인다)
+PREF = dict(p.split(':') for p in (
+    '私:わたし 来る:くる 今日:きょう 日本:にほん 日本人:にほんじん 他:ほか 実:じつ 得る:える 時:とき 我:われ 分:ふん 船:ふね 番:ばん 屋:や 会:かい 夕:ゆう 指示:しじ 新:しん '
+    '格好:かっこう 霊:れい 奴等:やつら 初:はつ 兵:へい 戦:せん 語:ご 無:む 台:だい 毎:まい 願:ねがい 何の:なんの 何にも:なんにも 兄さん:にいさん 俺ら:おれら '
+    '私たち:わたしたち 私達:わたしたち １人:ひとり １日:いちにち 東京:とうきょう 本意:ほんい 抱く:だく 歪む:ゆがむ 反る:そる 執着:しゅうちゃく 手数:てすう '
+    '羅:ら 驢:ろ 砲:ほう 槍:やり 厘:りん 御簾:みす 本當:ほんとう 辛い:つらい 塵:ちり 下る:くだる').split())
 
 
 def main():
@@ -35,7 +41,8 @@ def main():
     def rank(w, reads, old):
         if w in N:
             return N[w]
-        old = old - LATER if old and old > LATER else old
+        while old and old > LATER:
+            old -= LATER
         for k in reads:
             if k in N:
                 return N[k] if len(k) >= 3 and len(same[k]) == 1 and w not in NOT_KANA else None
@@ -48,7 +55,7 @@ def main():
         if r is None:
             e.pop('rank', None)
         else:
-            e['rank'] = r
+            e['rank'] = r + (LATER if PREF.get(e['surface'], e['kana']) != e['kana'] else 0)
     p.write_text(dump(d, raw), encoding='utf-8')
 
     p = D / 'kanji/kanji_index.json'

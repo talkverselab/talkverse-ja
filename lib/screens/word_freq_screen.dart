@@ -6,6 +6,7 @@ import 'package:csv/csv.dart';
 import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../core/hidden_words.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
@@ -71,7 +72,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
       final row = rows[i];
       if (row.length < 5) continue;
       final rank = int.tryParse('${row[0]}') ?? 0;
-      if (rank < 1 || rank > kWordCap) continue;
+      if (rank < 1 || rank > kWordCap || kHiddenWords.contains('${row[1]}'.trim())) continue;
       entries.add(WordEntry(rank: rank, word: '${row[1]}', cumPct: double.tryParse('${row[3]}') ?? 0, region: cliffMerged('${row[4]}'.trim())));
     }
     // 뜻·읽기는 단어 DB 에서(표면형 일치 — 없으면 단어만)

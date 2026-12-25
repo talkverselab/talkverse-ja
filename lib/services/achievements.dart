@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/embed_env.dart';
+import '../core/hidden_words.dart';
 import '../core/l10n.dart';
 import '../core/level_label.dart';
 import '../core/prefs.dart';
@@ -123,7 +124,7 @@ class Achieve {
       final row = rows[i];
       if (row.length < 5) continue;
       final rank = int.tryParse('${row[0]}') ?? 0;
-      if (rank < 1 || rank > kWordCap) continue;
+      if (rank < 1 || rank > kWordCap || kHiddenWords.contains('${row[1]}'.trim())) continue;
       out.add('${row[1]}');
     }
     return _cliffWords = out;
