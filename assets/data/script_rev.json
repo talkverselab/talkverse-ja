@@ -24,7 +24,7 @@
 "dialogues/R0/life/r0_life_a7.json": "e0b7726a13eb",
 "dialogues/R0/life/r0_life_a8.json": "66e5bdd0e3fb",
 "dialogues/R0/life/r0_life_b1.json": "0c3c95c71387",
-"dialogues/R0/life/r0_life_b6.json": "57686db9ce02",
+"dialogues/R0/life/r0_life_b6.json": "a986242dce8c",
 "dialogues/R0/life/r0_life_b7.json": "0e58361cf1e1",
 "dialogues/R0/life/r0_life_c4.json": "fc65ee30d4ff",
 "dialogues/R0/life/r0_life_c5.json": "c23289d6c2c6",
@@ -102,11 +102,11 @@
 "dialogues/R1/life/l1_life_08.json": "74dd886ebaad",
 "dialogues/R1/life/l1_life_09.json": "c22182877d47",
 "dialogues/R1/life/l1_life_10.json": "409eab83f8a1",
-"dialogues/R1/life/r1_life_a1.json": "cdf1242e16d4",
+"dialogues/R1/life/r1_life_a1.json": "4281e7a656b0",
 "dialogues/R1/life/r1_life_a2.json": "7fc968bdc2f5",
 "dialogues/R1/life/r1_life_a3.json": "b7d6c2fff0d2",
 "dialogues/R1/life/r1_life_a4.json": "913a86094fd1",
-"dialogues/R1/life/r1_life_a6.json": "4ffc478092c7",
+"dialogues/R1/life/r1_life_a6.json": "a1c5fabcad7b",
 "dialogues/R1/life/r1_life_a7.json": "eeedd28ebb76",
 "dialogues/R1/life/r1_life_b2.json": "c518caab2511",
 "dialogues/R1/life/r1_life_b3.json": "e3510339c84b",
@@ -369,5 +369,5 @@
 "sentences/ja_l0_bundles.json": "b48935ff19fd",
 "sentences/ja_l0_sentences.json": "f1807c367644"
 },
-"rev": 33
+"rev": 34
 }
