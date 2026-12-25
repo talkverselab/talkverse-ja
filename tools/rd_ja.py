@@ -190,6 +190,9 @@ def _rd_text(text: str) -> str:
                 text = re.sub(r'(?<![ぁ-んァ-ン])' + re.escape(k) + r'(?![ぁ-んァ-ン])', USER_DICT[k], text)
             else:
                 text = text.replace(k, USER_DICT[k])
+    # 형태소 분석이 「一＋人」으로 쪼개 이치닌으로 읽는 것을 막는다(一人前·二人分 은 그대로)
+    text = re.sub(r'一人(?![前分称])', 'ヒトリ', text)
+    text = re.sub(r'二人(?![前分称])', 'フタリ', text)
     words = []
     prev_pos = None
     prev_surf = None

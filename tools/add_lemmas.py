@@ -31,6 +31,13 @@ for f in sorted(glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/*.json'))):
             out.append([tok.surface, base, rd]); tot += 1
             if base in db or rd in db: hit += 1
             else: miss[base] += 1; ex.setdefault(base, (rd, t['ja']))
+        # 「一＋人」「二＋人」으로 쪼개진 것은 한 낱말로(ひとり·ふたり)
+        if '人前' not in t['ja'] and '人分' not in t['ja']:
+            m = []
+            for x in out:
+                if x[0] == '人' and m and m[-1][0] in ('一', '二'): k = m.pop()[0]; m.append([k + '人', k + '人', {'一': 'ひとり', '二': 'ふたり'}[k]])
+                else: m.append(x)
+            out = m
         if t.get('lemmas') != out: t['lemmas'] = out; ch = True
     if ch: open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 with open(ROOT / 'data/review/write/missing_lemmas.csv', 'w', encoding='utf-8', newline='') as fo:
