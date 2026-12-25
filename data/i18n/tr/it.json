@@ -644,7 +644,7 @@
 "과정을 모두 마쳤어요": "Hai completato il corso",
 "구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝(L0 안의 55% 경계는 화면에서 합침). 80% 밖은 L3. 이 비율은 Talkverse 19개 언어 공통 기준입니다(2026-11-03).": "Livelli — sommando in ordine di frequenza, le posizioni in cui si raggiunge per la prima volta il 60% · 70% · 80% segnano la fine di L0 · L1 · L2 (il limite del 55% dentro L0 è unito sullo schermo). Oltre l'80% è L3. Queste quote sono il criterio comune alle 19 lingue Talkverse (2026-11-03).",
 "그 밖": "Altro",
-"그림·음성 준비 중": "Immagini e audio in preparazione",
+"그림·음성 준비 중": "Scarica immagini e audio",
 "그림이 글자 {0}로 겹쳐 바뀝니다 · ↻ 다시 보기": "L'immagine si trasforma nel carattere {0} · ↻ rivedi",
 "글자 형성": "Formazione del carattere",
 "글자·훈·음독 찾기": "Cerca carattere · lettura kun · lettura on",
@@ -1218,7 +1218,8 @@
 "자주 쓰는 문장 280": "280 frasi frequenti",
 "7일째예요. 누적 복습을 마치면 280문장과 한자 160자를 한 바퀴 돈 거예요.": "È il 7º giorno. Finito il ripasso cumulativo avrai fatto un giro completo di 280 frasi e 160 kanji.",
 "달성률이 10%가 나와도 괜찮아요. 믿고 7일만 누적 복습해 보세요.": "Va bene anche se i progressi sono al 10%. Fidati e fai il ripasso cumulativo per soli 7 giorni.",
-"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 frasi frequenti · 7 giorni · 40 frasi al giorno · 160 kanji"
+"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 frasi frequenti · 7 giorni · 40 frasi al giorno · 160 kanji",
+"그림·음성 내려받기": "Scarica immagini e audio"
 },
 "t": {
 "{0}단계": "Fase {0}",

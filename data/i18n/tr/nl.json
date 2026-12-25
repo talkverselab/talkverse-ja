@@ -499,7 +499,7 @@
 "그림 카드(글자 없이)": "Plaatjeskaarten (zonder tekst)",
 "그림 카드로": "Naar plaatjeskaarten",
 "그림 카드로 표현을 확인해 보세요": "Controleer de uitdrukkingen met plaatjeskaarten",
-"그림·음성 준비 중": "Plaatjes en audio in voorbereiding",
+"그림·음성 준비 중": "Plaatjes en audio downloaden",
 "그림이 글자 {0}로 겹쳐 바뀝니다 · ↻ 다시 보기": "Het plaatje gaat geleidelijk over in het teken {0} · ↻ opnieuw bekijken",
 "글자 형성": "Opbouw van het teken",
 "글자·훈·음독 찾기": "Tekens, kun- en on-lezingen zoeken",
@@ -1218,7 +1218,8 @@
 "자주 쓰는 문장 280": "280 veelgebruikte zinnen",
 "7일째예요. 누적 복습을 마치면 280문장과 한자 160자를 한 바퀴 돈 거예요.": "Dag 7. Als je de cumulatieve herhaling afrondt, heb je één ronde gedaan door 280 zinnen en 160 kanji.",
 "달성률이 10%가 나와도 괜찮아요. 믿고 7일만 누적 복습해 보세요.": "Het is niet erg als je voortgang 10% is. Heb vertrouwen en doe 7 dagen lang de cumulatieve herhaling.",
-"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 veelgebruikte zinnen · 7 dagen · 40 zinnen per dag · 160 kanji"
+"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 veelgebruikte zinnen · 7 dagen · 40 zinnen per dag · 160 kanji",
+"그림·음성 내려받기": "Plaatjes en audio downloaden"
 },
 "t": {
 "{0}단계": "Stap {0}",

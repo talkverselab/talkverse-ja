@@ -191,7 +191,7 @@
 "그림 카드(글자 없이)": "Picture cards (no text)",
 "그림 카드로": "To picture cards",
 "그림 카드로 표현을 확인해 보세요": "Check the expressions with picture cards",
-"그림·음성 준비 중": "Pictures·audio coming soon",
+"그림·음성 준비 중": "Download pictures & audio",
 "그림이 글자 {0}로 겹쳐 바뀝니다 · ↻ 다시 보기": "The picture morphs into the character {0} · ↻ Watch again",
 "글자 형성": "Character formation",
 "글자·훈·음독 찾기": "Search by character·kun·on reading",
@@ -1218,7 +1218,8 @@
 "자주 쓰는 문장 280": "280 Common Sentences",
 "7일째예요. 누적 복습을 마치면 280문장과 한자 160자를 한 바퀴 돈 거예요.": "It's day 7. Finish the cumulative review and you'll have done one full lap of 280 sentences and 160 kanji.",
 "달성률이 10%가 나와도 괜찮아요. 믿고 7일만 누적 복습해 보세요.": "It's fine even if your progress is only 10%. Trust the method and do the cumulative review for just 7 days.",
-"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 Common Sentences · 7 days · 40 sentences a day · 160 kanji"
+"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 Common Sentences · 7 days · 40 sentences a day · 160 kanji",
+"그림·음성 내려받기": "Download pictures & audio"
 },
 "t": {
 "{0}단계": "Stage {0}",

@@ -553,7 +553,7 @@
 "그림 카드 {0}/{1} 기억": "Thẻ hình: nhớ {0}/{1}",
 "그림 카드로": "Sang thẻ hình",
 "그림 카드로 표현을 확인해 보세요": "Hãy kiểm tra các mẫu câu bằng thẻ hình",
-"그림·음성 준비 중": "Đang chuẩn bị hình·âm thanh",
+"그림·음성 준비 중": "Tải hình và âm thanh",
 "그림이 글자 {0}로 겹쳐 바뀝니다 · ↻ 다시 보기": "Hình chồng lên và biến thành chữ {0} · ↻ Xem lại",
 "글자 형성": "Cấu tạo chữ",
 "글자·훈·음독 찾기": "Tìm chữ·âm kun·âm on",
@@ -1215,7 +1215,8 @@
 "자주 쓰는 문장 280": "280 câu thường dùng",
 "7일째예요. 누적 복습을 마치면 280문장과 한자 160자를 한 바퀴 돈 거예요.": "Hôm nay là ngày thứ 7. Xong phần ôn tập tích lũy là bạn đã đi hết một vòng 280 câu và 160 chữ Hán.",
 "달성률이 10%가 나와도 괜찮아요. 믿고 7일만 누적 복습해 보세요.": "Tỷ lệ hoàn thành chỉ 10% cũng không sao. Hãy tin tưởng và ôn tập tích lũy chỉ 7 ngày thôi.",
-"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 câu thông dụng · 7 ngày · 40 câu mỗi ngày · 160 chữ Hán"
+"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 câu thông dụng · 7 ngày · 40 câu mỗi ngày · 160 chữ Hán",
+"그림·음성 내려받기": "Tải hình và âm thanh"
 },
 "t": {
 "{0}단계": "Giai đoạn {0}",

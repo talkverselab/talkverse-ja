@@ -69,7 +69,7 @@ class _SyncScreenState extends State<SyncScreen> {
                     ),
                     const SizedBox(height: 28),
                     Text(
-                      tr('그림·음성 준비 중'),
+                      tr('그림·음성 내려받기'),
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.sumi),
                     ),

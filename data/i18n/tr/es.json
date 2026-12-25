@@ -596,7 +596,7 @@
 "그림 카드 {0}/{1} 기억": "Tarjetas ilustradas: {0}/{1} recordadas",
 "그림 카드로": "Con tarjetas ilustradas",
 "그림 카드로 표현을 확인해 보세요": "Comprueba las expresiones con tarjetas ilustradas",
-"그림·음성 준비 중": "Imágenes y audio en preparación",
+"그림·음성 준비 중": "Descargar imágenes y audio",
 "그림이 글자 {0}로 겹쳐 바뀝니다 · ↻ 다시 보기": "La imagen se funde y se convierte en el carácter {0} · ↻ ver de nuevo",
 "글자 형성": "Formación del carácter",
 "글자·훈·음독 찾기": "Buscar por carácter · kun · on",
@@ -1218,7 +1218,8 @@
 "자주 쓰는 문장 280": "280 frases frecuentes",
 "7일째예요. 누적 복습을 마치면 280문장과 한자 160자를 한 바퀴 돈 거예요.": "Es el día 7. Cuando termines el repaso acumulado, habrás dado una vuelta completa a 280 frases y 160 kanji.",
 "달성률이 10%가 나와도 괜찮아요. 믿고 7일만 누적 복습해 보세요.": "No pasa nada si tu progreso es del 10%. Confía y haz el repaso acumulado solo 7 días.",
-"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 frases frecuentes · 7 días · 40 frases al día · 160 kanji"
+"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 frases frecuentes · 7 días · 40 frases al día · 160 kanji",
+"그림·음성 내려받기": "Descargar imágenes y audio"
 },
 "t": {
 "{0}단계": "Etapa {0}",

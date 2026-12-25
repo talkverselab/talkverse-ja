@@ -552,7 +552,7 @@
 "그림 카드 {0}/{1} 기억": "Kad gambar {0}/{1} diingat",
 "그림 카드로": "Ke kad gambar",
 "그림 카드로 표현을 확인해 보세요": "Semak ungkapan dengan kad gambar",
-"그림·음성 준비 중": "Gambar·audio sedang disediakan",
+"그림·음성 준비 중": "Muat turun gambar & audio",
 "그림이 글자 {0}로 겹쳐 바뀝니다 · ↻ 다시 보기": "Gambar bertindih lalu bertukar menjadi aksara {0} · ↻ lihat semula",
 "글자 형성": "Pembentukan aksara",
 "글자·훈·음독 찾기": "Cari aksara·kun·on'yomi",
@@ -1218,7 +1218,8 @@
 "자주 쓰는 문장 280": "280 ayat yang kerap digunakan",
 "7일째예요. 누적 복습을 마치면 280문장과 한자 160자를 한 바퀴 돈 거예요.": "Ini hari ke-7. Selepas ulang kaji terkumpul selesai, anda telah melengkapkan satu pusingan 280 ayat dan 160 kanji.",
 "달성률이 10%가 나와도 괜찮아요. 믿고 7일만 누적 복습해 보세요.": "Kemajuan 10% pun tidak mengapa. Percayalah dan cuba ulang kaji terkumpul selama 7 hari sahaja.",
-"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 ayat yang kerap digunakan · 7 hari · 40 ayat sehari · 160 kanji"
+"자주 쓰는 문장 280 · 7일 · 하루 40문장 · 한자 160자": "280 ayat yang kerap digunakan · 7 hari · 40 ayat sehari · 160 kanji",
+"그림·음성 내려받기": "Muat turun gambar & audio"
 },
 "t": {
 "{0}단계": "Peringkat {0}",
