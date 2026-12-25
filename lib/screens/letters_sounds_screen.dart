@@ -201,7 +201,7 @@ class SoundExamples {
   static Future<List<SoundExample>> n5() => _n5 ??= () async {
         try {
           final ws = await WordService.instance.byLevel(5, limit: 1200);
-          return [for (final w in ws) SoundExample(w.surface, w.kana, w.gloss, 'N5', 100000 + (w.row.rank ?? 0))];
+          return [for (final w in ws) SoundExample(w.surface, w.kana, w.gloss, 'N5', 100000 + (w.row.rank ?? 99999))];
         } catch (_) {
           return <SoundExample>[];
         }

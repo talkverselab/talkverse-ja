@@ -20,6 +20,9 @@ class KanjiReading {
   bool get isOn => kind == tr('음독');
 }
 
+/// 낱말 순위가 이 값 이상이면 차례에만 쓰고 화면에 번호를 보이지 않는다(절벽 단어표에 없는 낱말 — tools/freq/fix_ranks.py).
+const int kNoRank = 10000;
+
 /// 한자 예시 단어
 class ExampleWord {
   final String word;

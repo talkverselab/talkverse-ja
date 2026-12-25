@@ -74,7 +74,7 @@ class _WordSheetState extends State<WordSheet> {
                   spacing: 6,
                   children: [
                     _chip(w.jlpt == null ? tr('회화 코퍼스') : 'JLPT N${w.jlpt}', AppColors.ai),
-                    if (w.row.rank != null) _chip(trf('회화 #{0}', [w.row.rank]), AppColors.beni),
+                    if ((w.row.rank ?? kNoRank) < kNoRank) _chip(trf('회화 #{0}', [w.row.rank]), AppColors.beni),
                   ],
                 ),
                 const SizedBox(height: 12),

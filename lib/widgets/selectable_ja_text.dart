@@ -478,7 +478,7 @@ class _KanjiInfoBodyState extends State<KanjiInfoBody> {
                               )
                             else
                               const Spacer(),
-                            Text('#${w.rank}', style: const TextStyle(fontSize: 10, color: AppColors.sumiLight)),
+                            if (w.rank < kNoRank) Text('#${w.rank}', style: const TextStyle(fontSize: 10, color: AppColors.sumiLight)),
                             const SizedBox(width: 6),
                             InkWell(
                               onTap: () => TtsService.instance.speak(w.word),
@@ -536,7 +536,7 @@ class _KanjiInfoBodyState extends State<KanjiInfoBody> {
                         Expanded(
                           child: Text(w.ko, style: const TextStyle(fontSize: 13, color: AppColors.sumiLight)),
                         ),
-                      Text('#${w.rank}', style: const TextStyle(fontSize: 11, color: AppColors.sumiLight)),
+                      if (w.rank < kNoRank) Text('#${w.rank}', style: const TextStyle(fontSize: 11, color: AppColors.sumiLight)),
                       const SizedBox(width: 6),
                       InkWell(
                         onTap: () => TtsService.instance.speak(w.word),
