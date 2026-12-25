@@ -96,12 +96,33 @@ class UiLang {
 
   static Future<void> _load() => _load0();
 
+  static int _seq = 0, _shown = 0; // 읽기 차례 — 늦게 끝난 옛 읽기가 새 것을 덮지 않게
+
+  /// 서버 원고가 뒤늦게 왔을 때 화면 문구 묶음을 다시 읽는다. 같은 판에 여러 번 불러도 한 번만.
+  static Future<void> reload() {
+    final n = ScriptSync.applied.value;
+    if (_reloadFor != n || _reloading == null) {
+      _reloadFor = n;
+      _reloading = _load0(fetch: false);
+    }
+    return _reloading!;
+  }
+
+  static int _reloadFor = -1;
+  static Future<void>? _reloading;
+
+  /// 다 읽은 다음 한꺼번에 바꾼다 — 먼저 비우면 그사이 화면이 한국어로 비친다(2026-12-25).
   static Future<void> _load0({bool fetch = true}) async {
-    _memo.clear();
-    _s = const {};
-    _t = const [];
-    _c = const {};
-    if (code == 'ko') return;
+    final code = UiLang.code; // 읽는 사이에 언어를 바꾸면 이 읽기는 버린다
+    final seq = ++_seq;
+    if (code == 'ko') {
+      _shown = seq;
+      _memo.clear();
+      _s = const {};
+      _t = const [];
+      _c = const {};
+      return;
+    }
     final s = <String, String>{};
     final c = <String, String>{};
     final t = <(RegExp, String)>[];
@@ -138,6 +159,9 @@ class UiLang {
         }
       } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
     }
+    if (code != UiLang.code || seq < _shown) return;
+    _shown = seq;
+    _memo.clear();
     _s = s;
     _t = t;
     _c = c;

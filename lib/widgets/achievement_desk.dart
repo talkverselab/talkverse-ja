@@ -233,7 +233,12 @@ class _IslandGrid extends StatelessWidget {
   final int columns;
   const _IslandGrid({required this.a, required this.columns});
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(
+        valueListenable: DialogueService.instance.revision, // 늦게 온 서버 원고
+        builder: (context, _, _) => _grid(context),
+      );
+
+  Widget _grid(BuildContext context) {
     final svc = DialogueService.instance;
     final islands = DialogueService.islands.where((i) => ['R0', 'R1', 'R2', 'R3'].any((r) => svc.list(region: r, island: i).isNotEmpty)).toList();
     // 카드 높이 = 가장 줄이 많은 주제 기준(고정 182 는 줄 1~2개 카드에 빈 공간이 컸다 — 폰 확인 2026-11-04)

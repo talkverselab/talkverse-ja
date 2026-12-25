@@ -33,9 +33,20 @@ class DialogueHomeScreen extends StatefulWidget {
 class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
   bool _loading = true;
 
+  void _onRevision() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    DialogueService.instance.revision.removeListener(_onRevision);
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    DialogueService.instance.revision.addListener(_onRevision); // 늦게 온 서버 원고를 열려 있는 목록에 반영
     Future.wait([DialogueService.instance.ensureLoaded(), PaywallGate.ensure()]).then((_) {
       if (mounted) setState(() => _loading = false);
     });
@@ -254,7 +265,12 @@ class DialogueListScreen extends StatelessWidget {
         island = '';
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(
+        valueListenable: DialogueService.instance.revision, // 늦게 온 서버 원고
+        builder: (context, _, _) => _list(context),
+      );
+
+  Widget _list(BuildContext context) {
     final svc = DialogueService.instance;
     final list = series != null ? svc.seriesList(series!) : svc.list(region: region, island: island);
     return Scaffold(

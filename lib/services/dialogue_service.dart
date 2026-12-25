@@ -226,21 +226,27 @@ class DialogueService {
     (await Prefs.getInstance()).setString(_prefLevel, lv);
   }
 
-  Future<void> ensureLoaded() async {
-    if (_loaded) return;
+  Future<void>? _loading;
+  Future<void> ensureLoaded() => _loaded ? Future.value() : (_loading ??= _load().whenComplete(() => _loading = null));
+
+  Future<void> _load() async {
     final prefs = await Prefs.getInstance();
     _level = prefs.getString(_prefLevel) ?? 'R1';
     _lastOpened = prefs.getString(_prefLast);
-    await ScriptSync.instance.init();
-    final before = ScriptSync.instance.rev;
-    await _readAll();
+    int seen;
+    do {
+      seen = ScriptSync.applied.value; // 읽는 사이에 받기가 끝났으면 다시 읽는다
+      await _readAll();
+    } while (seen != ScriptSync.applied.value);
     _loaded = true;
     // 서버에 더 새 원고가 있으면 뒤에서 받아 다시 읽는다(없거나 실패하면 그대로)
-    ScriptSync.instance.refresh().then((changed) async {
-      if (!changed && ScriptSync.instance.rev == before) return; // 읽는 사이에 받기가 끝났을 수도 있다
-      await _readAll();
-      revision.value++;
-    });
+    ScriptSync.applied.addListener(_onScript);
+    ScriptSync.instance.refresh().ignore();
+  }
+
+  Future<void> _onScript() async {
+    await UiLang.reload(); // 새 대사의 번역이 먼저 있어야 한국어로 비치지 않는다
+    await reload();
   }
 
   /// 원고를 다시 읽는다(서버 판을 바꿔 끼운 뒤 — 시험·설정 화면).

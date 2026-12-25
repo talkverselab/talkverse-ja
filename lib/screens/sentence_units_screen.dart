@@ -102,17 +102,33 @@ class _SentenceUnitsScreenState extends State<SentenceUnitsScreen> {
   String _region = 'R1';
   final Map<String, List<List<SentenceCard>>> _units = {};
 
+  void _fill() {
+    _units.clear();
+    for (final r in DialogueService.levels) {
+      final u = sentenceUnits(r);
+      if (u.isNotEmpty) _units[r] = u;
+    }
+    if (!_units.containsKey(_region) && _units.isNotEmpty) _region = _units.keys.first;
+  }
+
+  void _onRevision() {
+    if (mounted && !_loading) setState(_fill);
+  }
+
+  @override
+  void dispose() {
+    DialogueService.instance.revision.removeListener(_onRevision);
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    DialogueService.instance.revision.addListener(_onRevision); // 늦게 온 서버 원고
     Future.wait([DialogueService.instance.ensureLoaded(), Mastery.load()]).then((_) {
       if (!mounted) return;
       setState(() {
-        for (final r in DialogueService.levels) {
-          final u = sentenceUnits(r);
-          if (u.isNotEmpty) _units[r] = u;
-        }
-        if (!_units.containsKey(_region) && _units.isNotEmpty) _region = _units.keys.first;
+        _fill();
         _loading = false;
       });
     });

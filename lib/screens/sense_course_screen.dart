@@ -29,9 +29,16 @@ const _kAsset = 'assets/data/grammar/sense_course.json';
 
 class SenseCourse {
   static Map<String, dynamic>? _cache;
-  static Future<Map<String, dynamic>> load() async =>
-      // loadString 은 큰 파일을 다른 isolate 에서 풀어 위젯 테스트가 멈춘다 — 바이트로 읽어 여기서 푼다.
-      _cache ??= json.decode(await ScriptSync.instance.load(_kAsset.substring('assets/data/'.length))) as Map<String, dynamic>;
+  static int _at = -1; // 읽었을 때의 서버 원고 판 — 늦게 새 판이 오면 다시 읽는다
+  static Future<Map<String, dynamic>> load() async {
+    final v = ScriptSync.applied.value;
+    final old = _cache;
+    if (old != null && _at == v) return old;
+    // loadString 은 큰 파일을 다른 isolate 에서 풀어 위젯 테스트가 멈춘다 — 바이트로 읽어 여기서 푼다.
+    final j = json.decode(await ScriptSync.instance.load(_kAsset.substring('assets/data/'.length))) as Map<String, dynamic>;
+    _at = v;
+    return _cache = j;
+  }
 
   static Future<Set<String>> done() async => ((await Prefs.getInstance()).getStringList(_kDoneKey) ?? const []).toSet();
 
@@ -44,9 +51,8 @@ class SenseCourse {
 
   /// 서버 원고가 새로 받아졌으면 다시 읽게 캐시를 비운다(바뀌었으면 true). 문법 내용은 심사 없이 서버에서 고친다(사용자 지시 11-23).
   static Future<bool> refresh() async {
-    final changed = await ScriptSync.instance.refresh();
-    if (changed) _cache = null;
-    return changed;
+    await ScriptSync.instance.refresh();
+    return _at != ScriptSync.applied.value; // 켤 때 시작한 받기가 이미 끝났어도 놓치지 않는다
   }
 
   /// 회차 영상 주소 — 앱 표시 언어별 칸 `video_<언어>` 가 먼저(ko·en·ja·zh), 없으면 한국어가 아닌 화면은 `video_en`, 마지막으로 `video`(2026-11-26: 한국어 화자에게 영어 설명 영상이 나오던 것).

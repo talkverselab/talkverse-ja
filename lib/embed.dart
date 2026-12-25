@@ -57,6 +57,7 @@ Future<void> embedInit({bool standalone = false}) async {
   // 서버 원고 확인은 자료 넣기와 나란히 먼저 시작한다(뒤에서 startupWait 까지만 기다림)
   final script = ScriptSync.instance.refresh();
   await safe('seed', () => SeedLoader(appDb).seedIfNeeded());
+  ScriptSync.applied.addListener(UiLang.reload); // 늦게 온 화면 문구도 반영
   await safe('koReading', KoReadingPrefs.load);
   await safe('appLang', AppLangPrefs.load);
   await safe('review', ReviewService.instance.load);

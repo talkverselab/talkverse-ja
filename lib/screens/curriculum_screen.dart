@@ -42,6 +42,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
   void dispose() {
     _svc.changed.removeListener(_onChanged);
     PaywallGate.changes.removeListener(_onChanged);
+    DialogueService.instance.revision.removeListener(_onChanged);
     super.dispose();
   }
 
@@ -54,6 +55,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
     super.initState();
     _svc.changed.addListener(_onChanged);
     PaywallGate.changes.addListener(_onChanged);
+    DialogueService.instance.revision.addListener(_onChanged); // 늦게 온 서버 원고
     _svc.ensureLoaded().then((_) {
       if (!mounted) return;
       setState(() {

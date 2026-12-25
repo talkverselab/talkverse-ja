@@ -23,7 +23,17 @@ class L0Place {
       ];
 
   static Future<List<L0Place>>? _f;
-  static Future<List<L0Place>> load() => _f ??= ScriptSync.instance.load('map_places.json').then(parse).catchError((Object _) => const <L0Place>[]);
+  static int _at = -1; // 읽었을 때의 서버 원고 판 — 늦게 새 판이 오면 다시 읽는다
+  static Future<List<L0Place>> load() {
+    final v = ScriptSync.applied.value;
+    if (_f == null || _at != v) {
+      _at = v;
+      _f = _read();
+    }
+    return _f!;
+  }
+
+  static Future<List<L0Place>> _read() => ScriptSync.instance.load('map_places.json').then(parse).catchError((Object _) => const <L0Place>[]);
 }
 
 /// 상황 묶음 — `assets/data/sentences/ja_l0_bundles.json`.
@@ -32,7 +42,17 @@ class L0Bundle {
   final List<String> ids;
   const L0Bundle(this.id, this.title, this.place, this.ids);
   static Future<List<L0Bundle>>? _f;
-  static Future<List<L0Bundle>> load() => _f ??= ScriptSync.instance.load('sentences/ja_l0_bundles.json').then((raw) => [
+  static int _at = -1; // 읽었을 때의 서버 원고 판 — 늦게 새 판이 오면 다시 읽는다
+  static Future<List<L0Bundle>> load() {
+    final v = ScriptSync.applied.value;
+    if (_f == null || _at != v) {
+      _at = v;
+      _f = _read();
+    }
+    return _f!;
+  }
+
+  static Future<List<L0Bundle>> _read() => ScriptSync.instance.load('sentences/ja_l0_bundles.json').then((raw) => [
         for (final b in ((jsonDecode(raw) as Map<String, dynamic>)['sets'] as List).cast<Map<String, dynamic>>())
           L0Bundle(b['id'] as String, b['title'] as String, b['place'] as String, (b['ids'] as List).cast<String>()),
       ]).catchError((Object _) => const <L0Bundle>[]);

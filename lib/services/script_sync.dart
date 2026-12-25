@@ -39,7 +39,10 @@ class ScriptSync {
   Future<String?> Function(String url)? _fetch;
 
   Directory? _dir;
-  bool _ready = false;
+  Future<void>? _initing;
+
+  /// 서버 판을 바꿔 끼울 때마다 오른다 — 이미 읽어 둔 원고·번역을 다시 읽을 신호.
+  static final ValueNotifier<int> applied = ValueNotifier(0);
   int baseRev = 0;
   Map<String, String> _base = {};
 
@@ -59,9 +62,10 @@ class ScriptSync {
   Iterable<String> get added => _over.keys.where((p) => !_base.containsKey(p));
 
   /// 기기 상태만 읽는다(네트워크 없음). 여러 번 불러도 한 번만.
-  Future<void> init() async {
-    if (_ready) return;
-    _ready = true;
+  /// 읽는 중에 또 부르면 같은 읽기를 기다린다 — 바로 돌려주면 서버 확인이 빠지거나 앱 안 옛 원고를 읽는다(2026-12-25).
+  Future<void> init() => _initing ??= _init();
+
+  Future<void> _init() async {
     try {
       final b = _testBaseline ?? json.decode(utf8.decode((await rootBundle.load(assetPath(_kBaseline))).buffer.asUint8List())) as Map<String, dynamic>;
       baseRev = (b['rev'] as int?) ?? 0;
@@ -166,6 +170,7 @@ class ScriptSync {
       _over = over;
       _removed = removed;
       _checked = true;
+      applied.value++;
       return true;
     } catch (e) {
       debugPrint('ScriptSync: 받기 실패 $e');

@@ -38,9 +38,20 @@ class DialogueLevelScreen extends StatefulWidget {
 class _DialogueLevelScreenState extends State<DialogueLevelScreen> {
   bool _loading = true;
 
+  void _onRevision() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    DialogueService.instance.revision.removeListener(_onRevision);
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    DialogueService.instance.revision.addListener(_onRevision); // 늦게 온 서버 원고를 열려 있는 목록에 반영
     Future.wait([DialogueService.instance.ensureLoaded(), PaywallGate.ensure(), AchievementService.instance.load()]).whenComplete(() {
       if (mounted) setState(() => _loading = false);
     });
