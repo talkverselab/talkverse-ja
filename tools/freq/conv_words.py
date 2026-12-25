@@ -1,6 +1,6 @@
 """회화 단어 목록 — 215편 회화의 레마 중 절벽 단어표 2,000위 밖이면서 단어 DB(words_jlpt.json)에 있는 것.
 절벽 단어 화면의 「회화 단어 포함」이 읽는다(사용자 지시 2026-11-07). 등장 인물 이름·연출 지시어는 뺀다.
-  python3 tools/freq/conv_words.py   → assets/data/freq/conv_words_ja.json"""
+  python3 tools/freq/conv_words.py && python3 tools/freq/fix_words.py   → assets/data/freq/conv_words_ja.json"""
 import json, glob, csv, collections, re
 R = 'assets/data'
 SKIP = {'ユカ', 'サクラ', 'ケン', 'リク', 'ホセ', 'ミン', 'アレックス', 'エマ', '小声', '爆笑', '笑', 'てか', 'わっ', 'ウォー'}

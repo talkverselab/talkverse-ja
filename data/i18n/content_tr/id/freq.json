@@ -279,7 +279,7 @@
 "~이래": "sejak",
 "장면": "adegan",
 "예, ~례": "contoh",
-"병장": "sersan mayor",
+"병장": "prajurit kepala (di bawah kopral)",
 "~할 (비율)": "persepuluh (rasio)",
 "마을, 고향": "desa; kampung halaman",
 "~을/를 (가타카나)": "penanda objek (katakana)",
@@ -302,7 +302,7 @@
 "그저": "hanya; semata",
 "~가능, 옳음": "bisa; benar",
 "안, 계획": "usul; rencana",
-"내다, 꺼내다": "dapat mengeluarkan",
+"내다, 꺼내다": "mengeluarkan",
 "차이": "perbedaan",
 "요코하마": "Yokohama",
 "사정": "keadaan; alasan",
@@ -536,5 +536,14 @@
 "칼을 뽑음": "menghunus pedang",
 "기다릴 수 있다": "bisa menunggu",
 "잘 수 있다": "bisa tidur",
-"새 (동물)": "burung"
+"새 (동물)": "burung",
+"층 · 겹": "lapisan · tingkatan",
+"분위기 · 흥": "suasana · semangat",
+"웃기다 · 재미있다 (속어)": "lucu · kocak (gaul)",
+"반말 · 말 놓기": "bahasa santai · bicara setara",
+"마니아 · 덕후": "otaku · penggemar berat",
+"뜨거운 음료": "minuman panas",
+"~하는 척": "pura-pura ~",
+"유리병": "botol kaca",
+"저버리다 · 못 본 체하다": "menelantarkan · membelakangi"
 }

@@ -83,7 +83,7 @@
 "융자, 대출": "cho vay vốn, tín dụng",
 "~답다, ~인 듯하다": "đúng là; có vẻ là",
 "음~": "ừm~",
-"그(살짝)": "đó (nhẹ)",
+"그(살짝)": "khẽ, nhẹ nhàng",
 "테라스": "sân thượng",
 "~하면서": "vừa ... vừa",
 "경사스럽다": "đáng mừng",
@@ -279,7 +279,7 @@
 "~이래": "kể từ",
 "장면": "cảnh",
 "예, ~례": "ví dụ",
-"병장": "thượng sĩ",
+"병장": "binh trưởng (cấp bậc ngay dưới hạ sĩ)",
 "~할 (비율)": "~phần (tỷ lệ)",
 "마을, 고향": "làng; quê hương",
 "~을/를 (가타카나)": "(trợ từ tân ngữ viết bằng katakana)",
@@ -536,5 +536,14 @@
 "칼을 뽑음": "rút kiếm",
 "기다릴 수 있다": "có thể đợi",
 "잘 수 있다": "có thể ngủ",
-"새 (동물)": "con chim"
+"새 (동물)": "con chim",
+"층 · 겹": "lớp · tầng lớp",
+"분위기 · 흥": "không khí · sự hào hứng",
+"웃기다 · 재미있다 (속어)": "buồn cười · hài hước (tiếng lóng)",
+"반말 · 말 놓기": "nói suồng sã · nói chuyện ngang hàng",
+"마니아 · 덕후": "otaku · người hâm mộ cuồng nhiệt",
+"뜨거운 음료": "đồ uống nóng",
+"~하는 척": "giả vờ ~",
+"유리병": "chai thủy tinh",
+"저버리다 · 못 본 체하다": "bỏ rơi · quay lưng lại"
 }

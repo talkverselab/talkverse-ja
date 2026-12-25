@@ -279,7 +279,7 @@
 "~이래": "depuis",
 "장면": "scène",
 "예, ~례": "exemple",
-"병장": "sergent-chef",
+"병장": "caporal-chef",
 "~할 (비율)": "dixième · pourcentage",
 "마을, 고향": "village · pays natal",
 "~을/를 (가타카나)": "particule d'objet (katakana)",
@@ -302,7 +302,7 @@
 "그저": "simplement",
 "~가능, 옳음": "possible · correct",
 "안, 계획": "projet · plan",
-"내다, 꺼내다": "pouvoir sortir",
+"내다, 꺼내다": "sortir (quelque chose) · émettre",
 "차이": "différence",
 "요코하마": "Yokohama",
 "사정": "circonstances",
@@ -536,5 +536,14 @@
 "칼을 뽑음": "dégainer son sabre",
 "기다릴 수 있다": "pouvoir attendre",
 "잘 수 있다": "pouvoir dormir",
-"새 (동물)": "oiseau"
+"새 (동물)": "oiseau",
+"층 · 겹": "couche · strate",
+"분위기 · 흥": "ambiance · entrain",
+"웃기다 · 재미있다 (속어)": "marrant · trop drôle (familier)",
+"반말 · 말 놓기": "tutoiement · parler d'égal à égal",
+"마니아 · 덕후": "otaku · passionné, geek",
+"뜨거운 음료": "boisson chaude",
+"~하는 척": "faire semblant de ~",
+"유리병": "bouteille en verre",
+"저버리다 · 못 본 체하다": "abandonner · tourner le dos à"
 }
