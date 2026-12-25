@@ -1,4 +1,4 @@
-"""토크버스 필수 회화 원고(data/newdlg/TV/tv_0N.json) → 앱 편 자료 assets/data/dialogues/R1/<주제>/tv_0N.json.
+"""토크버스 필수 회화 원고(data/newdlg/TV/tv_NN.json) → 앱 편 자료 assets/data/dialogues/R1/<주제>/tv_NN.json.
 읽기 괄호·숫자 읽기 보정(fix/kfix)·독음 보정(fix/rdfix)·낱말 보정(fix/lemfix)·감정(fix/emo). 편 파일의 series 태그를 그대로 싣는다.
   ~/.venvs/ja/bin/python tools/newdlg/tv_to_app.py [-v]"""
 import json, re, sys, os
@@ -10,9 +10,12 @@ sys.path.insert(0, f'{R}/tools'); sys.path.insert(0, f'{R}/tools/drafts')
 import rd_ja
 src = open(f'{R}/tools/drafts/to_app.py', encoding='utf-8').read()
 exec(src.split('\nn = 0')[0]); R = os.path.expanduser('~/talkverse/ja')
-PURP = {'tv_01': 'numbers', 'tv_02': 'time', 'tv_03': 'weekdays', 'tv_04': 'money', 'tv_05': 'big_numbers'}
+PURP = {'tv_01': 'numbers', 'tv_02': 'time', 'tv_03': 'weekdays', 'tv_04': 'money', 'tv_05': 'big_numbers',
+        'tv_06': 'address_terms', 'tv_07': 'casual_polite', 'tv_08': 'counters', 'tv_09': 'te_iru', 'tv_10': 'refusing'}
 META = {'tv_01': ('life', 'short', '🔢'), 'tv_02': ('friends', 'chat', '⏰'), 'tv_03': ('friends', 'short', '📅'),
-        'tv_04': ('survival', 'short', '💰'), 'tv_05': ('life', 'short', '🏠')}
+        'tv_04': ('survival', 'short', '💰'), 'tv_05': ('life', 'short', '🏠'),
+        'tv_06': ('life', 'short', '🙋'), 'tv_07': ('friends', 'short', '🗣️'), 'tv_08': ('friends', 'short', '🐱'),
+        'tv_09': ('love', 'short', '💍'), 'tv_10': ('love', 'short', '🤏')}
 EMO = json.load(open(sys.argv[1], encoding='utf-8'))
 KANA_FIX = json.load(open(sys.argv[2], encoding='utf-8'))
 BR = re.compile(r'([0-9一-龥々ァ-ヶー]+)\(([ぁ-んァ-ンー・ ]+)\)')
@@ -43,8 +46,8 @@ def subst(ja, read, extra):
     return out + ja[pos:]
 RD_FIX = json.load(open(sys.argv[3], encoding='utf-8'))
 LEM_FIX2 = json.load(open(sys.argv[4], encoding='utf-8'))
-for i in range(1, 6):
-    eid = f'tv_0{i}'; d = json.load(open(f'{R}/data/newdlg/TV/{eid}.json', encoding='utf-8'))
+for i in range(1, 11):
+    eid = f'tv_{i:02d}'; d = json.load(open(f'{R}/data/newdlg/TV/{eid}.json', encoding='utf-8'))
     isl, kind, emoji = META[eid]
     ep = {'id': eid, 'region': 'R1', 'free': True, 'island': isl, 'kind': kind, 'series': d['series'],
           'title': d['title'], 'emoji': emoji, 'scene': d['scene'], 'speakers': d['speakers'],

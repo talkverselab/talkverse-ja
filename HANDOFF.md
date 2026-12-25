@@ -2,6 +2,28 @@
 
 > 새 세션은 `~/talkverse/CLAUDE.md` → `CHANGES.md` → `VI_STANDARD.md` → 이 파일 순서로 읽는다. 이 저장소의 CLAUDE.md 는 12-02 사용자 지시로 지웠다(기준 = VI_STANDARD·NOTICES·이 파일). 기기·계정은 `~/.claude/CLAUDE.md`, 출시 점검표·사용자 리뷰 안내는 `~/talkverse/READY/ja.md`(맨 위).
 
+## 0. 멈춘 자리(2026-12-25, world 계정으로 옮기느라 멈춤 — 맥미니6 이 「재개」라고 하면 여기부터)
+돌고 있는 에이전트·명령 없음. 아래 변경은 **커밋 안 함**(멈춤 지시에 따라), 파일은 모두 디스크에 있음.
+
+**끝난 것**
+- 빌드: 안드 177·178, iOS 2612230805·2612230827(12-23). 서버 원고 rev 30(L0 280문장·7일, 필수 회화 tv_01~05 Fable 판). 12-25 에는 서버에 올린 것 없음.
+- 번역 1차 `r1225`(184줄 × 20개 언어) 합침·커밋 411c37d. **서버에는 아직 안 올림.**
+- 필수 회화 tv_06~10 앱 자료 만듦(`tools/newdlg/tv_to_app.py` 가 01~10 을 돎, 보정은 `data/newdlg/TV/fix/`). 9·10편 학습자 「ぼく」 세 곳 → 「わたし」(Fable).
+- 번역 2차 `r1225b`(tv_06~10, 122줄): 답 15개 언어 있음. 합친 것 = en de fr es it pt nl id ms fil. **답만 있고 안 합친 것 = vi th zh-Hant hi my**(검사 어긋남 0).
+
+**재개하면 이 순서로**
+1. `python3 tools/i18n/merge_todo.py r1225b <코드>` 로 vi th zh-Hant hi my 합치기.
+2. 남은 km lo mn kk uz: `data/i18n/todo/r1225b_PROMPT.md` 를 주고 Agent `model: "opus"`(5.6 으로 도는지 확인) 하나로 번역 → 합치기 → 시험 → 커밋.
+3. 안드로이드 구독 고침(NOTICES 12-25 「안드로이드 구독」 ①~⑤): `lib/services/purchase.dart` — 새 구독이 들어오면 옛 구독을 기억에서 지우기, 사기 직전 스토어에 묻기, 프로 ↔ 프로+시험(`lang_ja_exam_*`)도 옛 구독으로 넘기기(본보기 ko `lib/data/purchase.dart`, tr 의 isLangSub 은 exam 을 빼므로 베끼지 말 것). 아직 손 안 댐.
+4. 빌드(사용자 「빌드도 바로 하라고 해」, uk 전달): 3 을 넣고 시험 통과한 뒤 `~/talkverse/READY/build_turn.sh ja <빌드 명령>` 을 백그라운드로, 안드 179 → Zealot. iOS 는 uk 가 알린 뒤. 끝나면 `flutter clean`.
+5. 서버 올림: 번역 묶음(`tools/i18n/pack_ui.py`·`pack_content.py`, §2)과 원고(`script_publish.py --publish`). uk 전달로 6~10편은 번역이 끝나면 묻지 않고 올림. 다만 **7편 2줄 「タメ口でいいよ」 ↔ 제미나이 권고 「タメ口で話そうよ」** 는 사용자 답이 없음 → 고르는 창으로 묻기. publish 는 바뀐 파일을 모두 올리니 7편을 뺄 때는 파일을 옮겨 두고 돌릴 것. 서버 파일 지우기는 uk 를 거침.
+6. 이어서(uk 전달 사용자 지시): 이름 없이 역할로만 적힌 회화 조연에게 이름 짓기 · 문화 점검(에이전트, 고치지 말고 목록만 `~/talkverse/READY/culture/ja.md`) · 화면 목록 `tool/usage_catalog.json` 다시 내기.
+7. uk 에 한 줄씩 보고: 번역 끝 · 구독 · 빌드 번호 · rev · 이름 고친 편 수 · 문화 점검 · 화면 목록 편 수.
+
+**사용자가 정할 것**(12-25 지시: AskUserQuestion 고르는 창 + PushNotification 으로 직접): 7편 2줄 / L0 제목 「200·5일」을 「280·7일」로 바꿀지 / 2편 11줄 카페 대사와 「駅の前」 / 1편 전화번호 꼴 / 4편 달러 환산 / 3편 설계.
+**장면 그림**: 12-23 에 56편 216컷 올림. 다시 그릴 11컷 계획 `data/scene/redo_plan_20261223.json` — Grok 크레딧이 12-29 13:32 에 풀린 뒤.
+**아래 §1 의 「번역 정지」·「빌드 금지」·「서버 원고는 아직 안 올림」은 옛 기록** — 이 절이 우선.
+
 ## 1. 지금 상태(12-14 — 토크버스 필수 회화 태그 빌드 176 끝, uk 보고 뒤 대기)
 - **토크버스 필수 회화(12-14)**: 편 파일의 `series` 태그를 읽어 회화 목록 맨 위 줄 「⭐ 토크버스 필수 회화」·「★ 필수」 뱃지(`lib/screens/dialogue_screen.dart` SeriesRow·EssentialBadge, `DialogueService.seriesNames/seriesList/reload`). 편 id 를 코드에 박지 않음 → 서버 원고로 태그를 달거나 빼면 빌드 없이 오르내림. 5편 `assets/data/dialogues/R1/{life,friends,survival}/tv_01~05.json`(무료, rev 29), 변환기 `tools/newdlg/tv_to_app.py`(원고 `data/newdlg/TV/tv_0N.json` + 보정 `data/newdlg/TV/fix/`). 장면 그림 37컷 서버(art_scenes ja tv_01~05). 확인 시험 `integration_test/essential_test.dart`(`SHOT_MODE=test python3 tools/pane_shots.py <UDID> <폴더> …`), 컷 `~/talkverse/READY/shots/ja/essential_20261214/`.
 - **남은 것(필수 회화)**: ① 이 5편은 Opus 판 → 사용자 답(12-14): Fable 로 다시 씀(장면·컷 구성 그대로, 대사만, 사용자가 고친 점 유지). 12-14 Fable 호출 429(한도, **12-19 13:00 풀림**) → uk 에 알림, 그때 다시 돌림(작업 폴더 scratchpad/fable_tv 로 받아 검토). 그때까지 지금 판 서버 유지. 원고 작성은 Fable 하위 에이전트만(실패하면 Opus 대체 금지·uk 에 알림), 검수는 Opus 하위 에이전트, 그림 컷 구성은 그대로 두고 대사만 → 서버로만 올림(빌드 불필요). ② 20개 언어 번역 정지(사용자 12-14) — 뱃지 두 문구만 vi 묶음 그대로, 5편 제목·뜻·vi 화면 문구는 번역 남음. ③ 음성은 GPU 차례 때.

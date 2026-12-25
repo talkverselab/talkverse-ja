@@ -55,6 +55,10 @@ void main() {
     for (final f in Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.json'))) {
       final j = jsonDecode(f.readAsStringSync());
       if (j is! Map || j['free'] is! bool) continue;
+      if ((j['series'] as String? ?? '').isNotEmpty) {
+        expect(j['free'], isTrue, reason: '필수 회화 ${j['id']} 는 모두 무료'); // 절반 규칙과 따로 센다
+        continue;
+      }
       byReg.putIfAbsent(j['region'] as String, () => []).add(j['free'] as bool);
     }
     int n(String r) => byReg[r]!.where((x) => x).length;
