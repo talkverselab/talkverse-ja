@@ -251,7 +251,7 @@ class _Script extends StatelessWidget {
                         if (showRd && t.rd.isNotEmpty) Text(LearnerPrefs.readingLine(t.rd, t.kana), style: const TextStyle(fontSize: 11.5, color: AppColors.muted)),
                         if (showKo) Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 12.5, color: AppColors.sumiLight, height: 1.35)),
                         if (on && t.lemmas.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: LemmaChips(turn: t, compact: !isWide(context))),
-                        if (on && t.note.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text('💡 ${t.note}', style: const TextStyle(fontSize: 11, color: AppColors.beniDeep, height: 1.35))),
+                        if (on && t.note.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text('💡 ${tr(t.note)}', style: const TextStyle(fontSize: 11, color: AppColors.beniDeep, height: 1.35))),
                       ]),
                     ),
                     IconButton(tooltip: tr('듣기'), 
@@ -413,7 +413,7 @@ class SceneCut extends StatelessWidget {
 
   Future<_ArtPick?> _pick() async {
     // 1) 장면 컷(uk /art/ja/scene, A·B 한 쌍당 1장) → 2) 턴 art → 3) 단어 그림 → 4) 장면 카드
-    final scene = await ArtService.instance.sceneCut(dialogue.id, turn.num, large: true);
+    final scene = await ArtService.instance.sceneCut(dialogue.id, dialogue.turns.indexWhere((x) => x.num == turn.num) + 1, total: dialogue.turns.length, large: true);
     if (scene != null) return _ArtPick(scene, null);
     if (turn.art != null) return _ArtPick(turn.art!, null);
     for (final w in turn.pictureWords) {

@@ -84,7 +84,7 @@
    "kana": "（{lang}で）{greeting_wrong}！",
    "rd": "( {lang}데) {greeting_wrong}!",
    "ko": "({lang}로) {greeting_wrong}!",
-   "note": "연습한 인사가 틀림(변수)",
+   "note": "",
    "tags": [
     "var:greeting_wrong"
    ],

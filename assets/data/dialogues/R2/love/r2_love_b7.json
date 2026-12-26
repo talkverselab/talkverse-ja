@@ -141,7 +141,7 @@
    "kana": "{name}はね、{name_meaning}っていみ。",
    "rd": "{name}하네, {name_meaning}읏테 이미.",
    "ko": "{name}은 말이야, {name_meaning}이라는 뜻.",
-   "note": "〜って意味 = ~라는 뜻(변수: 학습자 이름 뜻)",
+   "note": "〜って意味 = ~라는 뜻",
    "tags": [
     "form:って意味"
    ],
@@ -194,7 +194,7 @@
    "kana": "さくら。{love_word}。",
    "rd": "사쿠라. {love_word}.",
    "ko": "사쿠라. {love_word}.",
-   "note": "모국어로 「좋아해」(변수)",
+   "note": "",
    "tags": [
     "var:love_word"
    ],

@@ -391,7 +391,7 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
                             border: Border.all(color: AppColors.kin),
                           ),
                           child: Text(
-                            '💡 ${turn.note}',
+                            '💡 ${tr(turn.note!)}',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 12,

@@ -1,3 +1,4 @@
+import '../core/ui_lang.dart';
 import '../core/hidden_words.dart';
 import '../core/embed_env.dart';
 import 'dart:convert';
@@ -251,17 +252,20 @@ class KanjiIndexService {
     final q = query.trim();
     if (q.isEmpty) return const [];
     final qKana = toHiragana(q);
+    final ql = q.toLowerCase();
+    // 화면에 보이는 뜻(고른 화면 언어)에서도 찾는다 — 한국어 뜻만 보면 다른 언어 학습자는 자기 말로 못 찾는다(2026-12-26)
+    bool hit(String ko) => ko.isNotEmpty && (ko.contains(q) || UiLang.trWord(ko).toLowerCase().contains(ql));
     return _all.where((e) {
       if (q.contains(e.char)) return true;
-      if (e.meanings.any((m) => m.contains(q))) return true;
+      if (e.meanings.any(hit)) return true;
       for (final r in e.readings) {
         final pure = r.reading.replaceAll(RegExp(r'[\-\(\)、]'), '');
         if (toHiragana(pure).contains(qKana)) return true;
-        if (r.gloss.contains(q)) return true;
+        if (hit(r.gloss)) return true;
       }
       for (final w in e.words) {
         if (w.word.contains(q)) return true;
-        if (w.ko.isNotEmpty && w.ko.contains(q)) return true;
+        if (hit(w.ko)) return true;
       }
       return false;
     }).toList();

@@ -82,8 +82,18 @@ class WordService {
     final t = query.trim();
     if (t.isEmpty) return const [];
     final like = '%$t%';
+    // 화면에 보이는 뜻(고른 화면 언어)에서도 찾는다 — DB 에는 한국어·영어 뜻만 있다(2026-12-26)
+    final kos = <String>[];
+    if (UiLang.code != 'ko') {
+      final low = t.toLowerCase();
+      final all = await (appDb.selectOnly(appDb.jlptWords, distinct: true)..addColumns([appDb.jlptWords.ko])).map((r) => r.read(appDb.jlptWords.ko)).get();
+      for (final k in all) {
+        if (k != null && k.isNotEmpty && UiLang.trWord(k).toLowerCase().contains(low)) kos.add(k);
+        if (kos.length >= 500) break;
+      }
+    }
     final q = appDb.select(appDb.jlptWords)
-      ..where((w) => (w.surface.like(like) | w.kana.like(like) | w.ko.like(like) | w.en.like(like)) & w.surface.isNotIn(kHiddenWords))
+      ..where((w) => (w.surface.like(like) | w.kana.like(like) | w.ko.like(like) | w.en.like(like) | (kos.isEmpty ? const Constant(false) : w.ko.isIn(kos))) & w.surface.isNotIn(kHiddenWords))
       ..orderBy([(w) => OrderingTerm.desc(w.jlpt), (w) => OrderingTerm.asc(w.rank.isNull()), (w) => OrderingTerm.asc(w.rank)])
       ..limit(limit);
     return (await q.get()).map(WordEntry.new).toList();

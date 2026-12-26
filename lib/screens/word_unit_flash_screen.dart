@@ -11,6 +11,7 @@ import '../services/ko_reading.dart';
 import '../services/mastery.dart';
 import '../services/tts_service.dart';
 import '../services/word_examples.dart';
+import '../widgets/word_hint.dart';
 import '../widgets/word_kanji_families.dart';
 import 'dialogue_screen.dart' show openDialogueAt;
 import '../core/tr_text.dart';
@@ -145,6 +146,7 @@ Future<void> showStudyWordSheet(BuildContext context, StudyWord w) => showModalB
               if (w.kana.isNotEmpty) KoReadingText(w.kana, style: const TextStyle(fontSize: 13, color: AppColors.sumiLight)),
               const SizedBox(height: 6),
               if (w.gloss.isNotEmpty) Text(w.gloss, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.4)),
+              WordHint(w.word, alt: w.artWord),
               const SizedBox(height: 14),
               const SentenceTip(),
               WordExampleList(word: w),
@@ -223,6 +225,7 @@ class WordFlashItem extends FlashItem {
         if (w.kana.isNotEmpty) KoReadingText(w.kana, style: const TextStyle(fontSize: 13, color: AppColors.sumiLight)),
         const SizedBox(height: 4),
         Text(w.gloss.isEmpty ? '—' : w.gloss, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.4)),
+        WordHint(w.word, alt: w.artWord),
         if (chunks.isNotEmpty) ...[
           const SizedBox(height: 12),
           Text(tr('덩어리로'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.sumiLight, letterSpacing: 1)),

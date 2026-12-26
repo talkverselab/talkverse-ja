@@ -57,6 +57,8 @@ class UiLang {
   static final _hangul = RegExp('[가-힣]');
   static final _lead = RegExp(r'^([^\p{L}\p{N}]+)(\p{L}[\s\S]*)$', unicode: true);
 
+  static final _emoji = RegExp(r'^([^\p{L}\p{N}\p{P}\s〜～~]+\s+)([\s\S]+)$', unicode: true);
+
   static String nameOf(String c) => langs.firstWhere((l) => l.$1 == c, orElse: () => langs.first).$2;
 
   static Future<void> init() async {
@@ -95,6 +97,17 @@ class UiLang {
   }
 
   static Future<void> _load() => _load0();
+
+  /// 「{0}편 남음」 → ^(.+?)편 남음$
+  static (RegExp, String) _tpl(String ko, String tr) {
+    final parts = ko.split(RegExp(r'\{\d+\}'));
+    final order = RegExp(r'\{(\d+)\}').allMatches(ko).map((m) => m[1]!).toList();
+    var out = tr;
+    for (var i = 0; i < order.length; i++) {
+      out = out.replaceAll('{${order[i]}}', '\u0001$i\u0002');
+    }
+    return (RegExp('^${parts.map(RegExp.escape).join('(.+?)')}\$', dotAll: true), out);
+  }
 
   static int _seq = 0, _shown = 0; // 읽기 차례 — 늦게 끝난 옛 읽기가 새 것을 덮지 않게
 
@@ -147,15 +160,7 @@ class UiLang {
         for (final e in (j['t'] as List? ?? const [])) {
           final ko = e[0] as String, tr = e[1] as String;
           if (tr.isEmpty) continue;
-          // 「{0}편 남음」 → ^(.+?)편 남음$
-          final parts = ko.split(RegExp(r'\{\d+\}'));
-          final order = RegExp(r'\{(\d+)\}').allMatches(ko).map((m) => m[1]!).toList();
-          final re = RegExp('^${parts.map(RegExp.escape).join('(.+?)')}\$', dotAll: true);
-          var out = tr;
-          for (var i = 0; i < order.length; i++) {
-            out = out.replaceAll('{${order[i]}}', '\u0001$i\u0002');
-          }
-          t.add((re, out));
+          t.add(_tpl(ko, tr));
         }
       } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
     }
@@ -196,15 +201,19 @@ class UiLang {
   }
 
   @visibleForTesting
-  static void debugSet(String lang, {Map<String, String> s = const {}, Map<String, String> c = const {}}) {
+  static void debugSet(String lang, {Map<String, String> s = const {}, Map<String, String> c = const {}, List<(String, String)> t = const []}) {
     code = lang;
     _memo.clear();
     _s = s;
     _c = c;
+    _t = [for (final (ko, tr) in t) _tpl(ko, tr)];
   }
 
   /// 낱말 뜻(학습 자료)을 화면 언어로 — 같은 한국어가 화면 문구에도 있으면 학습 자료 쪽 번역을 쓴다. 낱말 뜻은 꼭 이것으로.
   static String trWord(String ko) => code == 'ko' ? ko : (_c[ko] ?? tr(ko));
+
+  /// 표에 그 열쇠가 그대로 있을 때만(없으면 null) — 틀·앞 기호 떼기를 거치지 않는다.
+  static String? exact(String key) => code == 'ko' ? null : _s[key];
 
   /// 한국어 문장을 고른 화면 언어로. 표에 없으면 그대로.
   static String tr(String ko) {
@@ -216,8 +225,13 @@ class UiLang {
     var out = ko;
     final trimmed = ko.trim();
     final h2 = trimmed.length != ko.length ? _s[trimmed] : null;
+    // 「💡 메모」「💬 장면」은 틀({0}어·{0}일…)에 걸리기 전에, 앞의 그림 글자만 떼고 표에서 그대로 찾는다(메모가 「〜·숫자로 시작해도 찾게)
+    final em = h2 == null ? _emoji.firstMatch(trimmed) : null;
+    final h3 = em == null ? null : _s[em[2]!];
     if (h2 != null) {
       out = ko.replaceFirst(trimmed, h2);
+    } else if (h3 != null) {
+      out = ko.replaceFirst(trimmed, '${em![1]}$h3');
     } else {
       for (final (re, tpl) in _t) {
         final mm = re.firstMatch(ko);

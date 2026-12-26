@@ -369,7 +369,7 @@ class _EpisodeBubble extends StatelessWidget {
                   border: Border.all(color: AppColors.line, width: 1),
                 ),
                 child: Text(
-                  '💡 ${turn.note}',
+                  '💡 ${tr(turn.note!)}',
                   style: TextStyle(fontSize: 10, color: bubbleText.withValues(alpha: 0.9), height: 1.3),
                 ),
               ),

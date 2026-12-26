@@ -57,7 +57,7 @@ class SentenceCard extends FlashItem {
           Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ai, height: 1.4)),
           if (t.note.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Text('💡 ${t.note}', style: const TextStyle(fontSize: 12.5, color: AppColors.sumi, height: 1.4)),
+            Text('💡 ${tr(t.note)}', style: const TextStyle(fontSize: 12.5, color: AppColors.sumi, height: 1.4)),
           ],
           const SizedBox(height: 14),
           Row(children: [

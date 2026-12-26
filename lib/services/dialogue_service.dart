@@ -162,7 +162,40 @@ class Dialogue {
   /// 녹음 목록의 뜻(ko)에 남은 오타 — 「괜찬아요」「하겟습니다」「뵙겝습니다」. 그대로 두면 한국어 화면에 오타가 보이고 번역도 못 찾는다(2026-12-25).
   static String fixAudioKo(String s) => s.replaceAll('괜찬', '괜찮').replaceAll('겟', '겠').replaceAll('겝', '겠');
   /// 화면에 보일 장면 설명 — 원고의 「A」(학습자)를 이름(없으면 「나」)으로(사용자 지시 2026-11-17).
-  String get sceneShown => scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerName('A'));
+  /// 다른 화면 언어는 원문으로 먼저 번역을 찾고 옮긴 글의 {A} 를 이름으로 바꾼다. 이름을 먼저 넣으면 번역을 못 찾아 한국어로 남는다(2026-12-26).
+  /// {A} 표시는 tools/i18n/mark_learner.py 가 만든다(열쇠 「@」+원문) — 영어·포르투갈어의 관사 A 를 이름으로 바꾸지 않으려고 따로 둔다.
+  String get sceneShown {
+    final me = LearnerPrefs.name.value;
+    if (UiLang.code != 'ko') {
+      final n = me.isNotEmpty ? me : (LearnerPrefs.isFemale ? 'Stella' : 'Alex');
+      final t = UiLang.exact('@$scene');
+      if (t != null) return _fillScene(t.replaceAll('{A}', n), n);
+      final plain = UiLang.exact(scene);
+      if (plain != null) return _fillScene(plain, n);
+    }
+    final out = scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z])(?: ?(가|는|를|와)(?= )| ?(?=[가-힣]))?'), (m) {
+      final j = m[1];
+      if (me.isEmpty) return j == '가' ? '내가' : '나${j ?? ''}';
+      if (j == null) return me;
+      final c = me.codeUnitAt(me.length - 1);
+      final closed = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 != 0;
+      return '$me${closed ? const {'가': '이', '는': '은', '를': '을', '와': '과'}[j] : j}';
+    });
+    return _fillScene(out, me.isNotEmpty ? me : LearnerPrefs.defaultName(ko: true));
+  }
+
+  /// 장면 설명 속 자리 표시 — {name} 이름 · {name_jp} 가타카나 이름 · {lang} 학습자의 말(화면 언어, 한국어 화면은 「모국어」).
+  static String _fillScene(String s, String name) => !s.contains('{')
+      ? s
+      : s
+          .replaceAll('{name}', name)
+          .replaceAll('{name_jp}', LearnerPrefs.name.value.isEmpty ? LearnerPrefs.defaultName() : '〇〇')
+          .replaceAll('{lang}', _langIn[UiLang.code] ?? UiLang.nameOf(UiLang.code));
+  static const _langIn = {
+    'ko': '모국어', 'zh-Hant': '中文', 'id': 'Indonesia', 'es': 'español', 'pt': 'português', 'fr': 'français', 'it': 'italiano',
+    'uz': 'oʻzbek', 'kk': 'қазақ', 'vi': 'tiếng Việt', 'km': 'ភាសាខ្មែរ', 'my': 'မြန်မာစကား',
+  };
+
   /// 화자 표시 이름: `{name}`(학습자 자리) → 「나」, 그 밖의 중괄호는 뗀다.
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;

@@ -40,6 +40,10 @@ def main():
                     continue
                 if not tr: empty += 1; continue
                 if HAN.search(PH.sub('', tr)): han += 1; continue
+                if ko.startswith('@'):  # 학습자 자리 {A} 를 표시한 장면 설명(mark_learner.py) — 앱이 {A}·{name}·{lang} 을 채운다
+                    if sorted(set(PH.findall(ko))) != sorted(set(PH.findall(tr)) - {'{A}'}): ph += 1; continue
+                    s[ko] = tr
+                    continue
                 if sorted(FIX.findall(ko)) != sorted(FIX.findall(tr)) or len(PH.findall(ko)) != len(PH.findall(tr)): ph += 1; continue  # 강조 {…} 는 안의 말이 번역되므로 개수만
                 if '{name}' in ko:
                     t.append([ko.replace('{name}', '{0}'), tr.replace('{name}', '{0}')])

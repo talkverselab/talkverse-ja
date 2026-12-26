@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show debugPrint;
 import '../core/prefs.dart';
@@ -85,16 +86,28 @@ class ArtService {
     return u == null ? null : MapEntry(best!, u);
   }
 
-  /// 편의 장면 컷 URL(턴 번호 1부터 → 컷 (num+1)~/2). 없으면 null. 편당 한 번만 받아 둔다(실패해도 조용히 null).
-  Future<String?> sceneCut(String episodeId, int turnNum, {bool large = false}) async {
-    final n = (turnNum + 1) ~/ 2;
+  /// 줄 [turnNum](1부터)·전체 [total]줄·컷 [cuts]장 → 컷 번호(1부터). 대화를 컷 수로 고르게 나눈다 — 두 줄에 한 컷으로 넘기면
+  /// 9줄이 넘는 편은 8줄 만에 마지막 그림까지 가 버린다(2026-12-26, 56편). 한 편은 네 부분으로 그리므로 아직 덜 그린 편도 4장으로 센다.
+  static int cutNo(int turnNum, int total, int cuts) {
+    if (total <= 0) return 1;
+    final plan = (total + 1) ~/ 2;
+    final c = math.max(cuts, math.min(4, plan));
+    return (turnNum - 1).clamp(0, total - 1) * c ~/ total + 1;
+  }
+
+  /// 편의 장면 컷 URL([cutNo]). 빠진 컷은 가장 가까운 컷, 그림이 없으면 null. 편당 한 번만 받아 둔다(실패해도 조용히 null).
+  Future<String?> sceneCut(String episodeId, int turnNum, {required int total, bool large = false}) async {
     // 학습자가 여자로 설정돼 있으면 여자판 컷(편id + '_f', 2026-11-03)을 먼저 — 없으면 기본 컷
     if (LearnerPrefs.gender.value == 'female') {
       final f = await _sceneCuts('${episodeId}_f', large: large);
-      if (f[n] != null) return f[n];
+      if (f.isNotEmpty) {
+        final hit = f[cutNo(turnNum, total, f.keys.reduce(math.max))];
+        if (hit != null) return hit;
+      }
     }
     final cuts = await _sceneCuts(episodeId, large: large);
     if (cuts.isEmpty) return null;
+    final n = cutNo(turnNum, total, cuts.keys.reduce(math.max));
     return cuts[n] ?? cuts[cuts.keys.reduce((a, b) => (a - n).abs() <= (b - n).abs() ? a : b)];
   }
 

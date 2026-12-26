@@ -143,7 +143,7 @@ class _HanjaSoundScreenState extends State<HanjaSoundScreen> {
       if (g.eum.contains(q)) return true;
       return g.entries.any((e) =>
           e.char == q ||
-          e.meanings.any((m) => m.contains(q)) ||
+          e.meanings.any((m) => m.contains(q) || UiLang.trWord(m).toLowerCase().contains(lower)) ||
           e.on.any((r) => r.reading.contains(q) || KanjiIndexService.toHiragana(r.reading).contains(lower)));
     }).toList();
   }

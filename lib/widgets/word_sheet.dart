@@ -5,6 +5,7 @@ import '../services/kanji_index_service.dart';
 import '../services/tts_service.dart';
 import '../services/word_service.dart';
 import 'furigana_text.dart';
+import 'word_hint.dart';
 import 'word_kanji_families.dart';
 import 'japanese_decor.dart';
 import 'selectable_ja_text.dart';
@@ -93,6 +94,7 @@ class _WordSheetState extends State<WordSheet> {
                       ),
                     ),
                   ),
+                WordHint(w.surface),
                 if (kanjiSegs.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   const AsanohaDivider(height: 8),

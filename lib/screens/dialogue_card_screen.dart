@@ -124,7 +124,7 @@ class _CardArt extends StatelessWidget {
   const _CardArt({super.key, required this.d, required this.t});
 
   Future<String?> _url() async {
-    final scene = await ArtService.instance.sceneCut(d.id, t.num, large: true);
+    final scene = await ArtService.instance.sceneCut(d.id, d.turns.indexWhere((x) => x.num == t.num) + 1, total: d.turns.length, large: true);
     if (scene != null) return scene;
     if (t.art != null) return t.art;
     for (final w in t.pictureWords) {
@@ -175,7 +175,7 @@ class _CardText extends StatelessWidget {
                 const BrushDivider(height: 2),
                 const SizedBox(height: 10),
                 Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.4)),
-                if (t.note.isNotEmpty) ...[const SizedBox(height: 10), Text('💡 ${t.note}', style: const TextStyle(fontSize: 12, color: AppColors.beniDeep, height: 1.4))],
+                if (t.note.isNotEmpty) ...[const SizedBox(height: 10), Text('💡 ${tr(t.note)}', style: const TextStyle(fontSize: 12, color: AppColors.beniDeep, height: 1.4))],
                 if (t.lemmas.isNotEmpty) ...[const SizedBox(height: 12), LemmaChips(turn: t)],
               ]),
             )

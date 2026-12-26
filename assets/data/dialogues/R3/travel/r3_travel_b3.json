@@ -46,7 +46,7 @@
    "kana": "（みせで、てんいんの{lang}をきいて）……はい。",
    "rd": "(미세데, 텐인노 {lang}오 키이테)…… 하이.",
    "ko": "(가게에서 점원의 {lang}를 듣고) ……네.",
-   "note": "사쿠라의 반사적 はい — S1 역전",
+   "note": "",
    "tags": [
     "callback:r1_survival_s1"
    ],
@@ -221,7 +221,7 @@
    "kana": "「{lang_slowly}」。ゆっくりおねがいします、の{lang}。だいじょうぶ。",
    "rd": "\" {lang_slowly}\". 윳쿠리 오네가이 시마스, 노 {lang}. 다이조오부.",
    "ko": "「{lang_slowly}」. 「천천히 부탁드려요」의 {lang}. 괜찮아.",
-   "note": "변수: 학습자 언어의 생존 표현",
+   "note": "",
    "tags": [
     "expr:ゆっくりお願いします",
     "expr:大丈夫"
@@ -272,7 +272,7 @@
    "kana": "（てんいんがわらってゆっくりいう）",
    "rd": "(텐잉가 와랏테 윳쿠리 이우)",
    "ko": "(점원이 웃으며 천천히 말한다)",
-   "note": "S1 3턴 역전",
+   "note": "",
    "tags": [
     "callback:r1_survival_s1"
    ],
@@ -359,7 +359,7 @@
    "kana": "……いらない、は？",
    "rd": "…… 이라나이, 와?",
    "ko": "……「필요 없어요」는?",
-   "note": "いらない 의 {lang} 묻기",
+   "note": "",
    "tags": [
     "expr:いらない"
    ],
@@ -373,7 +373,7 @@
    "kana": "「{lang_no_thanks}」。",
    "rd": "\" {lang_no_thanks}\".",
    "ko": "「{lang_no_thanks}」.",
-   "note": "변수",
+   "note": "",
    "tags": [
     "var:lang_no_thanks"
    ],
