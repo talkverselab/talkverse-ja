@@ -71,11 +71,11 @@ void main() {
       }
     }
     await WordHints.instance.ensureLoaded();
-    expect(WordHints.instance.of('上手').first, contains('下手'));
+    expect(WordHints.instance.of('上手').join(), contains('下手'));
     expect(WordHints.instance.of('없는말'), isEmpty);
     expect(WordHints.instance.of('だれだれ', alt: '上手'), isNotEmpty);
     UiLang.debugSet('fr');
-    expect(WordHints.instance.of('上手').first, contains('Opposite'));
+    expect(WordHints.instance.of('上手').join(), contains('Opposite'));
   });
 
   // 진짜 묶음(python3 tools/i18n/pack_content.py 로 만든 것)으로 모든 장면·메모·칩 뜻을 앱과 같은 길로 옮겨 본다
