@@ -9,6 +9,7 @@ import json
 import re
 from pathlib import Path
 
+import exam_fix
 from fix_ranks import D, PREF, dump
 
 KANJI = re.compile('[一-龥々]')
@@ -159,6 +160,9 @@ MERGE = {
     ('落る', 'おちる'): ('落ちる', 'おちる'), ('反る', 'かえる'): ('反る', 'そる'), ('清む', 'すむ'): ('澄む', 'すむ'), ('〜式', '～しき'): ('～式', '～しき'), ('会', 'え'): ('会', 'かい'),
 }
 
+for _a, _b in ((KO, exam_fix.KO), (EN, exam_fix.EN), (KANA, exam_fix.KANA), (RENAME, exam_fix.RENAME), (MERGE, exam_fix.MERGE)):  # 급수 낱말 넷째 회(12-27)
+    _a.update(_b)
+
 
 def segs(t):
     return t and [[x.split(':')[0], x.split(':')[1] if ':' in x else None] for x in t.split()]
@@ -284,8 +288,9 @@ def main():
                         n['course'] += to is w
                         continue
                     seen.add((lv['lv'], to[0], to[1]))
-                    ko = kos.get((to[0], to[1]), w[2])
-                    if ko != w[2] and ((to[0], to[1]) in KO or to is not w):
+                    at = (to[0], to[1] or to[0])  # 가나 낱말은 과정 자료의 읽기 칸이 비어 있다
+                    ko = kos.get(at, w[2])
+                    if ko != w[2] and (at in KO or to is not w):
                         n['course'] += 1
                         w[2] = ko
                     w[0], w[1] = to[0], to[1]
@@ -305,7 +310,7 @@ def main():
     p.write_text(dump(d, raw), encoding='utf-8')
 
     # 외래어 목록·한자 예시 낱말의 옛 표기
-    names = {a: b[0] for (a, _), b in RENAME.items() if a in ('イェス', 'タイア', 'ラジオカセ', 'レクリェーション', '摩する')}
+    names = {a: b[0] for (a, _), b in RENAME.items() if a in ('イェス', 'タイア', 'ラジオカセ', 'レクリェーション', '摩する', 'ティシュペーパー')}
     p = D / 'vocab/gairaigo.json'
     raw = p.read_text(encoding='utf-8')
     d = json.loads(raw)
