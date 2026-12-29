@@ -135,12 +135,12 @@ class _TodayCut extends StatelessWidget {
   Widget build(BuildContext context) {
     final svc = DialogueService.instance;
     final last = svc.lastOpenedId != null ? svc.byId(svc.lastOpenedId!) : null;
-    final d = last ?? (svc.list(region: level).isNotEmpty ? svc.list(region: level).first : null);
+    final d = PaywallGate.cardDialogue(last, svc.list(region: level));
     if (d == null) return const SizedBox.shrink();
     final wide = isWide(context);
     final t = d.turns.first;
     final info = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-      Text(tr(last == null ? '오늘의 컷' : '이어서 읽기'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.beni, letterSpacing: 1)),
+      Text(tr(d != last ? '오늘의 컷' : '이어서 읽기'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.beni, letterSpacing: 1)),
       const SizedBox(height: 4),
       Text('${d.emoji} ${d.title}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.sumi)),
       const SizedBox(height: 2),
@@ -426,11 +426,15 @@ class _PlayFull extends StatelessWidget {
   final Dialogue dialogue;
   final int at;
   const _PlayFull({required this.dialogue, required this.at});
+  /// 문장 단원·낱말 예문에서 바로 들어오는 길도 여기서 막는다(2026-12-29 — 잠긴 편 전체가 열리던 구멍).
   @override
-  Widget build(BuildContext context) => Scaffold(
-        backgroundColor: AppColors.washi,
-        appBar: AppBar(title: Text('${dialogue.emoji} ${dialogue.title}', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15))),
-        body: EpisodePlayPane(dialogue: dialogue, initialIndex: at),
+  Widget build(BuildContext context) => EpisodeLock(
+        dialogue: dialogue,
+        child: () => Scaffold(
+          backgroundColor: AppColors.washi,
+          appBar: AppBar(title: Text('${dialogue.emoji} ${dialogue.title}', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15))),
+          body: EpisodePlayPane(dialogue: dialogue, initialIndex: at),
+        ),
       );
 }
 

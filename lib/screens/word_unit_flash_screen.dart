@@ -7,13 +7,16 @@ import '../core/platform.dart';
 import '../core/theme.dart';
 import '../services/art_service.dart';
 import '../services/content_sync.dart';
+import '../services/dialogue_audio.dart';
 import '../services/ko_reading.dart';
 import '../services/mastery.dart';
+import '../services/paywall_gate.dart';
 import '../services/tts_service.dart';
 import '../services/word_examples.dart';
 import '../widgets/word_hint.dart';
 import '../widgets/word_kanji_families.dart';
 import 'dialogue_screen.dart' show openDialogueAt;
+import 'paywall_screen.dart';
 import '../core/tr_text.dart';
 
 /// 단원 플래시카드·단어 시트에 넘기는 단어 한 개(절벽·JLPT 공용).
@@ -76,11 +79,14 @@ class WordExampleList extends StatelessWidget {
   const WordExampleList({super.key, required this.word, this.max = 3});
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<void>(
+  Widget build(BuildContext context) => ListenableBuilder(listenable: PaywallGate.changes, builder: (context, _) => _list());
+
+  Widget _list() => FutureBuilder<void>(
         future: WordExamples.instance.ensureLoaded(),
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) return const SizedBox(height: 40);
           final ex = WordExamples.instance.find(word.word, max: max);
+          if (ex.isEmpty && WordExamples.instance.onlyLocked(word.word)) return const OpenPassButton();
           if (ex.isEmpty) {
             return Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
@@ -112,7 +118,7 @@ class WordExampleList extends StatelessWidget {
                         IconButton(
                           tooltip: tr('듣기'),
                           icon: const Icon(Icons.volume_up, size: 18, color: AppColors.beni),
-                          onPressed: () => TtsService.instance.speak(e.turn.kana.isNotEmpty ? e.turn.kana : e.turn.ja),
+                          onPressed: () => speakTurn(e.dialogue, e.dialogue.turns[e.index]), // 녹음 먼저, 없으면 기기 음성
                         ),
                       ]),
                     ),
@@ -121,6 +127,20 @@ class WordExampleList extends StatelessWidget {
               ),
           ]);
         },
+      );
+}
+
+/// 자물쇠 + 「이용권 보기」 — 잠긴 편에만 문장이 남았을 때.
+class OpenPassButton extends StatelessWidget {
+  const OpenPassButton({super.key});
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: OutlinedButton.icon(
+          onPressed: () => PaywallScreen.show(context),
+          icon: const LockBadge(size: 16),
+          label: Text(tr('이용권 보기')),
+        ),
       );
 }
 
@@ -320,7 +340,7 @@ class _UnitFlashScreenState extends State<UnitFlashScreen> {
 
   @override
   void dispose() {
-    TtsService.instance.stop();
+    DialogueAudio.instance.stop(); // 녹음과 기기 음성 모두
     super.dispose();
   }
 

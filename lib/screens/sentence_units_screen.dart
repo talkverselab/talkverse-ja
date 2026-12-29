@@ -9,6 +9,7 @@ import '../services/dialogue_audio.dart';
 import '../services/dialogue_service.dart';
 import '../services/learner_prefs.dart';
 import '../services/mastery.dart';
+import '../services/paywall_gate.dart';
 import 'dialogue_screen.dart' show openDialogueAt;
 import 'word_unit_flash_screen.dart';
 import '../core/tr_text.dart';
@@ -75,10 +76,10 @@ bool _isSpeech(String ja) {
   return RegExp(r'[ぁ-んァ-ヶ一-龯]').hasMatch(s);
 }
 
-/// 그 급의 문장 단원들.
+/// 그 급의 문장 단원들 — 잠긴 편의 줄은 넣지 않는다(이용권이 있으면 모두, 2026-12-29).
 List<List<SentenceCard>> sentenceUnits(String region) {
   final svc = DialogueService.instance;
-  final ds = [for (final isl in svc.islandsOf(region)) ...svc.list(region: region, island: isl)];
+  final ds = [for (final isl in svc.islandsOf(region)) ...svc.list(region: region, island: isl).where(PaywallGate.dialogueOpen)];
   final seen = <String>{};
   final cards = <SentenceCard>[];
   for (final d in ds) {
@@ -118,6 +119,7 @@ class _SentenceUnitsScreenState extends State<SentenceUnitsScreen> {
   @override
   void dispose() {
     DialogueService.instance.revision.removeListener(_onRevision);
+    PaywallGate.changes.removeListener(_onRevision);
     super.dispose();
   }
 
@@ -125,7 +127,8 @@ class _SentenceUnitsScreenState extends State<SentenceUnitsScreen> {
   void initState() {
     super.initState();
     DialogueService.instance.revision.addListener(_onRevision); // 늦게 온 서버 원고
-    Future.wait([DialogueService.instance.ensureLoaded(), Mastery.load()]).then((_) {
+    PaywallGate.changes.addListener(_onRevision); // 이용권을 사면 나머지 단원이 나온다
+    Future.wait([DialogueService.instance.ensureLoaded(), PaywallGate.ensure(), Mastery.load()]).then((_) {
       if (!mounted) return;
       setState(() {
         _fill();
@@ -153,6 +156,7 @@ class _SentenceUnitsScreenState extends State<SentenceUnitsScreen> {
 
   Widget _body() {
     final units = _units[_region] ?? const [];
+    final more = DialogueService.instance.list(region: _region).any((d) => !PaywallGate.dialogueOpen(d)); // 잠긴 편이 남음
     return Column(children: [
       Container(
         color: AppColors.washiDeep,
@@ -180,8 +184,8 @@ class _SentenceUnitsScreenState extends State<SentenceUnitsScreen> {
       Expanded(
         child: ListView.builder(
           padding: EdgeInsets.fromLTRB(12, 10, 12, 16 + bottomInset(context)),
-          itemCount: units.length,
-          itemBuilder: (context, i) => _UnitTile(region: _region, index: i + 1, cards: units[i]),
+          itemCount: units.length + (more ? 1 : 0),
+          itemBuilder: (context, i) => i == units.length ? const Center(child: OpenPassButton()) : _UnitTile(region: _region, index: i + 1, cards: units[i]),
         ),
       ),
     ]);

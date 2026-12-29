@@ -32,6 +32,10 @@ class PaywallGate {
   static bool dialogueFree(Dialogue d) => d.free ?? isDialogueFree(d.id, d.region, _plan);
   static bool dialogueOpen(Dialogue d) => premium || dialogueFree(d);
 
+  /// 회화 첫 화면 카드(첫 대사·그림이 보인다)에 올릴 편 — 마지막으로 연 편, 잠겼으면 [level] 의 열린 첫 편(2026-12-29).
+  static Dialogue? cardDialogue(Dialogue? last, List<Dialogue> level) =>
+      last != null && dialogueOpen(last) ? last : level.where(dialogueOpen).firstOrNull;
+
   /// 언어감각 급(0부터) 이 무료인가.
   static bool senseLevelFree(int levelIndex) => levelIndex < (_plan?.freeSenseLevels ?? 1);
 

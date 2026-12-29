@@ -1,4 +1,5 @@
 import 'dialogue_service.dart';
+import 'paywall_gate.dart';
 
 /// 단어가 나온 회화 문장 하나 — [index] 는 그 편의 턴 위치(재생 시작점).
 class WordExample {
@@ -20,7 +21,7 @@ class WordExamples {
 
   Future<void> ensureLoaded() async {
     if (_byLemma != null) return;
-    await DialogueService.instance.ensureLoaded();
+    await Future.wait([DialogueService.instance.ensureLoaded(), PaywallGate.ensure()]);
     final all = <(Dialogue, int)>[];
     for (final d in DialogueService.instance.all) {
       for (var i = 0; i < d.turns.length; i++) {
@@ -41,12 +42,22 @@ class WordExamples {
     _byLemma = m;
   }
 
-  /// [ensureLoaded] 뒤에 부른다. 편이 겹치지 않게 [max] 개까지.
-  List<WordExample> find(String word, {int max = 3}) {
+  Iterable<(Dialogue, int)> _hits(String word) {
     final w = word.replaceAll(RegExp('[～〜~]'), '');
     if (w.isEmpty || _byLemma == null) return const [];
-    Iterable<(Dialogue, int)> hits = _byLemma![w] ?? const [];
-    if (hits.isEmpty) hits = _all.where((e) => e.$1.turns[e.$2].ja.contains(w));
+    final hits = _byLemma![w] ?? const <(Dialogue, int)>[];
+    return hits.isNotEmpty ? hits : _all.where((e) => e.$1.turns[e.$2].ja.contains(w));
+  }
+
+  /// 이 단어가 나온 문장이 잠긴 편에만 있는가 — 「아직 없어요」 대신 이용권 안내를 보인다.
+  bool onlyLocked(String word) {
+    final hits = _hits(word);
+    return hits.isNotEmpty && !hits.any((e) => PaywallGate.dialogueOpen(e.$1));
+  }
+
+  /// [ensureLoaded] 뒤에 부른다. 편이 겹치지 않게 [max] 개까지. 잠긴 편의 문장은 넣지 않는다(2026-12-29).
+  List<WordExample> find(String word, {int max = 3}) {
+    final hits = _hits(word).where((e) => PaywallGate.dialogueOpen(e.$1));
     final out = <WordExample>[];
     final seen = <String>{};
     for (final e in hits) {
